@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-11-29</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 11 月 29 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-11-29.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-11-28.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Nouveau-Fixes-For-Old-Video" target="_blank">Nouveau 修复老款 NVIDIA GPU 的视频硬解与 GTK4 菜单问题</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 GPU</span>
+      </div>
+      <div class="news-body">11 月 28 日，Mesa 的开源 NVIDIA 驱动 <b>Nouveau</b> 有一批新补丁在推进，集中修复尘封近二十年的<b>硬件视频解码</b>缺陷与 <b>GTK4 菜单</b>显示问题。相关 <b>Mesa MR !45340</b> 已持续打磨一个月，覆盖范围从 <b>2003 年的 NV30 / GeForce FX 5000 系列</b>，经 <b>Tesla 架构</b>及更早的显卡，一直到 <b>GeForce 500 Fermi 系列</b>；其中大量修改针对 <b>H.264 解码</b>，对 GeForce 200 系列等老卡效果明显。补丁作者在 MR 中透明标注了 <b>AI/LLM 辅助生成</b>：自己在 <b>GeForce GT 240M（GT216，VP4）</b>上做了实测，NV30 修复仅通过编译测试，<b>nvc0 modifier</b> 修复由他人在 <b>GK104</b> 上验证，另有贡献者在 <b>GeForce 210</b> 与 <b>GT 520M（Fermi）</b>上验证了 H.264、VC-1 与 nvc0 修复；前四个提交已随 MR !46135 合入。Red Hat 开源图形驱动开发者 <b>David Airlie</b> 特别肯定了这一用法：上游 Mesa 开发者资源有限，早已无力照顾这些十到二十年前的显卡，而 AI 让热情的爱好者有能力接手。该 MR 目前仍开放。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 AI 辅助维护长尾硬件的一个典型样本：不涉及新架构，却让 NV30 到 Fermi 的老卡重获可用的视频硬解与桌面体验，也展示了开源社区在资源稀缺领域的新型协作方式。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/FFmpeg-oneVPL-Super-Resolution" target="_blank">Intel 向 FFmpeg 贡献 oneVPL AI 超分辨率视频滤镜</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 compute</span>
+      </div>
+      <div class="news-body">11 月 28 日，Intel 向上游 <b>FFmpeg</b> 合入了新的视频滤镜支持，将 <b>oneVPL AI Super Resolution</b> 引入 FFmpeg 的视频放大流程。oneVPL 早在 <b>2024 年</b>就加入了 AI 超分辨率能力，此次通过 <b>vf_vpp_qsv</b> 滤镜的最新改动落地，用户只需传入 <b>ai_sr</b> 选项即可启用。运行条件是配备 <b>Quick Sync Video（QSV）</b>的现代 Intel 显卡，并正确安装配置 <b>oneVPL 运行时</b>；相关用法与实现细节见 FFmpeg 的对应提交（7f32f9d）。这使 FFmpeg 的转码与视频处理管线可以直接调用 Intel GPU 上的 AI 超分硬件能力，而不必绕行专用应用。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>把厂商私有视频 AI 能力以标准滤镜形式并入 FFmpeg，意味着命令行转码、批处理与媒体服务器都能低成本用上 GPU 超分；对 Linux 多媒体与边缘视频计算是实用的一步。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/KDE-Plasma-6.9-End-November" target="_blank">KDE Plasma 6.9 节前继续合入显示与 HiDPI 改进</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 display</span>
+      </div>
+      <div class="news-body">11 月 28 日，KDE 发布最新一期 <b>This Week in Plasma</b>，Plasma 6.9 在年末假期前仍有多项新功能落地。屏幕键盘加入<b>类似移动平台的 emoji 输入模型</b>；桌面文件夹右键菜单新增 <b>Create New</b> 项，与 Dolphin 文件管理器保持一致；<b>XWayland 在 HiDPI 屏幕上的缩放设置</b>被移至系统设置的 <b>Legacy X11 App Support</b> 页面，便于集中管理旧应用的缩放行为。随 <b>KDE Frameworks 6.33</b>，基于 Kirigami 的应用与窗口可按当前样式<b>完整主题化窗口背景</b>。修复方面，KRunner 在长时间连续输入文本时<b>反复崩溃</b>的问题得到处理；使用 PackageKit 的系统上，Discover 展示应用列表的速度也更快。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>HiDPI 缩放与 XWayland 兼容、窗口背景主题化都属于日常桌面体验的关键细节；KDE 把缩放入口归拢到 Legacy X11 支持页，也反映出 Wayland 迁移期的现实需求。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Wine-Staging-11.23" target="_blank">Wine-Staging 11.23 发布：Steam 游戏状态修复，同步 VKD3D 图形代码</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 GPU</span>
+      </div>
+      <div class="news-body">11 月 28 日，继前一日 Wine 11.23 之后，<b>Wine-Staging 11.23</b> 发布，在 upstream 代码之上累计携带 <b>272 个补丁</b>。本版新增两项补丁：一是针对 <b>Bug 60864</b> 的测试性修复，处理 1996 年游戏 Close Combat I（GOG 版）使用 <b>Intel Indeo 4.1（IV41）</b>与 <b>Cinepak（CVID）</b>视频时缩放窗口导致画面移动不可见的问题，修改落在 <b>mciavi32</b> 的窗口尺寸变化处理；二是修复 <b>Bug 60642</b>——在 Windows 版 Steam 中启动游戏并关闭后，Steam 仍错误显示「Running」，新的 <b>win32u 补丁</b>恢复了 Stop 按钮，对应 Wine 的 MR !12800。此外，Wine-Staging 11.23 同步了最新的 <b>VKD3D</b> 代码（D3D12 over Vulkan）及若干其他更新补丁。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Wine-Staging 是把实验性图形与兼容补丁尽快送到用户手中的渠道：VKD3D 的持续同步关系到 D3D12 游戏的 Vulkan 呈现路径，而 Steam 状态回归虽小，却直接影响日常游戏流程。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Armbian-Agentic-Desktop" target="_blank">Armbian 推出基于 Hyprland 的「Agentic Desktop」版本</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 display</span>
+      </div>
+      <div class="news-body">11 月 28 日，面向各类 ARM 单板机的 Debian/Ubuntu 衍生发行版 <b>Armbian</b> 宣布推出 <b>Armbian Hyprland</b>，定位为面向智能体时代的「agentic desktop」。官方介绍称该版本<b>为智能体做好准备</b>：由内核开发者在 Debian 基础上构建；<b>首次启动时自动识别语言与时区</b>，并可<b>从 GitHub 导入 SSH keys 与 dotfiles</b>；用户可随时从<b>面板打开智能体</b>。它加入了 Armbian 现有的通用与板级定制镜像阵容，与 GNOME、KDE Plasma、Cinnamon 等桌面变体以及广受欢迎的精简 CLI 版本并列，可从 Armbian 官网的 boards 页面下载。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>ARM 开发板正在从「跑一个轻量桌面」转向「开箱即用的本地智能体终端」；选择 Wayland 合成器 Hyprland 并把 dotfiles/SSH 配置纳管，体现出对个人开发者与自动化工作流的针对性设计。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-11-29.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-11-28.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-11-29</p>
+    <p>覆盖范围：2026-11-28（美东 EST）· Nouveau 修复 NV30 至 Fermi 老卡视频硬解 · Intel 向 FFmpeg 贡献 oneVPL AI 超分滤镜 · KDE Plasma 6.9 改进 HiDPI/XWayland 与桌面体验 · Wine-Staging 11.23 修复 Steam 状态并同步 VKD3D · Armbian 推出 Hyprland Agentic Desktop</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
