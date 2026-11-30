@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-11-30</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 11 月 30 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-11-30.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-11-29.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.4-rc5-Released" target="_blank">Linux 7.4-rc5 发布：Linus 称「又一个巨大的 RC」，AI 相关修复持续涌入</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 kernel</span>
+      </div>
+      <div class="news-body">11 月 29 日，<b>Linux 7.4-rc5</b> 发布，正式版预计约三周后、即 12 月底前登场。Linus Torvalds 在发布公告中形容这是「又一个巨大的 rc —— 7.4 本身就是个大版本，而每个 rc 也都很大」，指出本轮表面异常庞大主要来自 <b>ext4 自测</b>噪声与 <b>vme_user</b> 过时 staging 驱动的移除，其余改动相对常规但数量远超平时：以 <b>GPU、网络、USB 驱动</b>为主，另有网络与 BPF、以 KVM 为主的架构更新、文档更新，以及 btrfs / SMB / NTFS 文件系统。大量小而分散的错误路径修复正是 LLM 擅长发现的类型；部分维护者已开始把不那么紧迫的修改推迟到 <b>7.5 合并窗口</b>，以抑制后期代码扰动。本轮还包含<b>内核安全漏洞报告文档重构</b>、额外 HID 硬件支持、为 Clang AutoFDO 构建<b>停用 LLVM Profi</b>，以及正式新增一位网络维护者以应对 AI 生成补丁与报告的洪流。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>7.4 是图形、NPU 与计算驱动近期落地的主要基线；rc5 仍保持超大改动量，说明后期回归风险与合并节奏都值得跟踪，尤其是 ext4 与 GPU 驱动部分。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/NVDRIVER-0.1" target="_blank">AI 辅助逆向的 Rust 驱动 NVDRIVER v0.1 发布，目标覆盖 Maxwell 至 Rubin</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 GPU</span>
+      </div>
+      <div class="news-body">11 月 29 日，开源 Rust 内核驱动 <b>NVDRIVER v0.1</b> 发布，由 AI 辅助逆向工程实现，项目位于 GitHub 的 <b>QuixiAI/nvdriver</b>。它宣称覆盖从 <b>Maxwell 到 Rubin</b> 的 NVIDIA GPU，包括 GSP 之前的旧卡，并提供对 NVIDIA 用户态库的<b>即插即用兼容</b>：<b>libcuda.so、nvidia-smi、PyTorch、cuDNN、llama.cpp</b> 等可直接配合。目前实际测试主要集中在 <b>Volta 架构的 Tesla V100</b>，Blackwell、Rubin 以及 Maxwell 等代际仍待真实硬件验证；官方公布的 V100 基准显示，性能从与 NVIDIA <b>R580</b> 官方驱动基本持平，到内存受限场景下<b>快 1.23 倍</b>不等。项目明确处于实验阶段。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是继官方专有驱动、Nouveau 与尚在开发的 Rust Nova 之后的第四条 NVIDIA Linux 路径；若用户态 ABI 兼容与性能主张成立，对 GPU 计算栈的开放替代具有实质意义。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMD-GAIA-0.27" target="_blank">AMD GAIA 0.27 引入 gaiacpp：7MB 原生二进制替代 412MB Python 版本</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 compute</span>
+      </div>
+      <div class="news-body">11 月 29 日，AMD 发布 <b>GAIA 0.27</b>（Generative AI is Awesome），这是面向 Windows、Linux 与 macOS 的本地 PC AI 智能体项目。最大变化是 beta 形态的 <b>gaiacpp</b>：单一原生二进制、主打「快速轻量」，体积仅 <b>7MB</b>，而原有 Python 版 <b>gaiapy</b> 为 <b>412MB</b>；gaiacpp 可在不到一秒内启动、仅占用数 MB 内存，但工具与功能覆盖尚不及 gaiapy，可在安装过程或设置中切换。针对仅 <b>16GB 内存</b>的机器，0.27 默认改用较小的 <b>Qwen 3.5</b> 模型以留出系统内存；此外新增加密凭据保险库、更多邮件集成能力，以及 office-docs、slide-decks、report-from-sources、log-triage 四项智能体技能。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>本地智能体正在从「能跑」转向「低占用、常驻可用」；C++ 原生实现把内存与启动成本压低两个数量级，对 PC / 边缘侧 GPU、NPU 推理部署很有参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.4-System76-Thelio-Prime" target="_blank">Linux 7.4 在 System76 Thelio Prime 上实测：I/O 与网络增益明显，GPU 仍受限</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 compute</span>
+      </div>
+      <div class="news-body">11 月 29 日，Phoronix 在重新设计的 <b>System76 Thelio Prime</b> 小型主机上对比了 <b>Linux 7.3 稳定版</b>与 <b>Linux 7.4 Git</b>。平台为 <b>Ryzen 7 9800X3D</b>、<b>Samsung 9100 PRO 1TB</b> PCIe Gen4 NVMe 与 Ubuntu 26.10。结果显示 7.4 的收益主要集中在 <b>I/O</b>：FIO 的 io_uring 4KB／16 队列随机写以及 2MB 顺序读写均由 7.4 领先；TCP 带宽与延迟测试（Ethr、sockperf、xfr）同样更快，ClickHouse 1 亿行延迟与 Stockfish 也有提升。常规 CPU 负载基本持平，其中 Blender 纯 CPU、defconfig 内核编译与 PostgreSQL 只读／延迟反而是 7.3 略快。值得注意：<b>RTX 5060 Ti 无可用图形测试</b>——当前 NVIDIA 驱动尚不支持 7.4 Git，Nouveau 即使搭配最新 linux-firmware 仍无法初始化 <b>GSP</b>，启动时不得不使用 <b>nomodeset</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这份实测把 7.4 的性能收益定位到具体的 I/O 与网络路径，同时暴露了新内核周期中 NVIDIA 桌面显卡驱动与 Nouveau GSP 的衔接空档。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/RenkuOS-AI-Haiku-Vulkan" target="_blank">Haiku 衍生系统 RenkuOS 推进 Vulkan：上游预留 RENKU 厂商 ID 与 surface 扩展</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 display</span>
+      </div>
+      <div class="news-body">11 月 29 日，自今年 9 月从 BeOS 风格的 <b>Haiku</b> 分叉出的 <b>RenkuOS</b> 正在推进 Vulkan 支持。上游 <b>Vulkan-Docs</b> 已合入补丁，为其预留 <b>RENKU</b> 作者 ID 与扩展编号，供即将推出的 <b>VK_RENKU_surface</b> 扩展处理 RenkuOS 上的 Vulkan surface；这一基础改动也得到了 Claude Opus 5.5 的辅助。Haiku 社区此前已有把 Mesa 的 <b>RADV</b> 驱动与 <b>Zink</b>（OpenGL over Vulkan）移植过来的尝试。RenkuOS 由 AI 辅助开发加速，分叉两个月已收到超过 <b>150 个 pull request</b>，自我定位为面向开发者的开源系统，强调 AI 辅助编码与 LLM 集成，并欢迎人类与非人类贡献者。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>surface 扩展进入 Vulkan 规范预留阶段，意味着一个基于 Haiku 的图形栈开始建立正式的窗口系统接入点；这也是 AI 深度参与操作系统与图形 API 开发的一个新案例。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-11-30.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-11-29.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-11-30</p>
+    <p>覆盖范围：2026-11-29（美东 EST）· Linux 7.4-rc5 发布，AI 相关修复仍在大量合入 · AI 辅助逆向的 Rust 驱动 NVDRIVER v0.1 亮相 · AMD GAIA 0.27 推出 7MB 的 gaiacpp · Linux 7.4 在 Thelio Prime 上的 I/O 增益实测 · RenkuOS 为 Vulkan 预留 RENKU surface 扩展</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
