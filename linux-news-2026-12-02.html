@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-02</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 2 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-02.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-01.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/NVIDIA-CUDA-Oxide-0.5" target="_blank">CUDA-Oxide 0.5 预览 Lean 4 可证明安全 GPU 内核</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 计算</span>
+      </div>
+      <div class="news-body">12 月 1 日，NVIDIA 发布实验性 Rust 到 CUDA 编译器 <b>CUDA-Oxide 0.5</b>，首次以预览形式提供<b>可证明安全的 GPU 内核</b>。通过 <b>#[verify]</b> 标注，编译器可在编译期调用 <b>Lean 4 证明助手</b>，对内核的<b>内存边界、无数据竞争、屏障一致性（barrier uniformity）以及异步硬件生命周期不变式</b>做数学验证。本版还加入<b>零 unsafe 的 speed-of-light 内核</b>与<b>边界检查消除</b>，并新增一套覆盖 <b>45 组 GPU 同步缺陷 / 修复</b>的验证套件。Windows 侧则带来端到端原生 x86_64 主机与设备编译（MSVC）、OptiX 与 RTX 着色器编译支持。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>把形式化验证前移到 GPU 内核编译期，直接针对显存越界、同步竞争与异步生命周期这类最难查的 CUDA 缺陷；对高性能计算与推理内核的可靠性建设很有参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Ubuntu-Concept-RTX-Spark" target="_blank">Canonical 发布 NVIDIA RTX Spark 专用 Ubuntu Concept 镜像</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 桌面</span>
+      </div>
+      <div class="news-body">12 月 1 日，Canonical 参照高通 Snapdragon X 机型的做法，为 <b>NVIDIA RTX Spark</b> 系统推出专用 <b>Ubuntu Concept</b> 镜像。该镜像基于 <b>Ubuntu 26.04 LTS</b>，额外集成<b> NVIDIA 优化内核与预装驱动</b>，官方称已“可用于日常使用”，并将逐步推进相关 ARM 设备的 Ubuntu 硬件认证。首批验证机型包括 <b>ASUS ProArt P14 / P16、Dell XPS 16 Creator Edition、HP OmniBook Ultra 16 / X 14、Lenovo Yoga 9n 2-in-1、Lenovo Pro 9n、MSI Prestige N16 Flip AI+</b>。Canonical 强调升级到最新UEFI固件是必要前提，否则可能出现 USB 设备识别失败、键盘 / 触控屏 / 触控板不可用、无法休眠等问题。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>NVIDIA ARM GPU 计算平台首次获得发行版级定制支持，驱动与内核随镜像交付，显著降低 RTX Spark 上开发 CUDA / AI 应用的门槛；固件前置条件也值得设备侧关注。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-PCI-Init-Use-MMCONFIG" target="_blank">Linux PCIe 初始化待合入补丁：启动阶段 PCI 扫描提速约 20%</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 kernel</span>
+      </div>
+      <div class="news-body">12 月 1 日，长期贡献者 <b>Josh Triplett</b> 提交一组约 <b>50 行</b>的补丁，提议在硬件支持时<b>优先用 MMCONFIG 访问全部 PCIe 配置空间</b>，包括此前仍走 I/O 方式的前 <b>256 字节</b>。I/O 访问是串行化的，在 CPU 多、PCIe 设备多的系统上会成为扩展瓶颈。作者在 <b>AWS c8i.48xlarge（192 CPU）</b>上各做 5 次开关对比：PCI 初始化从 <b>266ms 降到 213ms（约快 20%）</b>，启动到最小 <b>/init 从 726ms 降到 661ms（约快 9%）</b>。补丁针对少数 BIOS 错误宣告 MMCONFIG 的 K8 系统做了停用处理，并提供 <b>pci=no_prefer_mmconf</b> 启动参数兜底。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>PCIe 配置空间访问路径是小改动换来显著启动收益的典型案例；对多 CPU、多设备（GPU / NIC / NVMe）的服务器与工作站，初始化延迟直接影响启动与热插拔体验。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-SHA-512-More-AVX2" target="_blank">Linux 7.5 加密子系统：AVX2 版 SHA-512 再获多项优化</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 compute</span>
+      </div>
+      <div class="news-body">12 月 1 日，Google 工程师 <b>Eric Biggers</b> 提交的多项 <b>libcrypto AVX2 SHA-512</b> 优化进入 <b>libcrypto-next</b>，将在 12 月底开启的 <b>Linux 7.5</b> 合并窗口合入。其一优化消息调度（message schedule），主要惠及 <b>Zen 1</b> 时代 128 位操作快于 256 位的处理器；其二把 <b>SHA512_Round</b> 抽成独立函数，在 <b>Ryzen 9 9950X（Zen 5）</b>上约快 <b>1%</b>、<b>Xeon Sapphire Rapids</b> 上约快 <b>3%</b>；其三进一步改写 SHA512_Round，Zen 5 提升约 <b>5%</b>、Sapphire Rapids 提升约 <b>6%</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>哈希运算是内核签名校验、存储与网络协议栈的基础负载；新优化不只面向 AVX-512 / AVX10 新平台，也让仍在使用 AVX2 的大量 AMD / Intel CPU 获得收益。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/dell-xps-14-omarchy" target="_blank">Panther Lake XPS 14 实测：Omarchy 4.5 与 Ubuntu 三系统性能对比</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 图形</span>
+      </div>
+      <div class="news-body">12 月 1 日，Phoronix 在 <b>Dell XPS 14 DA14260</b> 上对比了 <b>Omarchy 4.5、Ubuntu 26.04 LTS 与 Ubuntu 26.10</b>。测试机为 <b>Core Ultra X7 358H（Panther Lake）+ Arc B390、32GB LPDDR5-9600、512GB Kioxia BG7 NVMe、2880 x 1800 屏</b>；Omarchy 侧使用 Linux 7.2 内核与 GCC 16.2。Dell 今年与 Intel、Omarchy 合作实现了 XPS 上的“首日可用”支持，覆盖显示 / 图形、摄像头、音频、Wi-Fi 以及功耗与性能调优。共运行 <b>145 项基准</b>，Omarchy 4.5 有 <b>64.8%</b> 的项目拿到第一，垫底仅 <b>12%</b>（主要在 Python 等少数项目），综合几何均值<b>略快于 Ubuntu 26.10</b>；性能提升并未带来 CPU 功耗增加。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Panther Lake 与 Arc B390 是当下 Linux 图形栈的重点平台；这份 145 项实测显示桌面发行版的调度与配置差异仍可带来可测量的性能差别，且不牺牲功耗。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-02.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-01.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-02</p>
+    <p>覆盖范围：2026-12-01（美东 EST）· CUDA-Oxide 0.5 用 Lean 4 验证 GPU 内核 · Ubuntu RTX Spark Concept 镜像 · Linux PCIe 初始化提速约 20% · Linux 7.5 AVX2 SHA-512 优化 · Panther Lake XPS 14 上 Omarchy 与 Ubuntu 性能对比</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
