@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-03</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 3 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-03.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-02.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Radeon-Software-Linux-26.17" target="_blank">Radeon Software for Linux 26.17 为老内核发行版带来 HDMI 2.1</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 图形</span>
+      </div>
+      <div class="news-body">12 月 2 日，AMD 的打包驱动栈 <b>Radeon Software for Linux 26.17</b> 被报道已于 11 月 18 日发布，核心新特性是为 AMDGPU 内核模块补上 <b>HDMI 2.1</b> 支持。上游内核早已具备 HDMI 2.1 的高分辨率 / 高刷新率、<b>FreeSync / VRR</b> 等能力，但 RHEL、Ubuntu LTS 等发行版默认内核较旧，此前无法享用；这次以 DKMS 模块 + 新版 Mesa 的打包形式下放到企业发行版。其他变化包括<b>更低的空闲显示功耗、硬件光标处理、更多视频叠加平面、硬件视频缩放、GDDR7 显存报告</b>，RX 9060 / 9070 系列还可设置停转温度以延长风扇静止时间。新支持 <b>RHEL 10.3 与 RHEL 9.9</b>，官方支持范围为 RHEL 9.9 / 10.3、Ubuntu 24.04.5 HWE 与 Ubuntu 26.04.1 LTS，<b>SUSE / SLES 不再官方支持</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>高刷 HDMI 2.1 与 VRR 在企业 LTS 发行版上长期缺位，这次把上游能力打包下放，对使用 RHEL / Ubuntu LTS 的显示与工作站场景是直接的体验升级；SUSE 被移出支持名单也值得部署方留意。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Weston-17.0-Alpha" target="_blank">Weston 17 Alpha：Vulkan 渲染器引入 YCbCr 与 GPU 时间线</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 图形</span>
+      </div>
+      <div class="news-body">12 月 2 日，参考级 Wayland 合成器 <b>Weston 17.0 Alpha</b> 发布，是 17 系列首个测试版本。Vulkan 渲染器方面新增 <b>YCbCr 格式支持</b>（含 DMA-BUF 与 SHM 共享内存）、<b>GPU 时间线</b>与颜色表示支持；色彩管理改进持续推进。OpenGL 渲染器新增 <b>GL_EXT_EGL_image_storage_compression 与 EGL_EXT_texture_storage_compression</b> 及相应纹理压缩配置选项；同时支持来自<b>安全内存区域的 DMA-BUF</b> 以实现受限缓冲区，并改进了 Perfetto 调试。DRM 侧移除了虚拟 API 与遗留非原子 mode-setting 路径。项目还专门发布了 <b>LLM 使用指南</b>：AI 代理不得直接向上游提交，须由人类审阅与文字润色，只有人类能使用 Signed-off-by，且人类贡献者对代码承担全部责任。VNC 部分新增可配置的 WebSocket 传输。Beta 预计下周，稳定版争取圣诞节前发布。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Weston 是 Wayland 的事实参考实现，其 Vulkan 渲染器与色彩管理进展会向下游合成器传导；而项目对 AI 贡献划出的红线（人类审阅与署名负责）对当前内核 / 图形社区的 AI 协作治理很有代表性。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/NVDRIVER-0.2" target="_blank">AI 逆向驱动的 NVDRIVER v0.2：安装器完善并实机修复 RTX 40</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 计算</span>
+      </div>
+      <div class="news-body">12 月 2 日，由 AI 生成并逆向工程的 Rust 开源 NVIDIA 驱动 <b>NVDRIVER</b> 发布 <b>v0.2</b>。它是独立于 Nova / Nouveau 的树外内核驱动，同时支持带 <b>GSP（GPU System Processor）</b>与早期非 GSP 的较新 NVIDIA GPU。此次新增 <b>install.sh</b> 安装脚本：自动解包 pre-GSP 固件包、拷贝本地 GSP 固件 blob 供内核驱动使用，并配置内核模块规则。驱动还基于<b>真实 RTX 40 / Ada Lovelace 硬件测试</b>带来修复，并支持在同一系统中<b>混插 GSP 与非 GSP 显卡</b>时共存，另有更多用户实测反馈的缺陷修复。该项目一周前才发布 v0.1，当时曾展示在 V100 内存受限场景下达到官方 R580 驱动最高 1.23 倍的表现。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>AI 辅助逆向的闭源驱动在一个迭代周期内就完成安装体验与实机兼容性收敛，为 NVIDIA GPU 在 Linux 上的开源替代路径提供了快速演进样本；混插 GSP / 非 GSP 显卡对多卡工作站尤其实用。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Lemonade-2026.49" target="_blank">Lemonade 2026.49 接入实验性 HRX Loom 后端，RDNA4 推理提速</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 compute</span>
+      </div>
+      <div class="news-body">12 月 2 日，AMD 背书的开源本地 AI 服务器 <b>Lemonade 2026.49</b> 发布，新增可选的<b>实验性 HRX Loom 后端</b>，作为 Llama.cpp / Stable-Diffusion.cpp 之外的新选项。HRX Loom 是 AMD 近几个月推进的 <b>AI 智能体工作负载编译器、运行时与服务基础设施</b>栈，此次落地后重点优化 <b>RDNA4 显卡以及 Strix / Gorgon Halo</b> 平台。AMD 工程师、Lemonade 开发者 <b>Jeremy Fowers</b> 公布的数据显示：Granite Vision 5.0 4B 模型上，HRX Loom 相比 Llama.cpp 的<b>提示词处理快 1.6～1.8 倍、token 生成快约 1.7 倍</b>。该版本还加入<b>视频生成支持</b>与新的 MCP 工具等改进。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 HRX Loom 从编译器栈走向实际推理服务的第一步，且在 AMD 最新 RDNA4 与 Strix Halo 上给出可量化的 1.6～1.8 倍提升；对本地 AI 部署与 ROCm 软件栈演进都值得跟踪，但目前仍属实验性后端。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-Multikernel-RISC-V" target="_blank">Linux Multikernel 7.0-mk6：新增 RISC-V 与 AMD IOMMU 集成</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 kernel</span>
+      </div>
+      <div class="news-body">12 月 2 日，树外 <b>Multikernel</b> 项目发布 <b>mklinux 7.0-mk6</b>。该项目可让<b>多个独立内核在同一台机器上共存</b>而无需虚拟机监控器，目标是<b>内核升级时最小化停机时间</b>以及<b>无需重启的内核崩溃恢复</b>。此次更新最重要的变化是在原有 <b>x86_64 与 ARM64</b> 之外新增 <b>RISC-V</b> 支持，其中包含 <b>foreign CPU</b> 概念——宿主内核没有对应逻辑 CPU 时也能持有这些 CPU，最初用于应对 RISC-V <b>SpacemiT K3</b> 芯片的异构核心。继此前的 Intel VT-d 工作之后，新补丁还加入 <b>AMD IOMMU 集成</b>：宿主向另一个内核描述自己的 IOMMU，并写入被借用功能的重映射条目。设备处理、隔离与故障 CPU 处理也有多项更新。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>多内核共存是绕开重启的内核升级与故障恢复的长期路线，AMD IOMMU 集成意味着 GPU / NIC 等设备直通场景向可用性迈进；RISC-V 异构核心的支持也展示了这一方案在多架构上的可扩展性。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-03.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-02.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-03</p>
+    <p>覆盖范围：2026-12-02（美东 EST）· Radeon Software 26.17 下放 HDMI 2.1 · Weston 17 Alpha 的 Vulkan 与色彩管理 · NVDRIVER v0.2 实机修复 RTX 40 · Lemonade 接入 HRX Loom 加速 RDNA4 推理 · Multikernel 新增 RISC-V 与 AMD IOMMU</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
