@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-04</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 4 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-04.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-03.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Intel-Display-Linux-Driver" target="_blank">Intel 拆分 i915 / Xe 共用显示代码，新建 intel-display 内核模块</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 图形</span>
+      </div>
+      <div class="news-body">12 月 3 日，Intel 工程师发出一组新补丁，拟在 Linux 内核中建立独立的 <b>intel-display</b> 模块，把传统 <b>i915</b> 驱动与现代 <b>Xe</b> 驱动之间共用的显示代码抽离出来。Xe 目前已是 Battlemage 独立显卡及 Lunar Lake 及更新平台的默认驱动，并向后实验性支持到 Tiger Lake，但显示处理仍依赖 i915 的部分代码；此次重构后显示支持将集中到独立内核模块，代码本身仍保留在 <b>i915/display</b> 目录下。补丁同时引入 <b>DRM_INTEL_DISPLAY</b> 与 <b>DRM_INTEL_DISPLAY_DP_TUNNEL</b> 两个 Kconfig 选项。该系列目前仍处于初步讨论阶段，已发往 intel-gfx 邮件列表征求意见。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 Intel Linux 图形驱动栈多年重构的关键一步：显示路径从 i915 解耦后，Xe 可独立演进，对新平台显示功能与Dock / Thunderbolt DP 隧道支持影响直接；Kconfig 拆分也意味着发行版内核配置将随之调整。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Mesa-ACO-Xbox" target="_blank">微软把 Mesa 的 ACO 编译器用作 Xbox 实验性着色器编译器</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 3 日消息，微软宣布将 <b>Mesa 的 ACO 着色器编译器</b>作为 Xbox Series X|S 的实验性选项提供给开发者。ACO 最初由 Valve 工程师为 Radeon GPU 开发，是 RADV 驱动中替代 AMDGPU LLVM 后端的编译器；微软在其 2026 年 10 月 GDK 中加入该选项，测试显示<b>平均约 8% 的性能提升、峰值约 20%</b>，同时改善着色器编译时间与运行时性能。目前仅支持 Xbox Series X|S 硬件，更多细节见微软游戏开发者博客。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>为 Linux RADV 打造的开源编译器被微软引入主机开发栈，是 Mesa / ACO 工程影响力的罕见跨越；8%～20% 的收益也说明编译器后端优化对图形性能依旧是主战场之一。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/hp-zbook-ultra-g1a-2026" target="_blank">2026 年底重测 Strix Halo：HP ZBook Ultra G1a 在 Linux 上依旧领先</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 compute</span>
+      </div>
+      <div class="news-body">12 月 3 日，Phoronix 对搭载 <b>Ryzen AI Max+ PRO 395（Strix Halo）</b>的 HP ZBook Ultra G1a 进行了 14 页完整重测，基于 <b>Ubuntu 26.10 + Linux 7.3</b> 重新跑完 <b>290 余项</b>基准。结果显示 Strix Halo 在绝大多数测试中依然占优：相比 2025 年上半年的首测，<b>CPU 性能因 Linux 软件栈改进提升约 12%</b>，CPU 能效也更好；只有 Python / PHP 脚本与浏览器等单线程场景能与 Intel Core Ultra Series 3（Panther Lake）抗衡，后者在每瓦性能上竞争力较强。此前受 AMD ISP4 驱动依赖影响无法工作的<b>摄像头现已在现代发行版上开箱可用</b>。主要短板是价格：128GB 顶配标价为 <b>18,706 美元</b>，网络促销价约 5,898 美元。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>一年半后仍能在 290+ 项测试中保持领先，说明大核显 / 统一内存架构在 Linux 图形与本地计算场景的长期价值；同时给出了与 Panther Lake 的最新对照与软件栈改进带来的约 12% 提升，选购与性能评估都可直接参考。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-Extmem" target="_blank">Google 提出 Extmem：面向 NUMA 的启动时大块内存预留方案</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 kernel</span>
+      </div>
+      <div class="news-body">12 月 3 日，Google 工程师向 Linux 内核邮件列表提交名为 <b>Extmem</b> 的新补丁系列，用于在启动时按 NUMA 节点切分大块对齐 DRAM：每个节点只给宿主内核保留少量 System RAM，其余交给 VM、DAX 设备与驱动管理的内存池。现有方案各有缺陷——<b>EFI_MEMORY_SP</b> 需要逐机固件配置且 arm64 DeviceTree 缺失；<b>memmap=nn!ss</b> 仅限 x86 且不感知 NUMA（双节点 512GiB 主机用 448G!64G 会导致节点 1 剩 0 kB 系统内存）；cma / hugetlb_cma / reserve_mem 则把页面留在 System RAM，需付出约 <b>16 MiB/GiB</b> 的 struct page 开销。Extmem 定位为 EFI Soft Reserved 的软件定义、NUMA 感知对应物，直接对接 DAX 与 libnvdimm 驱动。不过通过启动参数指定切分方式的做法已引发争议，也被质疑是为 Google 的 KHO（Kernel HandOver）工作量身定制的特殊基础设施。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>GPU 直通、DAX 大页与虚拟机内存池都依赖启动时物理连续内存，Extmem 试图在 x86_64 / arm64 上提供统一且 NUMA 感知的切分接口；其设计争议也反映了 upstream 对专用内存管理代码进入 core-mm 的审慎态度。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/HP-OmniBook-Linux-14-kr1xxx" target="_blank">Snapdragon X2 Plus 笔记本 HP OmniBook X 14-kr1xxx 迎来主线 DT 补丁</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / ARM</span>
+      </div>
+      <div class="news-body">12 月 3 日消息，高通工程师 <b>Manivannan Sadhasivam</b> 提交了 HP OmniBook X Laptop 14-kr1xxx 的设备树补丁，使其可在主线 Linux 内核上启动。该机采用 <b>Snapdragon X2 Plus X2P-42-100</b>（代号 Kalambo，Mahua 的 6 核版本，最高 4.04GHz），配备 16/32GB LPDDR5x-8448 与 1920×1200 OLED 屏。补丁已启用<b>内置 eDP 屏（samsung,atna33xc20）、GPU、USB Type-C / Type-A、USB2 摄像头、M.2 Key E 上的 Wi-Fi 与蓝牙、PCIe 5 NVMe、I2C 键盘 / 触摸板 / 触摸屏、aDSP / cDSP 与 RTC</b>，目前唯一缺失的是<b>音频支持</b>。补丁正在内核邮件列表评审中。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Arm64 Linux 笔记本的显示与 GPU 支持正快速覆盖新一代 Snapdragon X2 平台；这份 DT 补丁把 OLED 屏、GPU 与外设一次性带起来，只剩音频缺口，是评估 ARM 笔记本 Linux 可用性的重要进度标记。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-04.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-03.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-04</p>
+    <p>覆盖范围：2026-12-03（美东 EST）· Intel 新建 intel-display 模块拆解 i915 / Xe 显示代码 · Mesa ACO 成为 Xbox 实验性编译器 · Strix Halo 年底 Linux 重测依旧领跑 · Google Extmem 探索 NUMA 感知内存预留 · Snapdragon X2 Plus 笔记本主线 DT 补丁</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
