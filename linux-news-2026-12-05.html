@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-05</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 5 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-05.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-04.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMDGPU-PF-SR-IOV-Host-Driver" target="_blank">AMD 提交 34 个补丁：为 AMDGPU 加入 SR-IOV PF 主机驱动</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 4 日，AMD 工程师 <b>Emily Deng</b> 发出一组 <b>34 个补丁</b>的 RFC 系列，为 Linux 内核 AMDGPU 驱动加入 <b>SR-IOV PF（Physical Function）主机模式</b>。新代码在现有 amdgpu PF 设备生命周期下新增 <b>drivers/gpu/drm/amd/sriov/</b> 控制平面，用于在宿主机上配置物理功能、创建与管理供虚拟机 / 容器使用的虚拟功能（VF）。验证目标是真实 ASIC 上的 <b>1VF 打通</b>：干净加载 PF 主机、配置并创建单个 VF、客户机 amdgpu 驱动完成加载与重载、并在客户机内跑通负载。补丁还引入新的 PF 调度器功能，其中一项为 <b>GC 13.0.1 GPUIOV provider</b> 支持，目前仅启用 GFX 13.0.1 后端，显示该工作与下一代 <b>GFX13 / RDNA5</b> 平台紧密绑定。补丁未说明是否会下放到消费级 Radeon，现阶段可能仅面向企业与专业产品。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>SR-IOV 是 GPU 虚拟化与云上图形 / 计算资源切分的关键能力：宿主机侧 PF 驱动落地后，单卡多 VM 的显存与调度隔离才具备官方内核基础。34 补丁规模与绑定 GFX13 的事实，也提前勾勒出 AMD 下一代硬件的虚拟化路线图。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Vulkan-1.4.370" target="_blank">Vulkan 1.4.370 发布： cooperative vector 等四项新扩展</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 4 日，Khronos 发布 <b>Vulkan 1.4.370</b> API 更新，在常规规范修订与澄清之外带来四项新扩展：<b>VK_EXT_cooperative_vector</b>（NVIDIA、AMD、Imagination、Qualcomm、Google 联合制定，基于 NVIDIA 早前的 VK_NV_cooperative_vector，支持用普通 SPIR-V 向量类型做逐调用的矩阵—向量乘与外积累加，面向<b>小型神经网络的推理与训练</b>）；<b>VK_EXT_external_semaphore_drm_syncobj</b>（时间线信号量与 DRM syncobj 双向导入 / 导出，补齐此前无官方机制的空白）；<b>VK_EXT_shader_early_and_late_fragment_tests</b>（新增 EarlyAndLateFragmentTestsEXT SPIR-V 执行模式，被遮挡片元无需着色即可丢弃，源自 AMD 同名扩展）；以及 <b>VK_NV_ycbcr_image_mipmaps</b>（解除需 sampler YCbCr 转换的格式只能有单个 mip level 的限制）。同日 NVIDIA 在 Vulkan 开发者 Beta 通道放出 <b><a href="https://www.phoronix.com/news/NVIDIA-621.73.03-Linux-Driver" target="_blank">621.73.03 Linux 驱动</a></b>，率先支持上述扩展并附带 GPU 挂起、描述符堆稳定性（对 VKD3D-Proton 尤其重要）与 cooperative matrix 性能修复。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>四项扩展分别指向本地 AI 推理、跨 API / 显示同步、遮挡优化与视频图像采样，是图形 API 向计算与显示融合演进的直接信号；NVIDIA 当天同步推出 Beta 驱动，说明生态落地速度很快。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/VKD3D-Proton-3.2" target="_blank">VKD3D-Proton 3.2 重写 DXIL-SPIRV，让新游戏「开箱即用」</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 4 日，Valve 的 D3D12-on-Vulkan 实现 <b>VKD3D-Proton 3.2</b> 发布。最大变化是对 <b>DXIL-SPIRV 转换层</b>的彻底重构：开发者 Hans-Kristian Arntzen 指出，新游戏中大量 bug 源自控制流结构化器（control flow structurizer），该组件已被<b>完全重写并删除旧实现</b>，新版本借鉴 Mesa 的实现并经过大量 fuzz 测试，稳健性显著提升，使新游戏在发布之初就更可能直接运行。此外 <b>descriptor heap 使用默认全平台开启</b>，有望减少随机 GPU 挂起问题；其余修复与增强见项目 GitHub 发布页。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>DXIL→SPIR-V 是 Linux 运行 Windows 3A 新作的核心翻译层，控制流重构属于底层质量跃迁；配合默认开启的 descriptor heap，直接决定 Steam Play / Proton 上新游戏的兼容率与稳定性。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Nova-Lake-P-Xe3P-Stable-7.5" target="_blank">Intel Nova Lake P 的 Xe3P 核显在 Linux 7.5 默认启用</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 图形</span>
+      </div>
+      <div class="news-body">12 月 4 日消息，进入 <b>Linux 7.5</b> 合并窗口的 drm-xe-next pull request 移除了 <b>Nova Lake P（NVL-P）的 force_probe 限制</b>，补丁说明只有一句：NVL-P 已经「足够稳定」。Nova Lake P 是 Core Ultra Series 4 的移动版处理器，集成 <b>Xe3P</b> 显卡；此前 Linux 7.3 已把 Nova Lake S 以及 U / H / HX 变体标记为稳定并默认启用，此次补齐 P 系列。同批 Xe 拉取还包含其他显卡 workaround 与修复；另一个 drm-intel-gt-next 拉取则带来大对象分配与 folio 处理的改进。Intel 本周已开始预热 Core Ultra Series 4，预计在 CES 正式亮相。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>从 force_probe 转为默认启用，意味着新一代移动平台核显在发行版内核上即插可用；配合 Xe3P 与大对象 / folio 优化，是评估 Linux 上 Intel 新核显图形与计算能力的重要节点。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Jani-Nikula-Leaving-Intel" target="_blank">Intel Linux 显示驱动维护者 Jani Nikula 卸任并离开 Intel</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 图形</span>
+      </div>
+      <div class="news-body">12 月 4 日，Intel 图形驱动工程师 <b>Jani Nikula</b> 宣布卸任 <b>i915 DRM 驱动维护者</b>以及 i915 与 Xe 共用显示代码的维护工作，并将离开 Intel，结束长达 <b>12 年以上</b>的任职。在其最后一份 <b>drm-intel-next</b> 特性拉取请求中，他确认未来数月仍会留在 Intel 完成交接，<b>Uma</b> 将接任显示驱动维护者，<b>Tvrtko</b> 按既有轮值负责 Linux 7.5 的修复工作；他本人仍会留在图形与内核社区，但暂不再担任维护者。这份最终拉取包含代码重构、<b>HDMI 2.1 的 FRL / TMDS 带宽检查修复</b>等，将在月底的 Linux 7.5 合并窗口中合入。Nikula 任内推动了 maintainer / committer 模型、drm-tip 集成树及相关工具链的建设。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Intel 显示驱动栈正处在 i915 → Xe 过渡与 intel-display 模块拆分的关键期，核心维护者交接的节奏直接影响 Linux 7.5 及之后新平台显示功能的推进；也是对 Intel 开源图形治理方式的一次重要交接检验。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-05.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-04.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-05</p>
+    <p>覆盖范围：2026-12-04（美东 EST）· AMDGPU 提交 34 补丁加入 SR-IOV PF 主机驱动 · Vulkan 1.4.370 带来 cooperative vector 等四项新扩展 · VKD3D-Proton 3.2 重写 DXIL-SPIRV · Nova Lake P Xe3P 在 Linux 7.5 默认启用 · Intel 显示驱动维护者 Jani Nikula 卸任交接</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
