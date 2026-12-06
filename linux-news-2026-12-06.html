@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-06</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 6 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-06.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-05.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Last-AMDGPU" target="_blank">AMD 提交 Linux 7.5 前最后一批图形补丁：GFX13 / RDNA5 与 DCN6 继续推进</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 4 日（美东），AMD 赶在 Linux 7.5 合并窗口前提交<b>最后一批计划内的 AMDGPU 图形驱动与 AMDKFD 计算驱动特性补丁</b>。本次 DRM-Next 拉取的核心主题依旧是 <b>RDNA5 / GFX13</b>：AMDKFD 侧新增 GFX13 的 <b>CWSR（Context Save Restore）trap handler</b>，并加入 GC 13 支持、profiler / SVM / SDMA / CRIU 等修复；图形侧新增 <b>MES 13 微引擎调度器</b>支持，以及被普遍认为是 RDNA5 显示控制器 IP 的 <b>DCN 6</b> 更新。显示相关的改动还包括 DC gamma 优化、DC 诊断与带宽更新、display i2c 修复、多流 OTG 修复、PSR / Replay 改进、ABM 更新与光标修复；其余为 TMZ、GPUVM、GC 12.x、UALink、老款 Mac、SR-IOV、运行时 PM 与挂起恢复等修复，并为 KFD 之外的 trap handler 支持铺垫基础设施。该拉取在 <b>Linux 7.4-rc6</b> 发布前夕送出——rc6 通常是下一个合并窗口接收新特性的截止点，因此这批补丁基本确定了 AMD 在 7.5 的特性边界。<a href="https://lore.kernel.org/dri-devel/20261204221223.143925-1-alexander.deucher@amd.com/" target="_blank">补丁拉取原文</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 Linux 7.5 中 AMD 新硬件支持与显示栈的最终拼图：GFX13 从基础 GC IP 扩展到 CWSR、MES 与 KFD 计算路径，意味着 RDNA5 的图形 / 计算能力正在同步打通；DCN6 与一系列 DC 修复则直接关系新卡的显示输出质量与多屏稳定性。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/FEX-2612-Released" target="_blank">FEX 2612 发布：JIT 加入 AVX-IFMA / VNNI，SHA1 优化提速 2 倍</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 模拟</span>
+      </div>
+      <div class="news-body">12 月 5 日，开源 x86_64→AArch64 用户态模拟器 <b>FEX 2612</b> 发布月度特性更新，该项目也被用于 Valve 的 Steam Frame。本期改动集中在 <b>JIT 代码路径</b>：新增 <b>AVX-IFMA</b>、<b>AVX-VNNI-INT8</b> 与 <b>AVX-VNNI-INT16</b> 三组指令扩展支持，并在 <b>WOW64</b> 模式下加入 AVX 支持；此外引入 <b>SHA1 peephole 优化，性能提升约 2 倍</b>，其余多项优化主要面向 <b>Wine / 游戏</b>场景。该版本还修复若干问题，并避免在 32 位 guest 空间中无谓占用 <b>8MB</b> 地址空间。<a href="https://fex-emu.com/FEX-2612/" target="_blank">项目发布说明</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>AVX-IFMA / VNNI 是 AI 推理与多媒体计算常用指令，把它们纳入 JIT 直接提升 ARM64 Linux 上运行 x86_64 计算负载与游戏的兼容性和效率；WOW64 的 AVX 支持和 SHA1 两倍提速，则对 Wine 游戏链与加密密集型程序有实际意义。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/D7VK-2.5-Released" target="_blank">D7VK 2.5 新增 Glide 兼容模式：向老游戏伪装 3dfx Voodoo 4 4500</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 5 日，基于 Vulkan 实现 Direct3D 7 / 6 / 5 / 3 的开源项目 <b>D7VK</b> 发布 <b>2.5</b> 版本（项目从 DXVK 分叉而来）。新版本加入 <b>ddraw.glideCompatibilityMode</b> 选项：部分老游戏会通过 DirectDraw 查询设备 / 适配器信息来决定是否走 Glide 路径，开启该模式后模拟器会回报一张 <b>3dfx Voodoo 4 4500</b> 显卡，从而让《GTA 2》等游戏正确选择 Glide 渲染分支。D7VK 还把<b>显示模式的上报与枚举重写为使用 DXVK 后端</b>，并修复多项问题。若游戏真正调用 Glide API，则还需配合另一个项目 <b>GXVK</b>（Glide-on-Vulkan）完成渲染。<a href="https://github.com/WinterSnowfall/d7vk/releases/tag/v2.5" target="_blank">GitHub 发布页</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>老游戏兼容层是 Linux 图形栈容易被忽视的一环：D7VK 用 Vulkan 承接 D3D3~7，再以 Glide 兼容模式补齐适配探测，可让一批依赖 3dfx 时代 API 的经典作品在现代 Linux 上原生运行；显示模式枚举改用 DXVK 后端也提升了与现行 DXVK 生态的一致性。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Vino-Driver-Redacted-Back" target="_blank">DisplayLink 开源驱动 Vino 恢复发布，开发者拟挑战 Synaptics 专利</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 驱动</span>
+      </div>
+      <div class="news-body">12 月 5 日消息，今年早些时候出现的开源、逆向工程并由 AI 辅助编写的 Rust 内核驱动 <b>Vino</b>，在遭 Synaptics 法律威胁下架后，现已<b>重新上线（部分代码被删除 / 遮盖）</b>。开发者 <b>Mike Lothian</b> 在邮件列表公开信中表示不认为 Synaptics 主张的两项英国专利 <b>GB2484736</b>（经 USB 等通用传输向外部显示器发送压缩显示数据）与 <b>GB2485613</b>（接收压缩显示数据、存入帧缓冲并按需解压的显示控制器）有效，正准备向英国知识产权局提出挑战，并给对方最后机会以<b>免版税许可或不起诉承诺</b>放行 Vino。他强调该驱动让已有 DisplayLink 扩展坞在 Linux 上原生使用（无需 out-of-tree 驱动），只会促进硬件销售；并要求撤回每周累加 2.5 万美元的索赔要求。若 <b>12 月 18 日</b>前未获回应，他将正式启动专利挑战。当前代码可在 <a href="https://github.com/FireBurn/Vino" target="_blank">GitHub</a> 获取。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>DisplayLink 是 USB 外接显示器 / 扩展坞在 Linux 上的关键通路，长期依赖厂商闭源驱动；Vino 若能量产并进入主线，将改变多屏显示生态。这场专利对峙也关系到逆向驱动开发的边界——一旦两项专利被撤销，影响的不只是这一个小项目。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Llamafile-0.10.7" target="_blank">Mozilla Llamafile 0.10.7 更新：llama.cpp v0.8 底座与早期 Agentfile 支持</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / AI</span>
+      </div>
+      <div class="news-body">12 月 5 日消息，Mozilla AI 的 <b>Llamafile 0.10.7</b> 发布，是其自 9 月以来的首个新版本（间隔三个月）。Llamafile 的目标是把 LLM 打包为<b>跨硬件 / 跨平台单文件</b>运行，降低本地推理的部署门槛。本次更新将底层 <b>llama.cpp 升级到 v0.8</b>、<b>Transcribe.cpp 升级到 v0.4.1</b>，改进文档、修复 Windows 使用问题、增强服务端能力，并在 CLI 与聊天模式中支持 <b>decision models</b>。另一个重点是<b>早期 Agentfile 支持</b>：Agentfile 是基于 <b>Agent.cpp</b> 的 CLI 智能体，由 Mozilla AI 的 Davide Eynard 开发，Agent.cpp 则以 llama.cpp 为底座、面向<b>小语言模型的本地 C++ 智能体</b>构建（相关改动见 <a href="https://github.com/mozilla-ai/llamafile/pull/1060" target="_blank">PR #1060</a>）。<a href="https://github.com/mozilla-ai/llamafile/releases/tag/0.10.7" target="_blank">发布说明</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>单文件分发是本地 LLM 真正走向普通用户的重要形态；三个月积压的更新一次性把 llama.cpp 底座推进到 v0.8，避免生态脱节。Agentfile 的早期落地则说明 Mozilla 正把本地小模型从「能跑」推进到「能组成智能体」，对端侧计算与隐私敏感场景值得跟踪。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-06.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-05.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-06</p>
+    <p>覆盖范围：2026-12-05（美东 EST）· AMD 提交 Linux 7.5 前最后一批 GFX13 / RDNA5 与 DCN6 补丁 · FEX 2612 JIT 加入 AVX-IFMA / VNNI、SHA1 提速 2 倍 · D7VK 2.5 新增 Glide 兼容模式 · DisplayLink 开源驱动 Vino 恢复发布并拟挑战 Synaptics 专利 · Llamafile 0.10.7 升级 llama.cpp v0.8 并引入早期 Agentfile 支持</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
