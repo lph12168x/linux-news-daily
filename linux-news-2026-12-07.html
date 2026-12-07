@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-07</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 7 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-07.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-06.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.4-rc6" target="_blank">Linux 7.4-rc6 发布：修复规模仍高于历史同期，图形驱动与 NVMe 修补密集</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 kernel</span>
+      </div>
+      <div class="news-body">12 月 6 日（美东），<b>Linux 7.4-rc6</b> 如期发布。Linus Torvalds 在发布公告中称候选版本正「非常缓慢地」缩小，但<b>仍远大于历史同期的 rc6</b>；本周改动以驱动、网络与自测为主，另有 VFS、SMB / Btrfs / XFS 文件系统以及 x86、arm64、parisc 架构的小型修复，其中包含<b>大量图形 / 显示驱动修复</b>与多处由 AI 辅助开发的回归修复。若一切顺利，<b>7.4 正式版将在圣诞节前约两周发布</b>（若需额外 rc 则可能再延一周）；Linus 同时要求 7.5 的拉取请求<b>在圣诞前全部备妥</b>，假期后再从容开合并窗口，不希望有人拖到节后。同批合入的还有<a href="https://www.phoronix.com/news/Linux-7.4-rc6-NVMe-Fixes" target="_blank">一组 NVMe 修复</a>：美光 <b>2100AI / AT</b> 车规与工业盘的 APST 表仅 256 字节但控制器会读取 512 字节，在启用 IOMMU 时有跨页越界风险，补丁改为分配并映射一块清零的 512 字节缓冲区；<b>UMIS AM6B0</b> 则新增 <b>NVME_QUIRK_DMAPOOL_ALIGN_512</b>，解决 ARM 版 ThinkPad T14s Gen 7 在重写入下因 PRP 列表越界访问而挂死的问题（该修复由 LLM 辅助定位）。此外 nvme-fc / nvme-tcp / nvme-multipath / nvmet 也修复了释放后使用、R2T 长度溢出、configfs 字符串溢出等问题。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>rc6 是特性冻结的关键节点，这批图形驱动修复基本划定 7.4 的最终形态；两条 NVMe 硬件 quirk 展示了内核如何兜底固件越界访问，尤其 ARM64 + IOMMU 环境下的 DMA 对齐问题对本机存储稳定性有直接影响。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/USB4STREAM-Coupling" target="_blank">Intel 为 USB4STREAM 加入 Coupling：三机互联直通叶节点，绕过中间主机 CPU</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 互连</span>
+      </div>
+      <div class="news-body">12 月 6 日消息，Intel 正在为 <b>USB4STREAM</b> 增加名为 <b>Coupling</b> 的新能力，目标 <b>Linux 7.5</b>。USB4STREAM 今年早些时候进入 Linux，可通过 USB4 / Thunderbolt 在主机间直接传输原始数据包；此次 Coupling 针对<b>三台及以上设备串联</b>的场景：当两台叶节点的流量需要经由中间主机转发时，传统做法会把数据复制到用户态再送回内核，而 Coupling 允许在叶节点之间建立<b>直达隧道</b>，中间主机的 CPU <b>完全不进入数据路径</b>，从而提升吞吐并降低延迟。该功能需要经由 <b>sysfs</b> 做专门配置，代码已合入 <a href="https://git.kernel.org/pub/scm/linux/kernel/git/westeri/thunderbolt.git/commit/?h=next&id=5d04a7e195d41d4cc8d93fd338d117377d917ae2" target="_blank">thunderbolt.git 的 next 分支</a>，预计在 7.5 合并窗口提交。微软也在最新 Windows 11 开发者版本中推进功能相近的 <b>USB4NET</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Thunderbolt / USB4 正在从外设总线演变为机器间高速互连；绕过中间主机 CPU 的直通路径对多机 GPU / 存储资源池、低延迟采集与计算集群互联都有价值，且 Linux 与 Windows 同步推进，值得关注其 2027 年落地情况。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Intel-Wildcat-Lake-R-Linux" target="_blank">Intel Wildcat Lake R 首个 Linux 补丁现身：IGEN6 EDAC 设备 ID 进入 7.5 队列</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 平台</span>
+      </div>
+      <div class="news-body">12 月 6 日消息，内核邮件列表出现首个指向 <b>Intel Wildcat Lake R</b> 的补丁，并已进入 <b>ras/ras.git（edac-for-next）</b>，预计随 <b>Linux 7.5</b> 合并窗口落地。改动本身很小：为 <b>IGEN6 EDAC</b> 驱动增加新的设备 ID（<b>0xfd05</b>），复用既有 Wildcat Lake 内存控制器配置，让该型号在上内核时即具备内存错误检测与上报能力。Wildcat Lake 是低于 Panther Lake / Core Ultra Series 3 的低成本 <b>Core Series 3</b> 平台，采用 <b>18A</b> 工艺、Cougar Cove 性能核与 Darkmont 能效核，<b>无 NPU 且图形规模缩减</b>。「R」后缀含义尚无定论：可能是类似 Panther Lake R 的加固版本，也可能是传闻中 2027 年采用 18A-P、4 个 P 核并支持 vPro 的 Wildcat Lake Refresh；补丁 v2 曾明确称其为沿用相同内存子系统的 refresh，v3 又删除了该表述。详见<a href="https://fosswire.org/news/first-linux-kernel-patch-adds-intel-wildcat-lake-r-support-t" target="_blank">补丁分析</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是该处理器首次在主线内核留下痕迹：EDAC 设备 ID 先行、后续再逐步补 GPU / 显示等驱动，是 Intel 新平台 Linux 支持的标准节奏。对关注图形栈的人而言，它预告了一款图形规模缩减、无 NPU 的新入门平台将进入 7.5 支持范围。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Zlib-Update" target="_blank">Linux 7.5 终于更新内核 zlib DEFLATE：从 1998 年的 1.1.3 升级至 1.2.3</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 kernel</span>
+      </div>
+      <div class="news-body">12 月 6 日消息，内核树内的 <b>lib/zlib_deflate</b> 代码长期停留在 <b>zlib 1.1.3（1998 年 7 月）</b>，即将在 <b>Linux 7.5</b> 迎来久违的上游同步。<b>Greg Kroah-Hartman</b> 主动认领 zlib 内核维护职责，并直言「并不是在真正维护这份代码，只是负责与上游 zlib 保持同步，因为长期以来似乎没人在关注」。随后他按<b>1.1.4 → 1.2.0 → … → 1.2.3</b> 逐级提交更新（1.2.3 发布于 2005 年），刻意拆成小步以便出现回归时能够 bisect。相关补丁位于 <a href="https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc.git/log/?h=char-misc-next" target="_blank">char-misc-next</a>，预计 12 月底开启的 7.5 合并窗口被合入。内核中的 zlib DEFLATE 被用于 <b>Btrfs / F2FS 压缩、Crypto API、崩溃转储压缩</b>等路径。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>压缩算法是文件系统与崩溃诊断的基础设施，28 年未同步的代码债权味十足；逐级升级既降低回归风险，也为后续跟进更现代的 zlib 版本铺路，对存储与内核压缩性能/安全性有长期影响。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/GNOME-Moose-1.0" target="_blank">GNOME 本地 AI 应用 Moose 1.0 发布：文生图、图片编辑放大与 PDF/照片取字</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / AI</span>
+      </div>
+      <div class="news-body">12 月 6 日消息，面向 <b>GNOME 桌面</b>的本地 AI 应用 <b>Moose</b> 发布 <b>1.0</b>。该项目基于 <b>GTK / libadwaita</b> 构建，推理后端使用 <b>Ollama</b>，主打在本机完成 AI 任务。1.0 新增<b>提示词生成图片</b>，并支持<b>图片编辑、放大</b>，以及从<b>照片或 PDF 中提取文字</b>；会话侧加入<b>聊天文件夹</b>等整理能力。Moose 1.0 已上架 <a href="https://flathub.org/apps/io.github.moooossee.Moose" target="_blank">Flathub</a>，本周 GNOME 生态的其他变化可见 <a href="https://thisweek.gnome.org/posts/2026/12/twig-277/" target="_blank">This Week in GNOME</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>本地推理正在从命令行工具走向桌面日常应用：图像生成/放大与文档取字都是典型的端侧 AI 负载，依赖本机 GPU/NPU 算力；Moose 以 Flatpak 分发，也降低了 GNOME 用户尝试本地模型的门槛。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-07.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-06.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-07</p>
+    <p>覆盖范围：2026-12-06（美东 EST）· Linux 7.4-rc6 发布，图形驱动与 NVMe 硬件 quirk 密集修复 · Intel USB4STREAM Coupling 实现三机互联 CPU 旁路直通 · Wildcat Lake R 首个内核补丁进入 7.5 队列 · Linux 7.5 将内核 zlib DEFLATE 从 1.1.3 升级至 1.2.3 · GNOME 本地 AI 应用 Moose 1.0 发布</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
