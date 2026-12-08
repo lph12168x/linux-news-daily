@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-08</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 8 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-08.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-07.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/LLVM-Begins-Landing-Intel-PISA" target="_blank">Intel GPU 可移植 ISA「PISA」开始进入 LLVM 主线：对标 NVIDIA PTX，端到端代码生成打通</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 计算</span>
+      </div>
+      <div class="news-body">12 月 7 日消息，Intel 面向 GPU 通用并行编程的 <b>PISA（Portable ISA）</b>本周开始进入 LLVM 主线。PISA 是一套<b>编程模型 + 中间指令集</b>，目标是既贴近硬件、获得「close to the metal」性能，又能在不同 GPU 型号 / 家族之间保持可移植，定位类似 NVIDIA 的 <b>PTX</b> 中间表示；<a href="https://intel.github.io/pisa/" target="_blank">规范已公开</a>。本次合入的补丁包括 <a href="https://github.com/llvm/llvm-project/pull/214094" target="_blank">PISA 目标注册与后端桩</a>、<a href="https://github.com/llvm/llvm-project/pull/214096" target="_blank">IR intrinsics</a>、<a href="https://github.com/llvm/llvm-project/pull/214107" target="_blank">寄存器文件 / 指令集 / MC 层</a>、<a href="https://github.com/llvm/llvm-project/pull/214373" target="_blank">GlobalISel lowering</a>、<a href="https://github.com/llvm/llvm-project/pull/214378" target="_blank">指令选择器</a>、<a href="https://github.com/llvm/llvm-project/pull/214559" target="_blank">代码生成流水线与 lowering passes</a>以及 <a href="https://github.com/llvm/llvm-project/pull/214647" target="_blank">汇编打印器</a>，由此形成<b>完整的端到端代码发射链路</b>；仍有<a href="https://github.com/llvm/llvm-project/pulls?q=is%3Apr%20state%3Aopen%20%22PISA%22" target="_blank">大量 PISA PR 待合入</a>。相关代码将出现在<b>约 2027 年 2 月底发布的 LLVM 24.1</b> 中，Intel Compute Runtime 在 Windows / Linux 上的 GPU 计算栈也依赖 LLVM。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 Intel GPU 计算栈近年最重要的一次底层布局：统一的可移植 ISA 让同一份中间代码跨 Xe 各代运行，直接对标 CUDA PTX 生态。对做 GPU 计算与编译器的人而言，LLVM 24.1 是可开始评估这条新工具链的第一个时间节点。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/FastFlowLM-Fully-Open-Source" target="_blank">AMD Ryzen AI NPU 推理后端 FastFlowLM 实现「完全开源」：内核与权重转换器全部开放</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-npu">NPU / AI</span>
+      </div>
+      <div class="news-body">12 月 7 日，<b>FastFlowLM 1.0.15</b> 发布，同时确认其 NPU 后端自 12 月 4 日起已<b>完全开源</b>。FastFlowLM 起源于大学研究项目，开发团队今年夏天加入 AMD，是今年让 <b>Ryzen AI NPU 在 Linux 下真正可用</b>的关键推理运行时，8 月起被纳入 <b>ROCm</b> 生态，并已被 Lemonade AI 服务器、Unsloth Desktop 等采用。此前其 NPU 支持中仍有<b>预编译二进制组件</b>；现在<b>引擎库、NPU 内核（.xclbin）与权重转换器</b>全部放入 <a href="https://github.com/ROCm/FastFlowLM/tree/main/flm-dev-kit" target="_blank">flm-dev-kit 目录</a>，每部分都附有构建说明，除 linux-firmware.git 中的 NPU 固件外不再依赖二进制 blob。1.0.15 还新增在 NPU 上运行 <b>qwen4:35b-a3b（35B MoE 视觉模型）</b>支持、多项性能优化、新的服务端 API 与 GPU 后端改进。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>端侧 NPU 的最大落地障碍往往不是算力而是闭源运行时：此前 Linux 上 Ryzen AI NPU 长期无法实用。全部组件开源后，发行版打包与第三方工具集成的障碍大幅降低，也让 NPU 内核与量化/权重转换流程可被审计和定制，值得端侧 AI 开发者跟进。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/amd-aocc-6-halo" target="_blank">AMD AOCC 6.0 在 Ryzen AI Max+ 实测：对比 GCC 16.2 与 Clang 23.1， Zen 5 上胜负分明</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 编译器</span>
+      </div>
+      <div class="news-body">12 月 7 日发布的评测首次测试了上个月随 EPYC 9006 亮相的 <b>AMD AOCC 6.0</b>。它基于较旧的 <b>LLVM Clang 21 分支</b>并搭配 <b>AOCL 6.0</b> 库，本次在 <b>Ryzen AI Max+ 395（Strix Halo / Zen 5）</b>的 GMKtec EVO-X2 迷你主机上，与 Fedora Workstation 45 自带的 <b>GCC 16.2、LLVM Clang 23.1</b> 对比，统一使用 <b>-O3 -march=native</b>。总体结果<b>因负载而异、没有全面碾压</b>：AOCC 在 <b>Valkey 内存数据库</b>上持续领先，在 <b>uvg266 与 x265 视频编码</b>中均以微弱优势夺冠，<b>C-Ray 光线追踪</b>与部分 <b>OpenSSL 4.1 加密</b>测试也拿到第一，Liquid-DSP 数字信号处理上 AOCC 与 Clang 均快于 GCC；<a href="https://www.phoronix.com/review/amd-aocc-6-halo/6" target="_blank">结论页</a>指出其仍有多处值得利用的性能优势，但也意外其继续基于 2025 年 8 月的 Clang 21，而非当时的稳定版 Clang 23。<b>Zen 6 / EPYC 9006</b> 上的测试待后续安排。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Strix Halo 这类高带宽 APU 同时承担 CPU、GPU 与本地 AI 推理负载，编译器选择直接影响实际能效。评测显示 AMD 自研编译器在编码、数据库与光线追踪等场景仍有小幅但稳定的优势，是追求极致性能时值得并列测试的选项；同时提醒我们 AOCC 的基础 LLVM 版本明显滞后。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/LLVM-Model-Arrow-Panther-Lake" target="_blank">LLVM 让 Arrow Lake / Panther Lake / Wildcat Lake 改用 Lunar Lake 调度模型</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 编译器</span>
+      </div>
+      <div class="news-body">12 月 7 日消息，LLVM 主线已把 <a href="https://github.com/llvm/llvm-project/pull/248366" target="_blank">PR #248366</a> 合入：面向 <b>Intel Arrow Lake、Arrow Lake-S、Panther Lake 与 Wildcat Lake</b> 的代码生成，不再沿用旧的 <b>Alder Lake 调度模型</b>，而是改用 <b>Lunar Lake 模型</b>。理由是 Panther Lake 与 Wildcat Lake 在 LLVM 中还没有各自的专属微架构模型，与其继承 Alder Lake，不如先复用更接近的 Lunar Lake；Arrow Lake 则本来就和 Lunar Lake 一样采用 <b>Lion Cove 性能核</b>，旧模型明显不合适。该改动于上周日合入 Git，<b>未提供量化性能数据</b>，将随<b>明年春季的 LLVM 24</b> 发布；在 24 发布前仍有可能加入真正的 Panther Lake / Wildcat Lake 专属模型。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>调度模型决定指令发射顺序与端口选择，对生成代码的每周期指令数影响很大。大量新 Intel 平台此前一直借用 Alder Lake 模型，这次统一换到 Lunar Lake 是编译栈追赶硬件的一步；对在 Linux 上做跨代性能对比的人，也意味着 LLVM 24 前后的基准数据不能直接横比。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-MD-RAID6-Faster-x86_64" target="_blank">Linux x86_64 MD RAID6 重写 x4 校验代码：AVX-512 路径单次写入耗时最多降低 78%</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 kernel</span>
+      </div>
+      <div class="news-body">12 月 7 日消息，开发者 <b>Miroslav Cimerman</b> 提交的一组补丁将显著提升 x86_64 下软件 <b>RAID6</b> 的性能，改动集中在手写的 x4 <b>xor_syndrome</b> 汇编函数：把原来的<b>非临时存储（non-temporal store）</b>改为<b>普通对齐存储</b>，影响通用 x86_64 路径以及 <b>AVX2 / AVX-512</b> 优化路径。按<a href="https://lore.kernel.org/linux-raid/20261109030805.25709-1-mc@raidlab.org/" target="_blank">补丁说明</a>，md 在一次写入中会两次调用 xor_syndrome 操作同一 P/Q 页（先移除旧数据、再加入新数据）；非临时存储会把 P/Q 逐出缓存并触发 sfence 等待写回，紧接着的第二次读取只能从内存重新取数。x1 / x2 版本早在 2016 年就改成了普通存储，x4 与 AVX2 / AVX-512 版本一直保留旧做法。实测<b>单次写入耗时在 AVX-512 路径最多下降 78%、AVX2 路径最多下降 66%</b>。补丁已进入 Andrew Morton 的 <b>MM Git</b> 分支，有望合入 <b>Linux 7.5</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>软件 RAID6 的奇偶校验是典型 SIMD 密集负载，这 66%~78% 的单次写入耗时下降来自一个很小的缓存行为修正——同一份数据被反复逐出缓存。对使用 mdadm 软件阵列的机器，尤其多盘大块顺序写入场景，这是 7.5 中性价比极高的性能改进。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-08.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-07.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-08</p>
+    <p>覆盖范围：2026-12-07（美东 EST）· Intel GPU 可移植 ISA PISA 进入 LLVM 主线，端到端代码生成打通 · FastFlowLM NPU 后端实现完全开源 · AMD AOCC 6.0 在 Ryzen AI Max+ 上的编译器实测 · LLVM 为 Arrow Lake / Panther Lake 改用 Lunar Lake 调度模型 · Linux x86_64 MD RAID6 校验性能大幅提升</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
