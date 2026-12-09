@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-09</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 9 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-09.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-08.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/windows-linux-zbook-g1a-2026" target="_blank">Strix Halo 旗舰本双系统重测：Ubuntu 26.10 在 120+ 项基准中整体领先 Windows 11 约 24%</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 8 日发布的 7 页评测在 <b>HP ZBook Ultra G1a</b> 上重新对比 Windows 11 与 Linux：AMD 提供的送测机配备 <b>Ryzen AI Max+ PRO 395（16 核 Zen 5）</b>、<b>128GB LPDDR5-8000</b>、2TB 三星 NVMe 与 <b>Radeon 8060S</b> 核显；Windows 11 Pro 为 11 月 30 日全更新状态，对照组分别是<b>开箱即用的 Ubuntu 26.10（Linux 7.3 + Mesa 26.2）</b>与<b>12 月 2 日的 Linux 7.4 Git + Mesa 26.3-devel</b>，BIOS 设置完全一致。按 <a href="https://www.phoronix.com/review/windows-linux-zbook-g1a-2026/7" target="_blank">结论页</a>，<b>120 多项原生基准的几何均值显示 Ubuntu 26.10 比 Windows 11 快约 24%</b>。具体到图形侧，GravityMark 的 OpenGL / Vulkan（含 Vulkan 光追）均由 Linux 领先，Unigine OpenGL 测试优势明显，且升级 7.4 + Mesa 26.3 后还有进一步提升；OpenCL 中 Hashcat 在 Ubuntu 上更快，FluidX3D 两系统接近。CPU 侧 Blender 5.3 渲染 Linux 大胜，但 <b>HIP 后端下 Windows 反而快于 Ubuntu 的 ROCm</b>；V-RAY / Indigo 的 CPU 渲染 Ubuntu 明显领先（7.4 略低于 26.10 默认），LuxCore 则是 26.10 落后、7.4 反超（疑与调度器改动有关），Embree 光追 Linux 更快。评测也提到 7.4 在个别项目上疑似存在回退，需另行排查。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是同一台 Strix Halo 机器在两端生态都「成熟后」的横评，不再是早期驱动不平衡的快照：核显图形、光追与 OpenCL 全面倒向 Linux，且新内核 + Mesa 还能再榨出性能。对关注 AMD APU / ROCm 的人，24% 的整体差距与 HIP 后端这个例外都值得作为选型与后续优化的依据。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMD-MLIR-AIE-1.5" target="_blank">AMD 发布 MLIR-AIE 1.5：首次支持 AIE4 / NPU3，为 Zen 6 下一代 Ryzen AI NPU 铺路</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-npu">NPU / AI</span>
+      </div>
+      <div class="news-body">12 月 8 日，AMD 发布 <b>MLIR-AIE 1.5</b>。这是 AMD/Xilinx 推出的<b>贴近硬件的 Python API</b>，用于在 Windows / Linux 上为 Ryzen AI NPU / AI Engine 编写程序。本次最重要的变化是<b>新增对 AI Engine 4（AIE4）/ NPU3 的支持</b>——外界普遍认为它就是<b>2027 年初随 Zen 6 客户端平台亮相的下一代 Ryzen AI NPU</b>。此前数月 Linux 内核侧 AMDXDNA 加速器驱动已在进行 AIE4 相关开发，如今用户态组件开始跟上：新版本提供面向 AIE4 核心的编译器改动、<b>IRON JIT 支持</b>，以及为新 NPU 核心生成代码和派发工作的栈调整；同时扩展了现有 Ryzen AI NPU 的 <b>AIEVec lowering</b>、改进 <b>OpenFIFO lowering</b>，并带来多项工具链更新。Phoronix 指出下一代 Ryzen AI NPU 的算力预计将明显高于当前产品。详细变更见 <a href="https://github.com/Xilinx/mlir-aie/releases/tag/v1.5.0" target="_blank">GitHub v1.5.0 发布页</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>NPU 的可用性取决于内核驱动与用户态工具链是否同步就位。AIE4 在内核侧推进数月后，编译器与 JIT 终于在用户态落地，意味着 Zen 6 平台的端侧 AI 开发可以提前开始适配；上周 FastFlowLM 后端完全开源、本周 MLIR-AIE 跟进，AMD 正在把 NPU 软件栈的完整度补齐。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/DXVK-3.2.1" target="_blank">DXVK 3.2.1 紧急发布：临时关闭 Blackwell 描述符堆，绕过 NVIDIA 驱动 GPU 挂死</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 8 日，<b>Philip Rebohle</b> 发布 <b>DXVK 3.2.1</b>，这是基于 Vulkan 的 Direct3D 8~11 实现层在上周 3.2 版之后的快速跟进版本。最关键的改动是<b>在 NVIDIA RTX 50 Blackwell 显卡上临时禁用描述符堆（descriptor heap）的使用</b>，以绕过 NVIDIA Linux 驱动在使用描述符堆时导致 <b>GPU 挂死</b>的问题。<a href="https://github.com/doitsujin/dxvk/issues/6067" target="_blank">对应 issue</a> 显示，即使用最新的 <b>R620</b> 驱动，Blackwell 上的挂死报告仍然大量出现；3.2 版本刚把描述符堆改为默认开启，因此 3.2.1 立即回退了这一路径。此外本版修复了影响 <b>DayZ</b> 与 <b>Warhammer 40K: Darktide</b> 等游戏的 <b>Direct3D 9 回归</b>，并修正 Spider Man 2022、Dawn of War 4 等 Steam Play 游戏的问题。详情见 <a href="https://github.com/doitsujin/dxvk/releases/tag/v3.2.1" target="_blank">DXVK v3.2.1 发布说明</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是「新特性上线即遇驱动回归」的典型案例：3.2 才默认开启的描述符堆在 Blackwell 上直接触发挂死，说明 Vulkan 描述符管理路径与 NVIDIA 新驱动之间仍有兼容性裂缝。对用 Proton / DXVK 在 Linux 上玩 RTX 50 系列的用户，升级 3.2.1 是当前最直接的规避手段。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/LLVM-2026-Znver4-Sched-Fixes" target="_blank">LLVM 用 llvm-exegesis 实测修正 Zen 4 调度模型：延迟与吞吐条目逐步对齐真实硬件</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 编译器</span>
+      </div>
+      <div class="news-body">12 月 8 日消息，继上周 Intel Arrow Lake / Panther Lake 改用 Lunar Lake 调度模型之后，LLVM 主线的 <b>AMD Zen 4（znver4）调度模型</b>也在本周获得修正。<a href="https://github.com/llvm/llvm-project/issues/246724" target="_blank">问题单 #246724</a> 由 Google 波兰的编译器工程师 <b>Przemysław Leśniak</b> 两周前提出：他在 <b>Ryzen 7 7800X3D</b> 上用 LLVM 的机器指令基准工具 <b>llvm-exegesis</b> 测量真实硬件，发现模型中的延迟与吞吐条目与实测不符，全量对比有 <b>3000 多条指令不匹配</b>，于是借助 AI 从噪声中筛选规律。目前已合入的修正包括 <a href="https://github.com/llvm/llvm-project/pull/249770" target="_blank">VFMSUB231SSZrkz_Int</a> 与 <a href="https://github.com/llvm/llvm-project/pull/248233" target="_blank">标量 WriteFMA 资源吞吐</a>；仍有 <b>VALIGND/Q、VDPBF16PS、VEXPANDPD/PS 以及 512 位载入/存储</b>等待处理。值得注意的是，LLVM 中的 <b>znver5 / znver6 目标目前仍直接沿用 Zen 4 模型</b>，本次修正也会波及它们。官方尚未给出量化性能数据。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>调度模型的延迟 / 吞吐数据直接决定指令排布，误差会无声地拖慢生成代码。znver5 与 znver6 目前还借用了 znver4 模型，意味着这次修正的影响面覆盖 Zen 4 到 Zen 6 三代；用 llvm-exegesis 实测 + AI 辅助筛选来维护模型，也是编译器调优方式的一个值得关注的变化。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/OpenShot-4.3" target="_blank">OpenShot 4.3 引入完整 Vulkan 视频管线：35 种特效与 24 种混合模式全覆盖，最高提速 71.4 倍</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 多媒体</span>
+      </div>
+      <div class="news-body">12 月 8 日消息，跨平台开源视频编辑器 <b>OpenShot 4.3</b> 已于本周一发布，最大的变化是引入了<b>完整的 Vulkan 加速视频管线</b>。新管线覆盖<b>全部 35 种视频特效与 24 种片段混合模式</b>，官方测试显示相比原有 CPU 管线<b>最高可达 71.4 倍性能</b>。除管线重构外，4.3 还带来全新的 <b>GPU 检查器（GPU inspector）</b>、导出时的 <b>GPU 编码</b>、屏幕与摄像头录制集成，以及更好的 <b>HDR 支持</b>等改进。OpenShot 4.3 支持 Linux、macOS 与 Windows，详情见 <a href="https://www.openshot.org/blog/2026/12/04/openshot-4-3-vulkan-gpu-acceleration/" target="_blank">OpenShot 官方博客</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>桌面视频编辑是 GPU 加速落地最直观的场景之一：把 35 个特效与 24 种混合模式整体迁到 Vulkan，而不是只加速个别滤镜，让开源剪辑工具在 Linux 上的实时预览有了质变基础；GPU 编码与 HDR 支持也让它在桌面显示链路上更贴近当下硬件。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-09.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-08.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-09</p>
+    <p>覆盖范围：2026-12-08（美东 EST）· Strix Halo 旗舰本双系统重测：Ubuntu 26.10 整体领先 Windows 11 约 24% · AMD MLIR-AIE 1.5 首次支持 AIE4 / NPU3 · DXVK 3.2.1 绕过 Blackwell 驱动挂死 · LLVM 实测修正 Zen 4 调度模型 · OpenShot 4.3 引入完整 Vulkan 视频管线</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
