@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-10</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 10 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-10.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-09.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMD-More-GFX13-Mesa-27.0" target="_blank">AMD 向 Mesa 27.0 合入更多 GFX13 支持，RDNA5 计算寄存器与 LDS 规格浮出水面</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 9 日，AMD 向 <b>Mesa 27.0-devel</b> 合入了更多 <b>GFX13</b> GPU IP 支持代码；外界普遍认为 GFX13 就是下一代 <b>RDNA5</b> 显卡所用的硬件块。此前 AMDGPU 内核驱动已开始出现 RDNA5 支持，Mesa 侧也完成了 RADV Vulkan 与 RadeonSI Gallium3D 的初步 bring-up，本次补丁则补齐了 GFX13 相较 GFX12 及更早世代的大量差异。<br>从补丁中可确认的关键规格：<b>计算着色器的 user SGPR 从 16 个翻倍到 32 个</b>；<b>每个 CU 的 LDS 上限从 64KB 提升到 96KB、每个 WGP 达 192KB</b>；<b>Graphics L2 缓存被标记为 "far"，GFX13 不再有 MALL（Memory Attached Last Level Cache）</b>。此外还有一批 GFX13 寄存器变更一并合入。Mesa 27.0 预计 <b>2027 年第一季度</b>发布，而 RDNA5 显卡据传 <b>2027 年下半年</b>才上市，开源驱动支持有望在产品发布前就绪。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>SGPR 与 LDS 容量直接影响着色器编译器的资源分配和计算负载表现，L2/MALL 的变化还会牵动显存层次优化。对 AMD GPU 生态而言，驱动代码先于硬件大量合入意味着 RDNA5 的软件栈准备度值得持续跟踪。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Mesa-26.3.2-Released" target="_blank">Mesa 26.3.2 稳定版发布：数十项图形驱动修复，Intel ANV / D3D12 改动尤为集中</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 9 日，<b>Mesa 26.3.2</b> 点版本发布，比原计划晚了不到一周。该版本汇集了稳定分支上的<b>数十项回溯修复</b>，覆盖多个开源 OpenGL / Vulkan 驱动。<br>其中 Intel 侧变化最显眼：<b>ANV Vulkan 驱动的新 Jay 着色器编译器</b>获得多项修复；Mesa 中的 <b>D3D12 及其他微软相关代码</b>也有大量改动。Radeon <b>RADV</b> 方面包含从潜在 GPU 挂死到未绑定着色器查找等一系列修正；<b>Nouveau 与 NVK</b> 同样拿到若干修复。Phoronix 指出单条改动大多不算突出，但整体构成了相当可观的一轮稳定性维护。完整补丁列表见 <a href="https://lists.freedesktop.org/archives/mesa-dev/2026-December/226731.html" target="_blank">mesa-dev 邮件列表</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是面向普通用户的稳定分支更新：Jay 编译器、D3D12 路径与 RADV 挂死修复都会直接影响日常游戏与桌面体验。若近期遇到 Intel 或 AMD 显卡的图形异常，升级到 26.3.2 是低风险的第一步。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Open-IOV-1.0-Pre-Release" target="_blank">Open-IOV 1.0 预发布：无需 vGPU 授权，未修改的 NVIDIA 驱动即可在虚拟机中跑 CUDA / Vulkan</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 虚拟化</span>
+      </div>
+      <div class="news-body">12 月 9 日消息，开源项目 <b>Open-IOV</b> 本周放出 <b>1.0 预发布版</b>，提供一个干净的开源虚拟化层，让<b>未经修改的 NVIDIA Linux 驱动</b>直接在虚拟机内运行，并获得 <b>CUDA、PyTorch、vLLM、OpenGL 4.6、Vulkan 1.4 与 DXVK</b> 等硬件加速能力，无需 NVIDIA vGPU 许可证，也不受 GeForce 显卡限制。<br>其实现方式是在 <b>VFIO mediated device</b> 之上模拟 NVIDIA <b>GSP / GSP-RM 固件接口</b>；内核模块 <b>vgsp.ko</b> 负责虚拟 GSP、控制状态、地址翻译以及在物理 GPU 上执行 guest 提交的工作。项目自述为「模拟接口、透传工作、不打任何补丁」：guest 驱动、host 驱动、固件与 hypervisor 均保持原样。用户态代码采用 <b>BSD 3-Clause</b>、内核模块采用 <b>GPLv2</b>，源码在 <a href="https://github.com/arthurrasmusson/open-iov" target="_blank">GitHub</a>，更多说明见 <a href="https://vgpu.io/blog/open-iov-vgsp/" target="_blank">vGPU.io 博客</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>GPU 虚拟化长期被专有 vGPU 授权与驱动修改束缚。Open-IOV 走的是固件接口模拟路线，如果能在真实硬件上稳定跑通，将明显降低 AI 推理与图形虚拟化的门槛；对关注 GPU 资源池化和计算隔离的团队尤其值得跟踪。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Nova-Rust-DRM" target="_blank">Linux 7.5 将提供 Nouveau / Nova 一键切换，Rust 编写的 NVIDIA DRM 驱动更接近实用</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 内核</span>
+      </div>
+      <div class="news-body">12 月 9 日消息，NVIDIA 与 Red Hat 正在推进的 Rust DRM 驱动 <b>Nova</b>，其相关改动本周已送入 <b>DRM-Next</b>，面向 <b>Linux 7.5</b> 合并窗口。<br>面向终端用户的关键新增是一个 <b>DRM_NOUVEAU_BIND_GSP</b> Kconfig 构建选项，用于控制 GSP 显卡默认是否加载 Nouveau；同时新增启动参数 <b>nouveau.bind_gsp=0</b>，在内核同时编入两套驱动时让系统回退到 <b>Nova</b>。由于 Nova 只支持 <b>图灵及更新、具备 GSP 的 NVIDIA GPU</b>（约等于 GTX 16 / RTX 20 及以后），这实际上为这些显卡提供了一个对比两套驱动的开关。<br>同批 Rust DRM 更新还包括：为 <b>r000 固件</b>改进 GSP 固件处理、引入 <b>GMC 消息基础设施</b>、<b>typed NVKV 编解码支持</b>、统一 Falcon 微控制器镜像加载与启动、图灵修复、vGPU 模式工作，以及降低 GSP 轮询延迟等。详见 <a href="https://lore.kernel.org/dri-devel/DNFNA07IE3X4.HSZ83HQJBK5D@kernel.org/" target="_blank">DRM Rust pull request</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>把驱动选择做成构建选项加启动参数，意味着 Nova 已从「开发者自测」迈向「用户可对比验证」。对关注 Rust 内核驱动、NVIDIA GSP 架构或 vGPU 支持的人来说，这个开关是评估 Nova 成熟度的直接入口。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-RAID5-Improvement" target="_blank">Linux 7.5 软件 RAID5/RAID6 提速：条带哈希表随缓存扩容，随机读最高提升 30%</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 存储</span>
+      </div>
+      <div class="news-body">12 月 9 日消息，除已列入 Linux 7.5 的 x86_64 MD RAID6 校验优化外，MD 子系统本周又排队了一项面向<b>软件 RAID5 / RAID6</b> 的改进。作者 <b>Miroslav Cimerman</b> 指出，条带哈希表原本固定为一页（4KiB 页面下 512 个桶）；当 <b>stripe_cache_size</b> 达到上限 32768 时，平均每个桶挂 64 个条带，随机 I/O 下每次查找都要在关中断、持锁的状态下走完整条链，既耗 CPU 又加剧锁竞争。<br>补丁在写入 stripe_cache_size 时按「每桶约 2 个条带」<b>动态扩容哈希表</b>并取 2 的幂，分配失败则保留旧表；32768 缓存下新表约 128KiB，迁移约 2.4 万个条带在 Xeon 机器上耗时约 2ms。实测（双 Xeon E5-2699 v3、内存盘）：<b>RAID-6 4+2 4K 随机写 320k → 355k IOPS（+11%）</b>，<b>RAID-5 5+1 随机写 437k → 514k IOPS（+18%）</b>，<b>RAID-6 降级随机读 543k → 705k IOPS（+30%）</b>；EPYC 9455 + 6 块 PCIe 5.0 NVMe 上 2MiB 顺序写 <b>10342 → 13523 MiB/s（+31%）</b>。每次 I/O 的 CPU 时间在 Xeon 上降低 <b>21%~34%</b>，EPYC 上随机 / 顺序分别降低 12% / 49%。默认 stripe_cache_size 下行为不变。补丁见 <a href="https://lore.kernel.org/all/20261116133954.5111-1-mc@raidlab.org/" target="_blank">内核邮件列表</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>几十行代码换来最高 30% 的随机读与近半的 CPU 时间下降，是有明确量化收益的内核优化。对软件 RAID 承载的数据库、分布式存储或计算数据面，这项改动的实际价值高于许多新特性；也与 Linux 计算 / I/O 性能的持续优化方向一致。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-10.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-09.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-10</p>
+    <p>覆盖范围：2026-12-09（美东 EST）· AMD 向 Mesa 27.0 合入更多 GFX13 / RDNA5 支持 · Mesa 26.3.2 发布数十项驱动修复 · Open-IOV 让未修改的 NVIDIA 驱动在虚拟机中跑 CUDA/Vulkan · Linux 7.5 提供 Nouveau/Nova 切换开关 · 软件 RAID5/RAID6 条带哈希表优化最高提速 30%</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
