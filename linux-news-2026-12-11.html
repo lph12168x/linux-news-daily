@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-11</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 11 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-11.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-10.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMDGPU-Linux-Enabling-NVE" target="_blank">AMD 开源驱动开始启用 NVE「神经视频引擎」，RDNA5 / GFX13 媒体管线初现</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 多媒体</span>
+      </div>
+      <div class="news-body">12 月 10 日，继此前一系列 GFX13（外界普遍认为对应下一代 <b>RDNA5</b>）内核与 Mesa 补丁之后，AMD 又在开源 <b>AMDGPU</b> 内核驱动中送出一组新硬件块的 bring-up 补丁，其缩写确认为 <b>NVE — Neural Video Engine（神经视频引擎）</b>。<br>首批代码启用了 <b>NVE v0.5 与 v0.5.1</b> 两个版本：解码侧覆盖 <b>MPEG4 AVC、HEVC、JPEG、VP9、AV1</b>，编码侧覆盖 <b>AV1、HEVC、MPEG4 AVC</b>，同时包含 JPEG 处理与<b>视频后处理（VPP）</b>；VPP 代码中还出现「VPP_ML」字样，可能暗示机器学习辅助的后处理，但补丁本身未给出确认说明，也未见 AV2 / H.266（VVC）相关代码。<br>补丁同时引用了预期与 GFX13 搭配的 <b>SMU15</b> 系统管理单元，却没有出现 VCN 6.0 的痕迹，因此 NVE 很可能是 <b>VCN（Video Core Next）</b> 的继任者。代码目前处于评审阶段，考虑到时间节点，<b>最早也要到 Linux 7.6</b> 才可能合入。原文与补丁背景见 Phoronix 报道及 <a href="https://fosswire.org/news/amd-posts-amdgpu-patches-for-nve-neural-video-engine-on-rdna" target="_blank">FOSSWire 摘要</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>视频编解码与后处理是 GPU 媒体栈的核心能力，VCN 到 NVE 的更替意味着 RDNA5 世代的开放驱动路线图已经提前浮现。VPP_ML 若最终坐实，将把 ML 辅助画质处理直接纳入开源内核驱动；对浏览器、播放器和转码流水线的 VA-API 支持尤其值得跟踪。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Intel-CRI-Stable" target="_blank">Intel Crescent Island 在 Linux 7.5 转为「稳定」支持，Xe 驱动默认启用 GPU D 系列</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / AI 加速</span>
+      </div>
+      <div class="news-body">12 月 10 日消息，面向 2027 年上市的企业级 AI 加速卡 <b>Intel GPU D 系列（代号 Crescent Island，CRI）</b>，即将在 <b>Linux 7.5</b> 中去掉 <b>force_probe</b> 限制：当前内核必须通过 <b>xe.force_probe=[PCI-ID]</b> 模块参数手动开启，新内核则会由 <b>Xe 驱动自动识别并启用</b>。<br>Crescent Island 是 Intel 去年 10 月公布的独立显卡，基于 <b>Xe3P</b> 架构，配备最高 <b>480GB LPDDR5X</b> 显存，主要瞄准大语言模型推理。过去数个内核周期里，内核侧与用户态（<b>Intel Compute Runtime</b> 的 Level Zero / OpenCL 支持）持续补齐；这次解除 force_probe 被维护者视为成熟度达标。<br>当日 <a href="https://lore.kernel.org/dri-devel/axrs-vFKvNkJ8wDo@fedora/" target="_blank">drm-xe-next pull request</a> 也提醒，媒体处理仍有<b>地址位限制</b>待修复，相关 -fixes 系列尚在评审。同一批次还新增了 <b>Nova Lake P 图形设备 ID 0xD74F</b>。Linux 7.5 合并窗口约在本月底开启，稳定版预计 2 月底发布，时间上仍早于 Crescent Island 零售。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>force_probe 的移除是从「开发者可用」走向「发行版默认可用」的关键门槛，尤其对需要大显存跑 LLM 的 AI 加速器而言。结合 480GB LPDDR5X 与已就位的 Level Zero / OpenCL 用户态，这条线值得 AI 推理与 GPU 虚拟化方向持续跟踪，但媒体地址位限制仍是待补短板。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Apple-DT-M4-M5" target="_blank">Linux 7.5 初次支持 Apple M4 Pro/Max 与 M5 机型：设备树先行，帧缓冲可显示</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / ARM</span>
+      </div>
+      <div class="news-body">12 月 10 日，Apple 设备树（DT）更新已被送往 SoC 树，排队进入预计月底开启的 <b>Linux 7.5</b> 合并窗口。继 Linux 7.4 加入基础 M4 设备树后，本轮新引入 <b>M4 Pro / M4 Max</b> 及相应机型：14 与 16 英寸 MacBook Pro（M4 Pro / M4 Max，2024）、Mac mini（M4 Pro，2024）和 Mac Studio（M4 Max，2025）；此外首次为 <b>M5</b> 的 MacBook Pro 14 英寸（j704）与 MacBook Air 13/15 英寸（j813 / j815）建立设备树。<br>支持程度仍非常有限：设备树只包含 <b>CPU 核心、中断控制器、看门狗、串口、引脚控制器、I2C 和帧缓冲</b>，提交说明称这只是「未来开发的基础」。M5 j704 已在 <b>macOS 26.6 iBoot/固件 + 最新 m1n1</b> 下完成启动测试，但<b>加速图形与大部分硬件功能尚不可用</b>。<br>同批更新还为 Apple M3 添加 NVMe、PCIe、CPU 频率节点与绑定，基础 M3 的 SMC 现已能读取硬件传感器并支持重启；另加入 A18 Pro 的 pinctrl / I2C 节点、M1/M2 的 USB4 / Thunderbolt 复位控制器节点及若干修复。完整改动见 <a href="https://lore.kernel.org/lkml/20261210195327.44010-1-sven@kernel.org/" target="_blank">SoC 树 pull request</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>主线内核对 Apple Silicon 的推进方式一直是「设备树先行、驱动随后」：帧缓冲可用意味着能进控制台并展开后续调试，而 GPU / 显示加速仍空白。M5 与 M4 Pro/Max 进入主线，为将来在 Apple 硬件上评估图形栈与异构计算打开了入口。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Better-DRM-Log" target="_blank">Linux 7.5 改进 drm/log：HiDPI 自动整数缩放与更快的二维码生成</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / DRM</span>
+      </div>
+      <div class="news-body">12 月 10 日消息，<b>drm/log</b> 是 Linux 内核中通过 <b>DRM</b> 接口把内核日志直接渲染到屏幕的客户端，无需依赖 framebuffer console 或虚拟终端（VT）。面向 <b>Linux 7.5</b>，这一组件迎来两项实用改进。<br>最主要的是新增<b>自动整数缩放</b>：在 HiDPI 屏幕上，如果用户没有手动指定缩放系数，drm/log 会按显示器逐一选择合适的放大倍数，默认目标约为 <b>120×50 字符</b>；不希望自动缩放时可用 <b>scale</b> 模块参数自行指定。此外，<b>二维码生成性能</b>也得到优化。<br>相关改动上周随 <a href="https://lore.kernel.org/dri-devel/2c0e83b2-f2f8-461b-8d87-d90bb23829db@linux.intel.com/" target="_blank">drm-misc-next</a> 送出。同一批 pull request 还为 <b>Panthor</b> DRM 驱动加入 <b>Arm Mali v15</b> 硬件支持，并让 <b>AMDXDNA</b> 驱动支持下一代 AMD NPU 的 <b>AIE4 挂起上下文恢复</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>drm/log 是脱离 VT 之后排查早期启动与显示问题的重要工具，自动整数缩放让 HiDPI 笔记本上的内核日志真正可读。同批的 Mali v15 与 AIE4 上下文恢复也把图形与 NPU 两条线的维护进展集中体现出来，适合作为 7.5 DRM 合并窗口的观察窗口。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/RADV-GFX6-Compute-Queues" target="_blank">RADV 重新启用 GCN 1.0 / GFX6 计算队列，十五年老卡补上最后的挂死修复</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / Mesa</span>
+      </div>
+      <div class="news-body">12 月 10 日消息，Valve Linux 图形团队的 <b>Timur Kristóf</b> 本周向 <b>Mesa 27.0</b> 合入提交 <b>f3c6930f81c3</b>，重新启用 <b>RADV</b> 在 <b>GFX6（GCN 1.0 / Southern Islands）</b> 硬件上的<b>计算队列</b>。<br>去年圣诞节前后，Timur 已把 GCN 1.0/1.1 显卡从遗留 Radeon 驱动迁移到 AMDGPU，带来 Vulkan 支持与性能改善；此次则解决了计算队列长期存在的挂死问题。他在合并请求中说明，根因是 GFX6 上另一处<b>缓存刷新问题</b>同样影响计算队列，最简方案是始终在 <b>PFP</b> 上执行 <b>SURFACE_SYNC</b> 包（GFX6 计算队列有 PFP，较新的 GPU 则没有）。复现方式之一是在 <b>Cape Verde</b> 芯片上通过 Proton 运行 <b>《古墓丽影 2013》</b> 这类 DXVK 游戏，很快就会挂死；修复后他已无法复现任何相关问题，因此再次开启计算队列。<br>这批 GCN 1.0 显卡发布于 <b>2012 年 1 月</b>，至今已接近十五年，开源驱动栈仍在持续维护。提交详情见 <a href="https://gitlab.freedesktop.org/mesa/mesa/-/commit/f3c6930f81c37a7df9009d16547328e7bc5a9597" target="_blank">Mesa GitLab</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>计算队列是 Vulkan compute 与 DXVK 转译路径的基础设施，老卡上重新启用意味着 GCN 1.0 用户仍能获得完整的 Vulkan 行为。这个案例也展示了开源驱动对长期硬件的支持方式：不是停留在「能跑」，而是持续定位到底层缓存刷新与微引擎语义问题。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-11.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-10.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-11</p>
+    <p>覆盖范围：2026-12-10（美东 EST）· AMDGPU 开始启用 NVE 神经视频引擎（RDNA5 / GFX13）· Linux 7.5 默认启用 Intel Crescent Island · Apple M4 Pro/Max 与 M5 机型设备树进入主线队列 · drm/log 加入 HiDPI 自动整数缩放 · RADV 重新启用 GCN 1.0 计算队列</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
