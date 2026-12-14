@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-14</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 14 日 · 图形 · 显示 · 计算 · 周末合并期</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-14.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-11.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Intel-Texture-Set-Neural-TSNC" target="_blank">Intel 开源 TSNC 神经纹理压缩：PBR 材质内存占用最高降至 1/18</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形</span>
+      </div>
+      <div class="news-body">12 月 11 日，Intel 宣布开源 <b>TSNC（Texture Set Neural Compression，纹理集神经压缩）</b>，面向实时渲染的神经压缩技术，目标是把 <b>PBR（基于物理的渲染）材质</b>的<b>存储、流式传输、显存占用与 GPU 内存带宽</b>成本一起压下来。Intel 宣称压缩后内存占用最高可缩小到原始未压缩纹理的 <b>1/18（18 倍）</b>。<br>TSNC SDK 提供压缩 / 解压 API、<b>HLSL API</b>，以及用于 encode、decode 和 dump 的 <b>CLI 工具</b>，另外还有一个图形化的 <b>TSNC Editor</b>。技术虽标称开源且跨平台，但当前构建脚本主要面向 <b>Windows 11 + Direct3D 12</b> 设备，重点硬件是 <b>Intel Arc B 系列</b>；A 系列以及 AMD、NVIDIA GPU 也支持大部分功能。<br>代码以 <b>MIT 许可</b>托管在 <a href="https://github.com/intel/tsnc" target="_blank">GitHub intel/tsnc</a>，技术说明见 <a href="https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/tsnc.html" target="_blank">Intel 开发者页面</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>显存与带宽是当前实时渲染和云游戏的主要瓶颈，18 倍的材质压缩比如果能在质量上站得住，会直接改变资产流水线与显存预算。HLSL API + MIT 开源 + 跨厂商 GPU 支持，使它具备进入现有 D3D12 渲染管线的条件；能否扩展到 Vulkan / Linux 是后续关键观察点。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Vulkan-1.4.371" target="_blank">Vulkan 1.4.371 发布：三项 NVIDIA 新扩展与 Mesa Doraji 驱动 ID</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / Vulkan</span>
+      </div>
+      <div class="news-body">12 月 11 日，本周的 Vulkan API 规范更新 <b>Vulkan 1.4.371</b> 发布，带来三项 NVIDIA 厂商扩展和一个新的 Mesa 驱动 ID。<br>三项扩展分别是：<b>VK_NV_application_driver_state</b>（允许 Vulkan 实现捕获与恢复应用专属的驱动状态 blob，该 blob 对应用不透明、由驱动内部管理，可用于<b>自适应编译</b>等优化）；<b>VK_NV_video_encode_downsampled_pictures</b>（应用可直接向视频编码提供 2×2、4×4、8×8 或 16×16 的降采样输入图，供编码器调参的分析阶段使用，免得编码器自行再生成，实现会随 DPB 图像一起保存这些降采样参考图）；<b>VK_NV_video_encode_rate_limited_quantization_map</b>（基于现有 VK_KHR_video_encode_quantization_map，允许把量化增量图标记为受码率限制）。<br>NVIDIA 当天同步发布 <b>621.73.04 Linux Vulkan Beta 驱动</b>。规范更新还加入了树外 Mesa <b>Doraji</b> 驱动 ID —— 这是一个面向老款 <b>Qualcomm Adreno 500 系列</b>的开源 Vulkan 驱动，由于 Adreno 5xx 不适合 TURNIP 的 bindless 设计而独立开发。详情见 <a href="https://github.com/KhronosGroup/Vulkan-Docs/commit/5adf3d5f0c06dabf6c532aa263d2dcade334341a" target="_blank">Vulkan-Docs 提交</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>驱动状态 blob 的捕获 / 恢复直接关系到着色器编译卡顿与自适应优化，是图形 API 层面值得跟踪的基础能力；两项视频编码扩展则继续把 Vulkan Video 往专业转码场景推进。Doraji 拿到正式驱动 ID，意味着老旧 Adreno 5xx 设备的开源 Vulkan 支持有了规范层面的身份。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Gravity-Linux-Apple-M4" target="_blank">Gravity Linux 宣布 M4 系列可用：Vulkan 1.4 完整支持与企业版安装器</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / Apple Silicon</span>
+      </div>
+      <div class="news-body">12 月 13 日，主打更好 Apple Silicon 体验的新发行版 <b>Gravity Linux</b> 更新进展：官方称所有 <b>Apple M4 级别设备</b>以及低价位 <b>MacBook Neo</b> 都已能在其发行版上良好工作，并且已完整支持 <b>Vulkan 1.4</b>，搭配 <b>FEX</b> 可实现「AAA 游戏支持」。项目同时重做了音频栈，并新增 <b>GUI 安装器</b>。<br>已知限制包括：指纹识别不可用、MacBook Neo 的 6GHz WiFi 不稳定、部分 USB 问题、HDR 不可靠，以及功耗略高于 macOS。对于更新的 M4 机型，项目称 <b>GPU 驱动的逆向工程已全部完成</b>，完整 Vulkan 1.4 支持已就绪，但发布被缺少实测硬件卡住 —— 他们手上没有 M5 Pro / M5 Max 笔记本；并预计 M6 的支持会在其后不久跟进。<br>详情见 <a href="https://gravitylinux.org/blog/m4-release/" target="_blank">GravityLinux.org 博客</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>主线内核的 Apple Silicon 支持目前还停留在设备树 + 帧缓冲阶段，而这个项目宣称已把 M4 GPU 驱动逆向完成并跑通 Vulkan 1.4，是观察 Apple Silicon 开源图形栈成熟度的一条独立路线。功耗与 HDR 等已知问题，也说明「能玩」与「体验对齐 macOS」之间仍有距离。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Nouveau-Linux-7.5-GV11B" target="_blank">Nouveau 将在 Linux 7.5 支持 NVIDIA GV11B：Jetson Xavier 的 Volta GPU 补齐开源驱动</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 内核驱动</span>
+      </div>
+      <div class="news-body">12 月 12 日，面向 <b>Linux 7.5</b> 合并窗口的最后一轮 <b>drm-misc-next</b> 特性更新送出。最值得关注的是开源 <b>Nouveau</b> 驱动（当前主线、非 Nova 的 NVIDIA 图形驱动）终于加入了对基于 <b>Volta</b> 架构的 <b>GV11B</b> 图形处理器的支持。<br>GV11B 是 2018 年起用于 <b>Jetson Xavier</b> 硬件的集成 Volta GPU，本次支持最高 <b>512 个 CUDA 核心与 64 个 Tensor 核心</b>，覆盖 <b>AGX Xavier</b> 与 <b>DRIVE AGX Xavier</b> 等设备。此前多年只有针对 Xavier NX 精简配置的 GV10B 开源补丁，完整 GV11B 支持由 NVIDIA 工程师 <b>Mikko Perttunen</b> 完成收尾。<br>由于 Volta <b>不具备 GSP（GPU System Processor）</b>，而开发中的 Nova 驱动并不覆盖这一代，Nouveau 的这项工作对保持老 Volta 嵌入式 GPU 的开源可用性尤为关键。同批 pull request 还移除了 Broadcom V3D 3.3 / 4.1 以及 BCM7268 / BCM7278 SoC 支持，理由是缺乏外部采用与测试。详见 <a href="https://lore.kernel.org/dri-devel/1f78dabf-590c-4a71-9739-ef5ec4ce613f@linux.intel.com/" target="_blank">drm-misc-next pull request</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Jetson Xavier 系列在机器人与边缘推理中仍有大量存量，512 CUDA + 64 Tensor 核心的 Volta GPU 获得主线开源支持，意味着这些设备可以脱离私有驱动使用现代内核。GSP 缺失导致的 Nova 覆盖空白，也让 Nouveau 这条线短期内不可替代。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Plasma-6.9-Auto-Screen-Bright" target="_blank">KDE Plasma 6.9 默认开启自动屏幕亮度，KWin 支持 Wayland Presentation Time v3</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 桌面</span>
+      </div>
+      <div class="news-body">12 月 12 日，本周的 <b>This Week in Plasma</b> 汇总了面向明年 2 月稳定版的 <b>KDE Plasma 6.9</b> 进展。<br>显示相关的重点包括：<b>KWin 的自动屏幕亮度功能现在对内置屏幕默认开启</b>；<b>KWin 已支持 Wayland Presentation Time v3 协议</b>；此外 Plasma 6.8.5 改进了 KWin 在窗口缩放时的性能与能效。启动速度方面，Plasma 6.9 改为<b>按需加载 AppStream 元数据</b>，不再阻塞启动过程，整体会更快一些。<br>其他更新还有：便签小组件可选文字颜色、系统监视器支持按 PID 搜索进程、全新的时区选择地图，以及若干 Plasma 与 Discover 崩溃修复。详见 <a href="https://blogs.kde.org/2026/12/12/this-week-in-plasma-tiling-animations-and-a-better-time-zone-chooser-map/" target="_blank">KDE 官方博客</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>自动亮度默认开启会让笔记本用户的日常体验明显不同，而 Presentation Time v3 对视频播放同步、低延迟显示和帧调度有实际价值。AppStream 按需加载则是典型的桌面启动优化，说明 Plasma 6.9 在响应式体验上继续打磨。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">6</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMD-MOAT-AI-Porting-CUDA-Code" target="_blank">AMD MOAT：用 AI Agent 自动把 CUDA 程序移植到 ROCm/HIP，已完成 127 项</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / AI 工具链</span>
+      </div>
+      <div class="news-body">12 月 11 日，AMD 发布博客介绍今年新推出的 <b>MOAT（Migration Orchestration via Automated Translation）</b>项目：利用 <b>AI Agent</b> 自动把 NVIDIA <b>CUDA</b> 程序移植到 <b>ROCm/HIP</b> 计算栈，以便在 Radeon 与 Instinct 硬件上运行。<br>截至 11 月底，MOAT 已完成 <b>127 个程序</b>的 CUDA→HIP 移植，由此产生 <b>119 个上游 pull request</b>，其中 <b>38 个已被合并</b>进各自上游项目。已有案例包括 <b>K2、COLMAP、ALIEN、IBM Aihwkit、PyTorch3D</b>，以及近期 TornadoVM 的 HIP 后端。整个过程已消耗约 <b>1.11 亿 token</b>，筛选了 <b>500 多个候选仓库</b>。<br>项目代码以 <b>MIT 许可</b>在 <a href="https://github.com/AMD-Ecosystem/moat" target="_blank">GitHub 开源</a>，技术细节见 <a href="https://rocm.blogs.amd.com/software-tools-optimization/moat-agent-ports/README.html" target="_blank">AMD ROCm 博客</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>CUDA 生态壁垒的核心不是硬件而是代码迁移成本，127 个已移植程序与 38 个已合并 PR 说明这条自动化路线开始产出真实上游成果。对需要在 AMD 硬件上复现 CUDA 工作负载的团队，这提供了一条可复用的工程路径；移植正确性仍需上游 review 把关。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">7</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMD-FastFlowLM-1.0.16" target="_blank">FastFlowLM 1.0.16 把 OGA-HIPEP GPU 后端带到 Linux</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / NPU + GPU</span>
+      </div>
+      <div class="news-body">12 月 13 日消息，已并入 <b>ROCm</b> 的开源项目 <b>FastFlowLM 1.0.16</b> 于上周五发布，为 Linux 用户带来以预览形式提供的 <b>OGA-HIPEP</b> GPU 执行后端 —— 此前它只在 Windows 上可用。<br>OGA-HIPEP 是今年早些时候引入 FastFlowLM 的 GPU 后端，面向 Ryzen AI 的 GPU，基于 <b>ONNX Runtime GenAI（OGA）</b>与 <b>ROCm HIP Execution Provider（HIP EP）</b>接口：可将 ONNX 图编译到 <b>MLIR</b>，再生成 <b>HIP kernel</b>，在配备 ROCm HIP 的 Radeon / Instinct 硬件上执行。这为原本以 Ryzen AI NPU 为核心的 FastFlowLM 增加了一条 GPU 执行路径。<br>新版本还提供专用模型 <b>minicpm-v-4.7-oga-hipep:1b</b>，扩展 <b>Qwen4-35B-A3B</b> 的硬件支持，改进推测解码，并新增多个视觉、语音与决策模型，Gemma 4 也有一批修复。详见 <a href="https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.16" target="_blank">GitHub Release</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Ryzen AI NPU 在 Linux 上长期缺乏可用软件栈，FastFlowLM 今年的完全开源与并入 ROCm 已经改变这一局面；这次把 GPU 后端也带过来，意味着同一套模型可以在 NPU 与 Radeon GPU 之间按负载选择。ONNX→MLIR→HIP 的编译链也值得关注其可移植性。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">8</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Intel-LPMD-0.1.1" target="_blank">Intel LPMD 0.1.1 加入按进程 CPU 亲和性，支持 Nova Lake 平台</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 调度</span>
+      </div>
+      <div class="news-body">12 月 11 日发布的 <b>Intel LPMD 0.1.1</b> 虽然只是小版本更新，但距上一版（2025 年 11 月的 0.1，首次加入 Panther Lake 支持）已有 13 个月，累积了大量新特性。<br>核心新增是<b>按进程 CPU 亲和性</b>：进程被分类为交互式、用户发起、工具、后台、实时、游戏及自定义配置，并被固定在选定的 CPU 集合上运行，支持新的 PROCESS-PRECONFIG 模式与 AUTO 模式，附带进程分类配置文件与用户覆盖层，目前处于 beta。其他变化包括：面向 KDE 桌面的前台应用焦点辅助、<b>按类别 / 按状态调优</b>（uclamp min/max、每核类型的性能百分比、Intel P-State 模式、graphics IA bias 与 SoC 功耗滑块）、HFI 提示改进，以及 <b>Arrow Lake、Lunar Lake、Panther Lake、Wildcat Lake 与 Nova Lake</b> 的平台配置更新。<br>此外还完善了退出时对 cpuset、EPP/EPB、IRQ 亲和性等修改的恢复逻辑，并修复了 GCC 16 下 -Werror 构建发现的问题。详见 <a href="https://github.com/intel/intel-lpmd/releases/tag/v0.1.1" target="_blank">GitHub Release</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>混合架构笔记本的性能与续航很大程度上取决于负载放置在正确的核心上，按进程 CPU 亲和性把调度粒度从「负载类型」推进到「具体进程」，并加入 KDE 前台应用识别，是对用户体验的直接改进。Nova Lake 配置的就位也说明新平台的 Linux 支持正在提前铺路。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">9</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/linux-io-2026" target="_blank">2026 年 Linux 内核 I/O 性能盘点：7.3 LTS 在数据库与网络 I/O 上提升显著</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / 性能</span>
+      </div>
+      <div class="news-body">12 月 11 日，Phoronix 发布年终基准测试，盘点 2026 年进入主线的 I/O 优化。测试对比今年有望成为 LTS 的 <b>Linux 7.3</b> 与去年的 LTS <b>Linux 6.18.67</b>，平台为 <b>AMD Ryzen Threadripper PRO 9995WX</b> 工作站（ASUS PRO WS TRX50-SAGE WIFI 主板、128GB DDR5-6400、2TB Corsair MP700 PRO NVMe、Radeon AI PRO R9700），运行 Ubuntu 26.04 LTS。<br>结论是：FIO 层面的 I/O 改进确实传导到了数据库等 I/O 密集场景，<b>PostgreSQL 的读写负载在吞吐与延迟上都有明显收益</b>（只读变化不大），<b>pgvector 向量扩展</b>的延迟也更低；MariaDB 场景下 CPU 功耗反而下降，TigerBeetle、Pogocache、Memcached 也都有不同程度提升。<b>本地网络 I/O 的性能与延迟</b>同样有持续改善。相对地，纯 CPU 绑定负载在这套全 Zen 5 核心的 Threadripper 上变化不大。<br>作者认为，网络与存储 I/O 是 2026 年 Linux 内核性能优化最突出的方向。详见 <a href="https://www.phoronix.com/review/linux-io-2026" target="_blank">完整评测（共 6 页）</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>对数据库、缓存与向量检索等 I/O 密集负载而言，内核版本升级本身就能带来吞吐和延迟收益，且 CPU 功耗更低，这对服务器选型与内核升级决策有直接参考价值。MySQL/PostgreSQL 与 pgvector 的改善，也与 AI 应用的向量检索场景高度相关。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">10</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.4-rc7-Released" target="_blank">Linux 7.4-rc7 发布：Linus 建议假期前「忽略 LLM 噪声」</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / 发布</span>
+      </div>
+      <div class="news-body">12 月 13 日，<b>Linux 7.4-rc7</b> 按计划发布，稳定版 <b>Linux 7.4</b> 有望在下周日（12 月 20 日）如期发布，赶在圣诞节前。这个 rc 在 AI / LLM 辅助开发的时代依然偏「重」。<br>本轮合入的改动包括：<b>LLC 调度性能回归的修复</b>、若干 FUSE 修复（促使 Linus 呼吁为文件 / 目录名设定更统一的尺寸上限）、Linus 亲自编写的一些<b>避免控制流推测问题的核心 helper</b>，以及他修复的一个长期存在的 Ath10k WiFi 问题，外加全内核范围的缺陷与回归修复。<br>Linus 在发布公告中写道，绝大多数小修复很可能来自各种 AI 工具的发现，并强调假期临近，大家应在假期前把事情准备好：「<b>just ignore that LLM noise for the season - just delete it. No need to feel guilty about ignoring it.</b>」他还提醒美国同事假期是两周而非圣诞前后两天。完整短日志见 <a href="https://lore.kernel.org/lkml/CAHk-=wg+YoaaypJr9FubZPmc2mfMyXKQ3jd1hxu28ZQsH9M5QA@mail.gmail.com/T/#u" target="_blank">发布公告</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>rc7 的体量仍是判断 7.4 能否准点发布的关键信号；Linus 对 AI 生成补丁的态度 —— 认可其发现问题的能力，同时要求在假期前停止制造噪声 —— 对开发者如何提交 AI 辅助补丁有现实指导意义。LLC 调度回归修复也直接关系到多核性能。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-14.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-11.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-14</p>
+    <p>覆盖范围：2026-12-11 ~ 12-13（美东 EST，周末合并期）· Intel 开源 TSNC 神经纹理压缩（最高 18 倍） · Vulkan 1.4.371 三项 NVIDIA 新扩展 · Gravity Linux 完成 M4 GPU 逆向并支持 Vulkan 1.4 · Nouveau 支持 GV11B Volta GPU · KDE Plasma 6.9 默认开启自动亮度 · AMD MOAT 用 AI Agent 移植 127 个 CUDA 程序 · FastFlowLM 1.0.16 带来 Linux GPU 后端 · Intel LPMD 加入按进程 CPU 亲和性 · Linux 7.3 LTS I/O 性能盘点 · Linux 7.4-rc7 发布</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
