@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-15</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 15 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-15.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-14.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/zenbook-a16-snapdragon-x2-elite" target="_blank">骁龙 X2 Elite Extreme Linux 深度实测：ASUS Zenbook A16 图形与能效表现出色</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 性能评测</span>
+      </div>
+      <div class="news-body">12 月 14 日，Phoronix 发布高通骁龙 X2 Elite Extreme 在 <b>ASUS Zenbook A16</b> 上的 Linux 深度评测：基于 <b>Ubuntu 26.10 X1/X2 Concept ISO</b>，共 <b>13 页、160 余项基准</b>，覆盖 x86_64 与 AArch64 原生运行，并重新测试 AMD Ryzen AI 与 Intel Core Ultra 机型作为对照。安装流程顺畅，live ISO 无需提取固件即可硬件加速图形，运行 qcom-firmware-extract 后其余固件齐备，除初期音频小问题外整机功能正常（详见 <a href="https://github.com/FixItFoundry/zenbook-a16-linux" target="_blank">FixItFoundry/zenbook-a16-linux</a>）。<br>结论是：多数负载下 Zenbook A16 紧随旗舰 <b>Ryzen AI Max+ PRO 395「Strix Halo」</b>（HP ZBook Ultra G1a）位列第二，常超过旗舰 <b>Core Ultra X9 388H「Panther Lake」</b>（Framework Laptop 13 Pro）；按全部基准的<b>几何平均</b>，大致相当于 <b>Core Ultra X7 358H</b>。<b>Adreno 图形性能</b>具竞争力，但部分基准仍有 AArch64 优化空间。能效方面 X2EE 未暴露 CPU/SoC 级功耗数据，改用外接 WattsUp Pro 测整机墙插功耗：<b>Speedometer 3.1 平均 24~25W（峰值 36W）</b>，对比 Strix Halo 的 37~38W（峰值 59W）；多负载整机平均 <b>44W、峰值 107W</b>，对比 ZBook Ultra G1a 平均 64~65W、峰值 100W，多数场景性能功耗比领先 Strix Halo。1TB 版售价 <b>1999 美元</b>，对比约 3698 美元的 ZBook Ultra G1a 具性价比。合作伙伴瞄准 <b>2027 上半年</b>提供正式 Linux 支持。原始数据见 <a href="https://openbenchmarking.org/result/2612143-PTS-X2ELITE022" target="_blank">OpenBenchmarking 结果页</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>骁龙 X2 是高通在 ARM 笔记本平台对标 x86 的旗舰；主线内核设备树与 Ubuntu Concept 镜像已让开箱体验大幅改善，图形与整机能效同时接近乃至超越 Strix Halo，是 ARM Linux 桌面与移动工作站选型的重要信号，也直接检验 Adreno/Freedreno 开源图形栈的成熟度。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Etnavk-Vivante-Vulkan-Driver" target="_blank">Etnavk：面向 Vivante GPU 的新 Mesa Vulkan 驱动开始开发</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形驱动</span>
+      </div>
+      <div class="news-body">12 月 14 日，长期主导 <b>Etnaviv</b>（Mesa 中面向 Vivante 图形 IP 的 Gallium3D OpenGL 驱动）开发的 <b>Christian Gmeiner</b>，正在开发一个名为 <b>Etnavk</b> 的新 Vulkan 驱动。他在向 Khronos Vulkan-Docs 提交新驱动 ID 的 <a href="https://github.com/KhronosGroup/Vulkan-Docs/pull/2875" target="_blank">pull request #2875</a> 中说明：etnavk 将位于 <code>src/etnaviv</code>，目标是 <b>i.MX8MQ 中 Vivante GC7000 r6214 上的 Vulkan 1.3</b>；代码仍在开发中、尚未进入上游 Mesa，也还未提交 Khronos 一致性认证，此次只是提前预留驱动 ID。<br>Vivante 多年来已有 Etnaviv 的 OpenGL 支持，并逐步加入 Vivante NPU 支持；而 GC7000 最早于 <b>2014 年</b>推出，标称支持 OpenGL ES 3.1 与 OpenCL 1.2，如今终于有开源 Vulkan 驱动成形。作者表示将视 2027 年进展决定推进力度。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>i.MX8 系列是工业与嵌入式常用 SoC，Vivante GPU 此前长期只有 OpenGL 开源栈；Vulkan 1.3 驱动将补齐嵌入式 Linux 的现代图形 API 能力。提前预留驱动 ID 说明项目已进入实质开发阶段，是观察 Mesa 生态向嵌入式 GPU 延伸的一条值得跟踪的线索。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Oracle-VirtualBox-Apparent-End" target="_blank">Oracle VirtualBox 疑似走到尽头：开发团队被裁、项目遭弃养</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 虚拟化</span>
+      </div>
+      <div class="news-body">12 月 14 日，Phoronix 报道 <b>Oracle VirtualBox 可能走向终结</b>，成为又一个在 Oracle 手中衰落的 Sun Microsystems 开源项目。线索来自 Flathub 一个添加 VirtualBox 的 PR 讨论：资深开发者 <b>Klaus Espenlaub</b> 回应称「你 @ 的这些人都不再能更新官方 VirtualBox 仓库」；数小时后一名新建账号留言「不要期待上游有任何反应，Oracle 已裁掉整个开发团队并放弃项目」。<br>虽无官方声明，但 <a href="https://github.com/VirtualBox/virtualbox/commits/main" target="_blank">Git 活动</a>自 <b>9 月底骤降</b>，此后多为单一贡献者的依赖库更新等维护；自 10 月起，从 2002 年 InnoTek 时代起主导 VirtualBox 的架构师 <b>Knut St. Osmundsen</b>（任职 24 年）已离职，负责 Linux 内核模块的 <b>Vadim Galitsyn</b> 于 11 月离职，另有多名开发者标记「open to work」。文章指出，随着 Linux <b>KVM</b> 成为主流、开源虚拟化栈的 <b>GPU 支持</b>持续改善，VirtualBox 昔日的优势已不明显；未来可能被直接停掉，或如 Solaris 一般仅为企业客户维持长期维护模式。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>VirtualBox 是大量开发者与桌面用户的默认虚拟机方案，GPU 虚拟化支持曾是它的核心卖点；若项目停摆将直接影响跨平台开发与测试工作流，也反映开源虚拟化格局进一步向 KVM/QEMU 集中，GPU 直通与虚拟 GPU 支持的演进尤其值得关注。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-NANA-waitid-batch" target="_blank">NANA / waitid_batch() 提案：批量回收子进程，系统调用最多减少 128 倍</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / 性能</span>
+      </div>
+      <div class="news-body">12 月 14 日报道，Linux 开发者 <b>Bradley Morgan</b> 于 12 月 11 日向内核邮件列表提出 <b>NANA（Notification Aggregator for Nested Activity）</b>及新的 <code>waitid_batch()</code> 系统调用，作为 <code>waitid()</code> 的高效替代。现有 waitid() 一次调用只能等待一个子进程状态变化，而 <b>waitid_batch() 一次最多回收 128 个子进程</b>，为每个子进程返回 pid、uid、status、cause 及各自的 rusage；保留 waitid() 的全部 which 参数（P_ALL / P_PID / P_PGID / P_PIDFD）与选项（WEXITED / WSTOPPED / WCONTINUED / WNOWAIT / WNOHANG / __WALL 等）。<br>作者指出，构建系统、init 与容器运行时生成成千上万短命子进程时，每个子进程都要付出一次系统调用入口、一次等待队列往返和一次子进程链表从头扫描，「回收本身很便宜，往返才是成本」。实测在 <b>1 万个子进程</b>场景回收时间下降 <b>21%</b>，<b>10 万个子进程</b>场景 wall time 节省 <b>29%</b>。提案正在 <a href="https://lore.kernel.org/all/20261211192621.1056520-1-bradley.morgan@linux.dev/" target="_blank">内核邮件列表</a>评审中。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>编译、CI、容器运行时等场景大量 fork 短命进程时，子进程回收是典型瓶颈；批量化把系统调用次数压低两个数量级，对构建与工作负载调度有直接价值，也延续了内核近年减少系统调用开销的优化思路。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Raspberry-Pi-4-Jumbo-Frames" target="_blank">树莓派 4 将在 Linux 7.5 支持巨型帧，网络吞吐明显提升</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / 网络</span>
+      </div>
+      <div class="news-body">12 月 14 日，面向 <b>Linux 7.5</b> 的 <code>net-next</code> 分支合入了对 <b>Broadcom GENET 以太网驱动</b>的巨型帧（jumbo frames）支持，该驱动主要用在<b>树莓派 4</b> 系列硬件上。此前受硬件限制，增大帧长一直难以实现，尽管用户多年呼吁（raspberrypi/linux#5561）。<br>合并说明显示，在<b>树莓派 Compute Module 4</b> 上测试，iperf3 <b>TCP 性能从标准 MTU 1500 时的 940 Mb/s 提升到 MTU 9000 巨型帧时的约 990 Mb/s</b>，<b>UDP 也突破 993 Mb/s</b>。下游树莓派内核树另有 <a href="https://github.com/raspberrypi/linux/pull/7852" target="_blank">pull request #7852</a>，让用户在官方 Raspberry Pi OS 更新到 7.5 之前就能用上这些补丁。相关提交已进入 <a href="https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git/commit/?id=e872dba4d2f0913684489111265cfb474ce91ddf" target="_blank">net-next</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>巨型帧在网络存储、NFS、集群互联等场景能显著降低 CPU 开销并提升吞吐；树莓派 4 作为常见的边缘计算与网络 appliance 平台补齐这一能力，对低成本 NAS、软路由与边缘集群有实用意义，也是 Linux 7.5 网络子系统的一项落地改进。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-15.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-14.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-15</p>
+    <p>覆盖范围：2026-12-14（美东 EST）· 骁龙 X2 Elite Extreme 在 Zenbook A16 的 Linux 图形与能效实测 · Etnavk 新 Mesa Vulkan 驱动面向 Vivante GPU · Oracle VirtualBox 疑似走到尽头 · NANA / waitid_batch() 批量回收子进程最多减少 128 倍系统调用 · 树莓派 4 将于 Linux 7.5 支持巨型帧</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
