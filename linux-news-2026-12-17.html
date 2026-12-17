@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-17</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 17 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-17.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-16.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Features" target="_blank">Linux 7.5 特性预览：AMD RDNA5、Intel Crescent Island 默认启用、内核 QUIC</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 kernel</span>
+      </div>
+      <div class="news-body">12 月 16 日，随着 Linux 7.4 有望本周末发布稳定版，Phoronix 预览了预计提交 Linux 7.5 合并窗口的一批重要特性（7.5 稳定版预计 2 月底）。<br><b>图形 / AI 加速：</b>AMDGPU 与 AMDKFD 已加入 <b>RDNA5 / GFX13</b> 初始支持，Ryzen AI NPU 的 <b>AIE4</b> 使能继续推进；Intel Xe3P 架构的 <b>GPU D Series「Crescent Island」</b>（最高 480GB LPDDR5X，面向企业级大模型）与 <b>Nova Lake P</b> 核显均去掉 force_probe、改为默认启用，Crescent Island 仅剩媒体地址位限制待修。<br><b>网络：</b>内核态 <b>QUIC</b> 实现排队，另有 IP 隧道 BIG TCP、树莓派 4 巨型帧与 AMD Pensando NIC 的温度/电压/功耗监控。<br><b>加密与平台：</b>libcrypto 的 AES-GCM 迎来 AES-NI / AVX2 / AVX-512 版本、AVX2 SHA-512 与 AVX-512 ChaCha；此外还有 Apple M4 Pro/Max 与 M5 初始支持、Tenstorrent Atlantis、Intel LASS 进入 KVM、新 Glanda GPU 驱动，以及用于内核开发的「AI agent skills」。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 7.5 合并窗口前的全景预告，图形侧几乎全部看点都指向下一代硬件：RDNA5 是 AMD 下一代数卡/AI 卡的基础，Crescent Island 与 Nova Lake P 默认启用意味着用户拿到硬件即可用、无需内核参数。对跟踪 GPU/NPU 开源栈演进与内核新特性节奏有直接参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-Faster-Program-Loading" target="_blank">链接器与内核协同优化：Linux 程序加载提速 2.7 到 11 倍</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 系统性能</span>
+      </div>
+      <div class="news-body">12 月 16 日，高速链接器 <b>Mold</b> 的作者 <b>Rui Ueyama</b> 与东京大学研究员 <b>Takahiro Shinagawa</b> 公布了一项实验研究，让 Linux 上的程序加载<b>快 2.7 到 11 倍</b>。<br>问题根源在于：程序依赖大量或体积庞大的共享库时，加载器要在运行前串行构建完整内存镜像，即便程序只用其中一小部分——某些程序即便文件都在页缓存中，进入 main 也要 100 毫秒以上。他们从链接器、加载器与内核三者分工入手：① 链接器记录每个导入符号由哪个库定义，加载器无需再搜索；② 链接器以内核可直接应用的形式保存重定位，内核在页面首次被访问时才应用；③ 加载器用多线程完成剩余的映射与符号解析。<br>这些改动以兼容方式扩展 ELF——生成的程序在未修改的 Linux 上仍能加载（只是没有加速），且不同于 prelinking，<b>与 ASLR 兼容</b>。原型中包括 FFmpeg、Clang、LibreOffice 在内的 12 个程序加载快 2.7～11 倍，例如 <b>FFmpeg 进入 main 从 104 毫秒降到 20 毫秒</b>；若程序从 main 立即返回，私有脏内存也减少 26%～76%。<a href="https://arxiv.org/abs/2612.23814" target="_blank">论文见 arXiv</a>，团队希望 2027 年能被链接器、加载器与内核真正采纳。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>程序启动延迟是桌面与 CI/Serverless 场景的长期痛点，这项工作没有牺牲 ASLR 安全性（区别于 prelinking），而是重新划分链接器/加载器/内核的职责，属于少见的『从根上改』的系统级优化。对关注 ELF 装载路径、启动性能与内存占用的工程师有很高参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/X.Org-Server-26.1" target="_blank">X.Org Server 26.1 与 XWayland 26.1 发布：五年来首个大版本</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / X11</span>
+      </div>
+      <div class="news-body">12 月 16 日，<b>X.Org Server 26.1</b> 发布，这是 xorg-server <b>五年来第一个大版本</b>，由 Oracle 的 <b>Alan Coopersmith</b> 主导，自 8 月起的多个 RC 打磨后赶在节前稳定。<br>26.1 全面转向 <b>Meson</b> 构建（退役 Autoconf/Automake），移除字节序交换客户端支持并加入多项安全加固；新增 DPMS 1.2 规范的 <code>DPMSInfoNotify</code> 事件、BSD 的 DRM platform 支持，非 root 用户日志改到 <code>$XDG_STATE_HOME/xorg</code>，Xvfb 现在支持多个 CRTC、最多 13 个鼠标按键，测试覆盖也更为完善。<br>同日发布的还有 <b>XWayland 26.1</b>（自 2024 年 24.1 以来首个特性版，由 Olivier Fourdan 宣布）：rootful 模式新增剪贴板/主选择桥接，可与 Wayland 桌面互相复制粘贴；RandR 优先选择不超过物理分辨率的原生模式；通过 Xi2 支持多 seat；加入 wl_fixes、xdg-system-bell 协议，并<b>移除 EGLStream 支持</b>（NVIDIA 已不再走这条路）。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>X11 生态多年以维护为主，一次跨五年的大版本发布本身就不常见；全面 Meson 化、移除陈旧功能与安全加固，标志着 X.Org 在逐步收敛维护成本。XWayland 补齐 rootful 剪贴板与多 seat，则直接关系到 Wayland 会话下传统 X11 应用的兼容体验。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMD-GFX6-RADV-Sparse" target="_blank">RADV 为 GCN 1.0 老卡补齐 sparse 支持，GFX6 独显将默认启用</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形驱动</span>
+      </div>
+      <div class="news-body">12 月 16 日，Valve Linux 图形团队的 <b>Timur Kristóf</b> 合入了一批针对 <b>GFX6 / GCN 1.0</b> 显卡的 Vulkan sparse（稀疏资源）支持修复，并为较新的 <b>Fiji / GFX8</b> 也带来 sparse 修复。<br>有了这些修复，GFX6 <b>独立显卡上的 Vulkan sparse 支持已达到可默认启用的程度</b>；相关改动已进入 <a href="https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/45647" target="_blank">Mesa MR !45647</a>，随预计 <b>Q1 中发布稳定版的 Mesa 27.0</b> 提供。<br>Vulkan sparse 可用于虚拟纹理 / 流送、降低显存碎片，也是 <b>DXVK 与 VKD3D-Proton</b> 的依赖特性。背景是去年 Linux 6.19 将 GCN 1.0/1.1 从旧的 Radeon 驱动默认切换到 AMDGPU，从而带来更好性能并让 RADV Vulkan 得以工作；此次 Valve 再送圣诞礼物，让老卡在 Linux 游戏与 Proton 下继续受益。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>GCN 1.0（如 Radeon HD 7950）已是十余年前的老架构，Valve 仍持续为其补齐 RADV 功能，说明开源栈对旧硬件的支持并未停止；sparse 资源默认启用也让 DXVK/VKD3D 在老卡上的相容性与显存效率进一步提升。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-GPU-Type-Proposal" target="_blank">DRM 拟引入通用 gpu_type 属性，统一区分集成 / 独立显卡</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / DRM 内核</span>
+      </div>
+      <div class="news-body">12 月 16 日报道，AMD Linux 工程师 <b>Mario Limonciello</b> 提交了一组多驱动补丁，为 Linux DRM 引入通用的 <code>gpu_type</code> sysfs 属性，用来直观区分显卡是集成还是独立。<br>它源自此前仅针对 AMDGPU、添加 <code>apu</code> 属性判断是否为 APU 的提案，如今演进为覆盖 <b>Intel i915、Intel Xe、AMD Radeon、AMDGPU 与 Nouveau</b> 五大主流开源内核图形驱动的补丁系列：在 DRM core 加入 gpu_type 文件，各驱动对应输出 <code>integrated</code> 或 <code>discrete</code>，让 shell 脚本与用户态程序能用最简单的方式判断 iGPU / dGPU。<a href="https://lore.kernel.org/dri-devel/20261209-amd-staging-drm-next-v2-0-8d301401c16b@amd.com/#t" target="_blank">补丁系列见 lore.kernel.org</a>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>混合显卡（iGPU + dGPU）的识别此前散落在各厂商属性里，缺少统一接口；一个 DRM 层的通用 gpu_type 能让发行版工具、游戏启动器与电源管理脚本用一套逻辑处理多 GPU 机器，是看似微小但很实用的基础设施改进。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-17.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-16.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-17</p>
+    <p>覆盖范围：2026-12-16（美东 EST）· Linux 7.5 特性预览（RDNA5 / Crescent Island 默认启用 / 内核 QUIC） · 链接器与内核协同让程序加载提速 2.7～11 倍 · X.Org Server 26.1 与 XWayland 26.1 发布 · RADV 为 GCN 1.0 补齐 sparse 支持 · DRM 拟引入通用 gpu_type 区分集成 / 独显</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
