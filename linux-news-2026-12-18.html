@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-18</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 18 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-18.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-17.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Intel-Xe3-Subgroup-32" target="_blank">Intel Xe3 图形一行代码提速：Linux 游戏最高 +12.6%</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形驱动</span>
+      </div>
+      <div class="news-body">12 月 17 日，合入 <b>Mesa 27.0-devel</b> 的一处改动让 Intel Xe3 图形在 Linux 上获得可观增益——实质只是修改 Intel ANV Vulkan 驱动中一行条件判断：将 Xe3 及更新架构（Panther Lake / Wildcat Lake，以及未来的 Xe3P）的 <b>subgroup size 从 16 提升到 32</b>（Xe2 及更新原本用 16，其余用 8）。<br>实测中《上古卷轴》<b>快 12.63%</b> 为最大赢家，《Plague Tale》快 8.48%、《Returnal》快 5.24%、《生化危机 4》快 1.15%，其余多款游戏亦有约 1% 提升。改动见 <a href="https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47541" target="_blank">Mesa MR !47541</a>，随预计 Q1 中发布的 Mesa 27.0 提供。<br>值得注意的是，原代码注释就曾建议 Xe2 也应上调 subgroup size，此次姗姗来迟；Mesa 26.3 起转稳的新「Jay」着色器编译器也被认为在这项优化中起了作用（<a href="https://www.phoronix.com/news/Mesa-26.3-Intel-Jay-Compiler" target="_blank">相关阅读</a>）。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>一行条件判断换来两位数性能提升，是「小改动大收益」的典型； subgroup size 直接影响 SIMT/SIMD 执行效率与编译器优化空间，对理解 ANV 驱动与 Intel GPU 开源栈（尤其 Jay 编译器）的调优方向很有参考价值，Xe3P 用户同样受益。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMD-GFX1260-LLVM" target="_blank">AMD GFX1260 现身 LLVM Git：面向未来 APU，具备 Instinct 400 级能力</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / APU</span>
+      </div>
+      <div class="news-body">12 月 17 日，一个新的 AMD <b>GFX12</b> 目标 <b>GFX1260</b> 合入 LLVM Git（<a href="https://github.com/llvm/llvm-project/commit/7e97a27c1db257c2e994ca5122b5c7fecd121332" target="_blank">commit 7e97a27c</a>）。图谱梳理：RDNA4 / RX 9000 是 GFX12.0（GFX1200），另有尚未见于产品的 GFX12.1（GFX1210），<b>GFX1250 对应 Instinct MI400 系列</b>，GFX13 则留给未来的 RDNA5。<br>新加入的 GFX1260 目前定义与 GFX1250 <b>完全相同</b>，但补丁明确确认它是给一款 <b>APU</b> 使用。由于 ISA 能力与 Instinct MI400 的 GFX1250/GFX1251 一致，Phoronix 推测这是为一款新的 <b>Instinct APU</b> 铺路——自 MI300A（EPYC Zen 4 + CDNA 3 + HBM3 单封装）之后久未见到 Instinct APU，可能是搭配 Zen 5 甚至 Zen 6 核心与 HBM 的「MI400A」之类产品。<br>目前 AMDGPU/AMDKFD 内核驱动尚未出现 GFX1260 相关补丁，按 AMD 惯常的上游节奏，这款 APU 大概率在 <b>2027 年下半年或更晚</b>面世，届时更可能是基于 Zen 6。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>GFX1260 是观测 AMD 下一代 APU / Instinct 路线的重要信号：把 Instinct 级 GPU IP 与 CPU 集成到单封装，直接关系 HPC / AI 一体机形态。对跟踪 AMD GPU IP 演进、LLVM AMDGPU 后端与 Zen 6 产品节奏的工程师有前瞻价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/GCC-17-Adds-Razor-Lake-Coral" target="_blank">GCC 17 合入 ACEv2 + AVX10.3，并新增 Intel Razor Lake / Coral Rapids 支持</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 编译器</span>
+      </div>
+      <div class="news-body">12 月 17 日，预计 2027 年初发布 17.1 稳定版的 <b>GCC 17</b> 赶在年末合入一批指令集与 CPU 目标支持。<br><b>指令集：</b>首批 <b>AVX10.3</b> 支持，以及 AVX10_INT4_FP4、AVX10_CVT_BF16、AVX10_VPINTERLEAVE、AVX10_BMM 等内建函数；更值得关注的是 <b>ACEv2（AI Compute Extensions 第二版）</b>——由 AMD 与 Intel 通过 x86 生态系统顾问组联合开发，在 ACE 基础上引入 4-bit 新格式、扩展 8-bit 能力，并支持 FP16 / FP32 / FP64 模式。<br><b>CPU 目标：</b>新增 <code>-march=razorlake</code>（Intel Razor Lake，Nova Lake 继任者，预计 2028 年，ISA 能力与 Nova Lake 相同）与 <b>Intel Coral Rapids</b>（Diamond Rapids 之后的服务器平台，预计 2028 年，含 AVX10.2、APX_F、AMX-FP8 等）。ACEv2 预计要到 Coral Rapids 的继任者 Iron Rapids 才首发。AMD 侧尚无 Zen 7 / znver7 补丁。GCC 17.1 预计 3 月左右发布，Fedora 46 有望首批搭载。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>ACEv2 与 AVX10.3 是 AMD/Intel 联合推进的 x86 AI/向量计算扩展，4-bit 与多精度支持直接关乎 CPU 端推理与 HPC 吞吐；编译器提前一年多铺路 2028 平台，正是新硬件上市时即可获得发行版级支持的关键。对关注编译器后端与指令集演进的工程师是重要前瞻。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/macos-gravity-linux-m4" target="_blank">Apple M4 实测：Gravity Linux 对比 macOS 27，几何平均快约 5%</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 操作系统</span>
+      </div>
+      <div class="news-body">12 月 17 日，Phoronix 在 <b>Apple Mac Mini M4</b> 上对比了 macOS 27.3 与 <b>Gravity Linux</b>。Gravity Linux 是数月前启动、借助 AI 加速 bring-up Apple M4 及更新硬件的新发行版（基于定制 Fedora 44 栈），此次测试用定制 <b>Linux 7.3</b> 内核，默认 KDE Plasma 6.8（另有 Sway / GNOME），图形栈为定制 <b>Mesa 26.3.1</b>（Vulkan 可用、OpenGL 走 Zink），Rusticl 提供 OpenCL 3.1，Btrfs 为默认文件系统，并带 GUI 安装器。<br>结果出人意料：全部基准的<b>几何平均上 Gravity Linux 约比 macOS 27.3 快 5%</b>。Mac SMC HWMON 驱动在 M4 Mac Mini 上已能读取整机功耗——空闲约 6W、单线程（SQLite）约 15W、x265 多线程编码均值 30W / 峰值 37W，测试峰值约 63W，与 M4 Mac Mini 65W 额定值吻合，说明电源管理正常。作者称对这套栈在 Asahi 之前率先跑通 M4 且表现稳定感到惊喜。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是「Apple Silicon 上 Linux vs macOS」少见的正面实测，且 Linux 在图形栈仍未完全上游化的情况下整体领先约 5%，说明 AI 辅助 bring-up 的发行版正在缩小差距。对关注 ARM64 桌面 Linux、Apple GPU 开源栈（Mesa/Zink/Rusticl）成熟度与能效表现的读者很有参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/HP-OmniBook-5-EC-Driver" target="_blank">骁龙 X2 笔电 HP OmniBook 5 迎 EC 驱动，瞄准 Linux 7.5</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / ARM 硬件</span>
+      </div>
+      <div class="news-body">12 月 17 日报道，搭载高通<b>骁龙 X2</b> 系列的 <b>HP OmniBook 5 16</b> 笔电 Linux 支持正在完善——开发者 <b>Rahul Pon</b> 提交了新的 <code>hp-omnibook-5-ec</code> 嵌入式控制器（EC）驱动，正在邮件列表评审，希望进入 <b>Linux 7.5</b>。<br>该驱动让风扇转速上报工作，通过 HWMON 暴露笔记本的<b>四个温控区域</b>，点亮麦克风与静音 LED，支持键盘背光调节，并导出可编程热键。<br>此前 Phoronix 已发布过骁龙 X2 Elite Extreme 的 Linux 基准测试（Zenbook A16），此次 EC 驱动进一步完善这批 ARM 笔电的日常可用性。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>骁龙 X2 是 ARM Windows 笔电转向 Linux 的重点平台，而 EC 驱动（风扇 / 温控 / 键盘背光 / 热键）正是这类硬件从「能开机」到「好用」的关键一环；对关注 ARM64 笔电 Linux 生态与上游驱动进展的读者有实际意义。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-18.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-17.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-18</p>
+    <p>覆盖范围：2026-12-17（美东 EST）· Intel Xe3 一行代码提速最高 +12.6%（ANV subgroup 32 / Mesa 27.0） · AMD GFX1260 APU 目标现身 LLVM（Instinct 400 级能力） · GCC 17 合入 ACEv2 + AVX10.3 与 Razor Lake / Coral Rapids · Apple M4 上 Gravity Linux 对比 macOS 27 几何平均约快 5% · 骁龙 X2 笔电 HP OmniBook 5 迎 EC 驱动</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
