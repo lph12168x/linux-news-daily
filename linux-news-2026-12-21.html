@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-21</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 21 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-21.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-18.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.4-Released" target="_blank">Linux 7.4 正式发布：2026 收官内核，AMD HDMI 2.1 默认启用</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / 图形</span>
+      </div>
+      <div class="news-body">12 月 20 日，<b>Linux 7.4</b> 稳定版正式发布，成为 2026 年最后一个内核版本（Greg KH 此前表示 7.3 更可能成为 LTS）。对 AMD Linux 用户尤其重要：<b>AMDGPU HDMI 2.1 默认启用</b>、面向 APU 的 <b>AMD PerfOpt</b> 性能特性，以及围绕即将到来的 Zen 6 Ryzen 客户端平台的大量设备使能。<br>此外还带来 <b>Apple M4 与 A18 Pro 的初始设备树</b>（与 M3 支持类似，仅能启动到控制台、尚不可终端用户使用）、Steam VR 头显初始设备树、更多骁龙 X2 笔电设备树。性能方面，从 Btrfs 到 CPU 调度器的多项优化带来增益；LTS 对比显示 5.10→7.4 几何平均提升 <b>24%</b>、功耗仅为 5.10 的 83%。这又是一个被 AI/LLM 生成的 bug 报告与补丁推动的繁忙周期。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>年度收官内核，是图形/显示/计算多线进展的集大成节点：AMD GPU 默认 HDMI 2.1 与 PerfOpt 直接影响桌面与 APU 用户体验，Zen 6 / Apple M4 / 骁龙 X2 的设备树为新一代硬件铺路，从 Btrfs 到调度器的性能累积也体现了长期优化成果。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Last-Minute-AMDGPU" target="_blank">AMD 年末补交 Linux 7.5 AMDGPU 更新：DCN6 / GFX12.1 / UserQ 状态查询</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形驱动</span>
+      </div>
+      <div class="news-body">12 月 18 日，AMDGPU 维护者 <b>Alex Deucher</b> 在 Linux 7.5 合并窗口前夕送来一批「年终」改动——他坦言通常不会这么晚发 PR，但看到其他 -next PR 且假期 whitespace 有余地。多数为 bug 修复，硬件 IP 更新多针对尚未发布的产品（Display Core Next 6、GFX 12.1 等），对现有用户回归风险较低。<br><b>AMDGPU 侧</b>：UALink 修复、reset 修复、hwmon 功耗上报修复、DP MST 修复、DMCUB 修复、DCN 3.1.5 修复、GC 11/12.1/13 更新、HDMI 更新、DCN 4.2/6 更新、DSC 更新、VRR 修复、Apple 6K 显示修复、NBIF 7.10 / LSDMA 8 更新，并新增 <b>UserQ query status UAPI</b>。<b>AMDKFD 侧</b>：Profiler 修复、固件版本上报、APU 内存上报、runlist 优化等。Linus 对临近合并窗口的晚到 DRM 改动时有微词，这批改动是否全进 7.5 仍待定。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是观察 AMD 下一代图形/显示 IP（DCN6 对应 RDNA5、GFX12.1/13）上游进度与 UserQ 用户队列新 UAPI 的窗口；HDMI / VRR / DP MST 显示修复也直接关系多屏与高刷体验。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/snapdragon-x2-linux-next" target="_blank">骁龙 X2 Elite Extreme Linux 性能大涨：新内核补丁几何平均 +27%</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / ARM</span>
+      </div>
+      <div class="news-body">12 月 18 日，Phoronix 在华硕 <b>Zenbook A16</b>（骁龙 X2 Elite Extreme）上，用基于 Linux-Next（11 月 27 日状态）+ zenbook-a16-linux 项目补丁（12 月 14 日）的实验内核，对比 Ubuntu 26.10 上的 Linux 7.3 高通内核。<br>结果：全部基准的<b>几何平均提升 27%</b>，Adreno 图形更快，绝大多数基准都有可测量提升。这使 X2 Elite Extreme 全面领先受测的 Intel Core Ultra Series 3（Panther Lake）笔电，并略超 AMD Ryzen AI 9 HX 370。这些补丁有望在 <b>Linux 7.5~7.6</b> 上游，高通也在推动 2027 上半年更多 X2 设备登陆 Linux。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>ARM64 笔电 Linux 生态的关键数据点：27% 的几何平均提升说明大量性能来自尚未上游的补丁，跟进 7.5/7.6 上游节奏对判断骁龙 X2 在 Linux 的可用性至关重要，Adreno 开源图形栈（Freedreno/Turnip）表现也值得图形工程师关注。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/CXL-3.0-Back-Invalidate-Linux" target="_blank">CXL 3.0 Back-Invalidate 与 HDM-DB 就绪，瞄准 Linux 7.5</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 内存</span>
+      </div>
+      <div class="news-body">12 月 20 日，CXL 子系统更新已提交至 Linux 7.5 合并窗口，最关键的是 <b>CXL 3.0 Back-Invalidate（BI）</b>支持。BI 允许 CXL 设备嗅探（snoop）主机缓存以更新或失效共享内存的缓存行，相较 CXL 2.0 提升效率，服务于多主机一致性内存共享。<br>在此基础上，7.5 的 CXL 代码还铺路 <b>HDM-DB</b>（Host-managed Device Memory with Device-attached Coherency）——让 Type-2 加速器与 Type-3 内存设备充当其所属地址的「一致性最终仲裁者」，而非依赖主机驱动一致性，可降低 CPU 利用率成本与点对点访问开销。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>CXL 3.0 的 BI 与 HDM-DB 是异构计算/内存池化的底层基石——把一致性仲裁下放设备、减少主机 CPU 参与，直接关系 AI 加速器与内存扩展设备的 P2P 效率，对计算架构工程师是重要前瞻。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Final-drm-misc-next" target="_blank">Nouveau 为 Linux 7.5 送来最后改进：GPFIFO 环形缓冲扩容 32 倍</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 开源驱动</span>
+      </div>
+      <div class="news-body">12 月 20 日，最后一批 drm-misc-next 变更在 Linux 7.5 合并窗口前提交至 DRM-Next，多为 bug 修复（DMA-BUF 自测、kernel doc 等），另加入 Mi Pad Pro 5G 面板与 Panthor DRM 驱动的 Sky1 Orion 06 GPU 支持。<br><b>Nouveau 部分</b>：为仍在用 GeForce FX Go5200「NV34M」的老 iMac G4 / PowerMac6,1 修复 suspend/resume 后黑屏问题（Matt Turner，正确支持 PMU sleep）；另有一批补丁把 <b>Maxwell 及更新 GPU 的 GPFIFO 环形缓冲从 510 项提升到 16382 项</b>，让更多 push-buffer 在飞，与 NVIDIA 专有驱动行为对齐。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>GPFIFO 环形缓冲扩容 32 倍直接影响开源 NVIDIA 驱动的命令提交并行度与吞吐，是 Nouveau 追赶专有驱动的关键一步；老硬件修复也体现开源栈对长尾设备的维护价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">6</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/OpenCL-3.1.3-Released" target="_blank">OpenCL 3.1.3 发布：正式纳入 cooperative matrix 扩展</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 标准</span>
+      </div>
+      <div class="news-body">12 月 17 日，Khronos 发布 <b>OpenCL 3.1.3</b>，相较前一版主要是少量澄清与维护项，唯一的新扩展是 <b>cl_khr_cooperative_matrix</b>（今年早些时候已在 Phoronix 报道，此次随 3.1.3 规范正式可用）。<br>该扩展类似 Vulkan 的 <code>VK_KHR_cooperative_matrix</code>，面向机器学习推理与 HPC 负载，OpenCL 侧支持接受 SPIR-V cooperative matrix。规范更新见 Khronos 的 OpenCL-Docs GitHub 仓库。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>cooperative matrix 是 GPGPU 矩阵运算的关键抽象，把 ML 推理/HPC 常用的张量核能力以标准方式暴露给 OpenCL，并与 Vulkan 生态对齐；对跨平台计算栈与 AI 推理开发者是重要能力补齐。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">7</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/KDE-Plasma-6.9-More-Multi-GPU" target="_blank">KDE Plasma 6.9 的 KWin 年终多 GPU 改进：每窗口用所显示屏幕的 GPU 渲染</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 桌面</span>
+      </div>
+      <div class="news-body">12 月 18 日，已合入的 <b>KDE Plasma 6.9</b>（计划 2 月 23 日发布、1 月 5 日特性冻结）带来一项多 GPU 改进：KWin 合成器现在<b>只用驱动某窗口所显示屏幕的那颗 GPU 来渲染该窗口</b>。这项工作由 Xaver Hugl 主导，旨在提升混合显卡（hybrid GPU）笔电的多 GPU 性能与能效，后续还有更多改进在路上。<br>同批 Plasma 6.9 还加入系统设置中 GUI 配置 DNS over TLS、亮度与颜色小部件的快速明暗切换支持自动模式、缩放默认一次只缩放一块屏幕等。Plasma 6.8.5 将修复另外两处 KWin 崩溃。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>混合显卡笔电的渲染 GPU 选择长期影响性能与续航，「每窗口按所在屏幕选 GPU」是 KWin 多 GPU 路线的重要一步，对显示栈与笔电能效有实际意义。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">8</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/SDL-3.6-Beta" target="_blank">SDL 3.6 Beta 发布：WebGPU / OpenXR 进 GPU API，Wayland 多项改进</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 图形 API</span>
+      </div>
+      <div class="news-body">12 月 19 日，SDL 3.5.2 作为 <b>SDL 3.6</b> 的 beta 预览发布。SDL 3.6 为这个支撑 Steam Runtime 与众多跨平台游戏的抽象库带来：GPU API 支持 <b>WebGPU 与 OpenXR</b>、一批 2D 渲染 API 与新系统光标、HIDAPI 新增 GameSir G7 Pro / Tarantula 8K 手柄支持。<br><b>Linux/Wayland 侧</b>：<code>SDL_HINT_VIDEO_WAYLAND_MODE_SCALING</code> 默认改为 letterbox（黑边）而非拉伸填满；新增 Wayland session ID 与窗口 ID 属性以跨会话保存/恢复窗口状态，以及自定义边框 insets 属性。SDL 3.6 还引入 <b>OpenHarmony</b> 平台支持。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>SDL 是 Linux 游戏图形/显示栈的关键中间层，WebGPU/OpenXR 进入其 GPU API 与 Wayland 会话/缩放行为的改进，直接影响跨平台游戏在 Linux 桌面的显示效果与适配能力。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">9</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/SVT-AV2-Available" target="_blank">SVT-AV2 首个开源 AV2 编码器放出测试</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">多媒体 / 计算</span>
+      </div>
+      <div class="news-body">12 月 19 日，继 SVT-AV1 之后，<b>SVT-AV2</b> 以早期形态作为开源 AV2 编码器公开，当前版本 <b>v0.1-rc2</b>。它由 Intel 等多方在 AV2 v1.0 规范今年发布后开发，采用 BSD-3-Clause-Clear 许可，作为正式 AOMedia 项目推进，面向 VOD、RTC、直播与静态图像，提供 <code>svtav2</code> 命令行编码器。<br>目前仍处早期阶段，尚不支持胶片颗粒合成、HDR 元数据、色彩描述信令、缩放与参考帧缩放、switch frames、无损编码与分割等特性。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>AV2 相较 AV1 编码效率再进一步，SVT-AV2 作为首个开源编码器是 Linux/开源多媒体生态跟进下一代视频编码的起点，对关注视频编解码性能与 CPU/GPU 编码管线的工程师有前瞻价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">10</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-EDAC" target="_blank">Linux 7.5 AMD EDAC 驱动就绪，支持 Zen 6 客户端 ECC 内存</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 硬件</span>
+      </div>
+      <div class="news-body">12 月 19 日，面向 Linux 7.5 的 EDAC（错误检测与纠正）拉取请求送出。AMD 侧新增 Family 1Ah 的 <b>0x88~0x8f 型号 ID</b> 的 AMD64 EDAC 驱动支持（复用现有 v2 寄存器布局与双内存通道代码路径）。这批型号此前已在其他 Ryzen 客户端驱动中出现，被认为对应 <b>Zen 6 客户端处理器</b>；AMD64 EDAC 驱动负责把内存错误与纠正上报到内核日志，至于更多主板厂商是否会为 Zen 6 客户端正式支持 ECC 内存仍待观察。<br>此外 7.5 的 EDAC 更新还改进龙芯 EDAC、Aspeed 支持 AST2700、复活 I5000 驱动、Intel IGEN6 EDAC 加入 Wildcat Lake R 支持。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Zen 6 客户端平台若要进入工作站/服务器场景，ECC 内存与错误上报是刚需；EDAC 支持就位是从「能开机」到「可靠运行」的关键一环，对关注 Zen 6 平台与内存可靠性的工程师有实际意义。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-21.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-18.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-21</p>
+    <p>覆盖范围：2026-12-18 ~ 12-20（美东 EST，周末合并）· Linux 7.4 年度收官内核正式发布（AMD HDMI 2.1 默认 / PerfOpt / Zen 6 / Apple M4）· AMD 年末补交 Linux 7.5 AMDGPU（DCN6 / GFX12.1 / UserQ UAPI）· 骁龙 X2 Linux 新内核几何平均 +27% · CXL 3.0 Back-Invalidate + HDM-DB 就绪 · Nouveau GPFIFO 环形缓冲扩容 32 倍 · OpenCL 3.1.3 纳入 cooperative matrix · KDE Plasma 6.9 KWin 多 GPU 改进 · SDL 3.6 Beta（WebGPU / OpenXR）· SVT-AV2 首个开源 AV2 编码器 · Linux 7.5 AMD EDAC 支持 Zen 6 ECC</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
