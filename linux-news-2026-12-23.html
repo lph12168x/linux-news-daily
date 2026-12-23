@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-23</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 23 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-23.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-22.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Google-VROOOM-Vulkan" target="_blank">Google 开源 VROOOM：不依赖 Mesa 的 Rust CPU Vulkan 驱动</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 图形驱动</span>
+      </div>
+      <div class="news-body">Google 公开了全新开源 Vulkan 驱动 <b>VROOOM</b>（Vulkan Rust Out-of-Order Machine），采用 <b>Apache 2.0</b> 许可，代码与设计文档已上线。它是一款<b>基于 CPU 的软件 Vulkan 驱动</b>，与 Mesa/Lavapipe 路线并行，而非基于 Mesa 构建。<br>VROOOM 使用 Rust 编写，并通过 <b>Cranelift</b> 对 SIMD 着色器与采样器进行 JIT 编译；目标是面向具备 <b>x86_64 AVX2</b> 或 <b>ARM64 NEON</b> 的 Linux Wayland 与 Android 环境，实现 Vulkan 1.4、SPIR-V 代码生成和直接线程化命令缓冲区分发。项目正在推进完整 Khronos Vulkan CTS 一致性测试，目前仍处于开发阶段。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>VROOOM 为无 GPU、虚拟化桌面、ARM 设备与软件渲染场景提供了不依赖 Mesa 的新选择；Rust + Cranelift 的 JIT 路线也值得关注其 CTS 完成度、实际性能与未来在 Android/Linux 软件图形栈中的定位。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Aurora-Silicon-Beta" target="_blank">Aurora Silicon Beta 将 Linux 带到 Apple M1～M6，支持水平因芯片而异</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / Apple Silicon</span>
+      </div>
+      <div class="news-body">AI 驱动的 Apple Silicon Linux 项目 <b>Aurora Silicon</b> 发布 Beta，宣称覆盖 <b>Apple M1 至 M6 SoC</b>。项目使用自研 <b>Vulkan 与 OpenGL 驱动</b>，支持 x86 游戏和应用，并提供视频加速；发行形态包括基于 Omarchy、Fedora、Arch Linux、Debian、NixOS 与 Ubuntu 的多个变体。<br>需要强调：支持范围不等于完成度。当前主线 Linux 对 M1/M2 的支持最成熟，Asahi Linux 主要覆盖 M3 及更早机型；Aurora 虽已借 AI 加速开发加入 M5/M6 初始支持，但各芯片与具体 Mac 机型的能力仍有明显差异。官方硬件验证矩阵显示，<b>MacBook Neo / A18 Pro</b> 目前是实践中最完善的一档。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Apple M4 之后的 GPU、显示与电源管理长期是 Linux 硬件支持的难点；Aurora 的 Beta 扩大了可运行范围并自带图形驱动，但硬件矩阵比宣传口径更重要，适合作为 M5/M6 Linux 使能进展的观察样本。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/apple-m4-amd-nvidia-linux/12" target="_blank">Apple M4 Linux 对比 Ryzen AI 与 NVIDIA GB10：性能居中，能效突出</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 平台对比</span>
+      </div>
+      <div class="news-body">Phoronix 在 166 项原生 x86_64/ARM64 基准中，对比了运行 Gravity Linux 的 <b>Apple M4 Mac Mini</b>、Ryzen AI 9 HX 470、Ryzen AI Max+ 395 Framework Desktop 与 NVIDIA GB10 Dell Pro Max。为减少软件差异，各平台统一使用 <b>Fedora 44、Linux 7.3、GCC 16</b> 及各自出厂配置。<br>原始性能上，Ryzen AI Max+ 395 有 <b>68%</b> 的测试项目领先，M4 仅 <b>15%</b> 居首；几何平均上 M4 与 GB10 大致相当，而 Ryzen AI Max+ 395 总体约为 M4 的 <b>2.3 倍</b>。但在整机能效上，M4 负载平均功耗 <b>30W</b>、峰值 <b>59W</b>，Framework Desktop 则为平均 <b>137W</b>、峰值 <b>237W</b>，M4 在绝大多数项目中领先每瓦性能。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这组数据把「ARM mini PC 能否替代 x86 高性能小主机」拆成性能与能效两个维度：M4 Linux 已具备可用的绝对性能，且在静音、紧凑与功耗受限场景优势明显；需要高并发计算或 GPU 负载时，Strix Halo 仍是更强选项。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Scheduler-Win" target="_blank">Linux 7.5 调度器再优化 Cache Aware Scheduling，AMD EPYC 受益</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 内核调度</span>
+      </div>
+      <div class="news-body">已合入 Linux 7.5 的调度器更新包含 deadline 带宽记账修复、fair scheduler 不均衡计算改进，以及避免依据过期 NUMA 放置状态决策的修正。其中最受关注的是对 <b>Cache Aware Scheduling（CAS）</b> 的进一步降开销：华为工程师 Luo Gengkun 引入 <code>visited_cpus</code>，让 <code>task_cache_work()</code> 只扫描近期访问过的 CPU，并在超过 LLC affinity 超时后淘汰记录，避免在多 NUMA 系统中反复扫描全部 CPU。<br>在 AMD EPYC 验证中，CAS 本身使 Valkey p99 延迟最多降低 <b>25%</b>；本次补丁在此基础上再降低约 <b>1.14%</b>，Hackbench 最高提升 <b>19.8%</b>，个别场景也有个位数回退。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>大核数、多 NUMA 服务器中调度开销会直接放大为尾延迟和吞吐损失；该补丁以较小改动换取可测量的 EPYC 收益，对数据库、缓存服务与 HPC 多实例部署有持续参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Media" target="_blank">Linux 7.5 新增 USB HD 视频采集驱动，StarTech 与 Micomsoft 设备入主线</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 视频采集</span>
+      </div>
+      <div class="news-body">Linux 7.5 的媒体子系统更新新增 <b>StarTech USB3HDCAP</b> 驱动，Kconfig 选项为 <b>VIDEO_USB3HDCAP</b>。该驱动由 Matthew Laux 开发，经过八轮代码评审后进入主线，使这款此前只有官方 Windows 驱动的 USB 3.0 采集卡首次获得 Linux 原生支持。<br>设备支持通过 HDMI、DVI、VGA 或分量接口采集 <b>1080p / 60 FPS</b>；同一驱动还兼容结构相近的日本 <b>Micomsoft XCAPTURE-1 / XCAPTURE-1 N</b>。两者均使用 MST3367 HDMI 接收器、TW9900 复合视频解码器与 CS53L21 音频编解码器。同批媒体更新还为 V4L2 核心加入标准 HDMI/DisplayPort 音频控制。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>专业采集卡从 Windows-only 进入主线，直接扩展了 Linux 在直播、录屏、医疗/工业视频与内容制作场景的硬件选择；标准音视频控制同步补齐，也有助于减少设备专用 ioctl 与用户态兼容层。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-23.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-22.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-23</p>
+    <p>覆盖范围：2026-12-22（美东 EST）· Google VROOOM Rust CPU Vulkan 驱动 · Aurora Silicon Beta 支持 M1～M6（完成度因芯片而异）· Apple M4 Linux vs Ryzen AI / NVIDIA GB10 性能与能效对比 · Linux 7.5 CAS 调度优化 · StarTech / Micomsoft USB HD 采集驱动进主线</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
