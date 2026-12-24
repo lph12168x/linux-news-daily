@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-24</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 24 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-24.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-23.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/apple-m6-mac-mini-linux" target="_blank">Apple M6 Mac Mini 跑 Linux 出人意料地顺畅：Aurora Silicon 已支持 Vulkan 光追</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / Apple Silicon</span>
+      </div>
+      <div class="news-body">Phoronix 实测了 <b>Apple M6 Mac Mini</b>（2026 年 9 月发布）上的 <b>Aurora Silicon Beta</b>：仅三个月后，这颗最新 SoC 已能在下游 Linux 代码库中流畅运行，而 Asahi Linux 官方目前只支持到 M3、主线内核对 M4/M5 多停留在「启动到控制台」阶段。<br>测试采用基于 <b>Fedora Remix</b> 的 Aurora Silicon Beta，通过 macOS 上的图形化安装器部署；<b>Vulkan 及光线追踪支持可用</b>，3D 图形已可运行，2.5G 以太网与 WiFi 6 正常，KDE Plasma 下窗口移动与部分 KWin 特效偶有轻微迟滞。已知限制为 <b>WiFi 7 尚未可用</b>、<b>HDMI CEC 仅部分支持</b>。正式性能与功耗基准将于下周公布。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>M1～M3 的开源驱动打磨耗时数年，而 Aurora 与 Gravity Linux 借 AI 辅助逆向与验证把 M5/M6 的图形与整机使能压缩到数月；对关注 Apple Silicon GPU/显示栈演进的开发者，这是判断「AI 能否加速底层硬件支持」的最新实证。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/HDMI-2.1-FRL-Rockchip" target="_blank">Rockchip RK3576 / RK3588 收到 27 个 HDMI 2.1 FRL 开源补丁</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / HDMI 2.1</span>
+      </div>
+      <div class="news-body">Collabora 工程师 <b>Cristian Ciocaltea</b> 向 dri-devel 提交了 <b>27 个补丁</b>，为 Rockchip RK3576 / RK3588 上的 <b>Synopsys DesignWare HDMI QP TX</b> 控制器实现 <b>HDMI 2.1 Fixed Rate Link（FRL）</b>，以突破现有驱动在分辨率与刷新率上的上限。<br>补丁已在 <b>Radxa ROCK 5B（RK3588）</b> 与 <b>Radxa ROCK 4D（RK3576）</b> 上验证成功；目前 <b>HDMI 2.2 速率与 FRL 上的 DSC 压缩尚未支持</b>。继今年 AMDGPU HDMI 2.1 FRL 随 Linux 7.4 默认启用、Intel 重启 HDMI 2.1 工作之后，开源 HDMI 2.1 生态正从 x86 独显扩展到 ARM SoC。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>HDMI 论坛多年拒绝公开 HDMI 2.1 规范细节，开源实现一直受阻；ARM board 上出现完整的 FRL 补丁意味着 4K120/8K 等高带宽显示输出有了可审计的开源路径，对嵌入式显示、HDMI 采集与 HTPC 方案影响直接。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-SoC" target="_blank">Linux 7.5 SoC 合并规模较 7.4 大 50%：Apple M4 Pro/Max + M5、高通 Maili 入列，清理 5.4 万行旧 ARM 代码</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / SoC 与设备树</span>
+      </div>
+      <div class="news-body">已合入 Linux 7.5 Git 的 <b>SoC 树</b>更新规模约为 7.4 周期的 <b>1.5 倍</b>，同时删除约 <b>5.4 万行</b>旧 ARM 代码。随着 Linux 7.3 被确认为 2026 年 LTS，长期计划的清理落地：移除大部分剩余 <b>ARM32 非设备树 board files</b>，以及 No-MMU、ARM1136r2 平台支持（m68k Coldfire 2/3 与 SuperH J2 仍保留）。<br>新增 SoC 包括 <b>Apple M4 Pro / M4 Max / M5 初始目标</b>（目前仅能启动到功能有限的控制台）、采用八核 <b>Oryon-3</b> 的 <b>Qualcomm Maili</b>、Rockchip RK3506、Allwinner A733，以及 RISC-V 侧 Tenstorrent Atlantis（八核 Ascalon）与 OpenHW CVA6；Ambarella CV75 计算机视觉 SoC 首次进入主线，Snapdragon X2 的 ASUS Ascent QN10 与 HP OmniBook Ultra kg0xxx 也获支持。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这次合并同时呈现两条主线：一边借 LTS 节点砍掉二十余年历史包袱，降低内核维护面；一边为 M4/M5、Oryon-3、Ascalon 与边缘视觉 SoC 铺路。对做平台 bring-up 与设备树维护的团队，是新周期硬件基线的关键参考。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-MGLRU-FG" target="_blank">MGLRU-FG 合入 Linux 7.5：访问频率引导晋升，部分负载收益 10%～50%+</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 内存管理</span>
+      </div>
+      <div class="news-body"><b>MGLRU-FG（Multi-Gen LRU Frequency Guided Promotion）</b>已随内存管理更新合入 Linux 7.5。它在 MGLRU 原有的「回收时按 tier-PID 保护」之外，引入基于 folio 访问计数的<b>访问时频率引导晋升</b>：访问增加 refs，跨过阈值即把 folio 晋升一代并重置较低上限，用「代数 + 有界 refs」构成逻辑引用数，同时平衡页表与文件描述符访问，并取消一个 page flag。<br>补丁封面信给出跨桌面、大型服务器、Android 手机与 x86_64/arm64 虚拟机的实测：<b>MongoDB YCSB 提升 17%</b>，以 ZRAM 作交换的 Chromium / Node.js 测试<b>提升 65%</b>，Redis GET 最高 <b>+4%</b>，整体视负载可提升性能或降低 I/O 约 <b>10% 至 50% 以上</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>内存回收策略对数据库、缓存与内存压缩互换场景的尾延迟影响极大；MGLRU-FG 以较低开销显著改善「冷热工作集」判别能力，且已在多种架构上验证，值得在 7.5 早期基准中重点跟踪。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/windows-linux-arm64-snapdragon-x2" target="_blank">骁龙 X2 Elite Extreme 原生 Arm64 对决：Windows 11 与 Linux 整体接近，开源 Vulkan 栈亮眼</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 平台对比</span>
+      </div>
+      <div class="news-body">Phoronix 用 <b>ASUS Zenbook A16（Snapdragon X2 Elite Extreme）</b>对比了 Windows 11 Arm64 与 Ubuntu 26.10，后者分别测试出厂 <b>Linux 7.3 高通厂商内核</b>与 <b>zenbook-a16-linux 的 Linux 7.4-Next</b>；全部采用原生 ARM64 二进制，排除 x86 转译开销。<br>从全部原生基准看，两者总体非常接近；<b>Llama.cpp CPU 推理是 Windows 明显占优的一项</b>，Linux 7.4-Next 已缩小差距，可能与 Linux 默认关闭 CPUFreq boost 有关（手动开启 boost 时会出现 NVMe 存储掉线，稳定性存疑）。最令作者意外的是<b>开源高通 Linux GPU 栈的 Vulkan 性能相当有竞争力</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 X2 Elite Extreme 上首次系统的 Windows/Linux 原生对照，既确认开源 Adreno Vulkan 已具备实用水平，也把 CPUFreq boost 与 NVMe 稳定性这一阻碍 Linux 推理性能的真实问题摆上台面，对 Arm64 笔电选型与调优有直接参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">6</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-IOMMU" target="_blank">Linux 7.5 IOMMU 修复自 7.3 起的 NVMe 吞吐回归，顺序读写一度从 11.9 跌至 2.7 GiB/s</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / IOMMU 与存储</span>
+      </div>
+      <div class="news-body">Linux 7.5 的 IOMMU 合并中，一项核心补丁修复了自 <b>Linux 7.3 合并窗口</b>引入的 <b>non-strict 模式下 NVMe 吞吐大幅下降</b>问题，并已标记回移至 7.3 / 7.4 稳定分支。<br>三星工程师 <b>Marek Szyprowski</b> 说明： DMA-FQ domain 在 <code>dma_iova_destroy()</code> 路径上执行严格失效，而 NVMe 全部数据传输都经过 <code>blk_rq_dma_map()</code>，导致 <code>iommu.strict=0</code> 对 NVMe 实际失效。在 <b>Qualcomm Glymur CRD</b>（SMMUv3 无 RANGE_INV、4K 页、PCIe Gen5 x4 NVMe）上，fio 顺序写/读从 <b>10.6 / 11.9 GiB/s</b> 跌至严格模式水平的约 <b>2.7 GiB/s</b>。修复恢复了该路径的 queued IOTLB 失效，并跳过无 SWIOTLB 一致设备的冗余地址查找。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这个回归在主线潜伏约半年，且只在使用 IOMMU 的特定 SMMUv3 平台上爆发，降幅超过 4 倍；对采用 ARM 服务器/边缘平台与 NVMe 高吞吐存储的部署，回移补丁是必须关注的稳定性与性能修复。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-24.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-23.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-24</p>
+    <p>覆盖范围：2026-12-23（美东 EST）· Apple M6 Mac Mini 运行 Linux（Aurora Silicon Beta，Vulkan 光追可用）· Rockchip RK3576/RK3588 HDMI 2.1 FRL 开源补丁 · Linux 7.5 SoC 大更新（Apple M4 Pro/Max + M5、Qualcomm Maili、删 5.4 万行旧 ARM 代码）· MGLRU-FG 合入 Linux 7.5 · Snapdragon X2 Elite Extreme Windows 11 vs Linux 原生对比 · Linux 7.5 IOMMU 修复 NVMe 吞吐回归</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
