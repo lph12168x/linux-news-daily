@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-25</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 25 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-25.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-24.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/LZ4-1.12-Released" target="_blank">LZ4 1.12 遭遇 AI 贡献潮：6 周 300+ 提交换来大幅提速，但维护者直言「不可持续」</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 压缩与工具链</span>
+      </div>
+      <div class="news-body">距 LZ4 1.11 不到两个月，<b>LZ4 1.12</b> 发布：6 周内整合 <b>300+ 提交</b>，其中大量为 AI 生成的请求与贡献，质量参差，消耗了可观的评审时间。发布说明明确表示，这是应对环境变化的一次性反应，<b>长期不可持续</b>。<br>性能侧收获显著：CLI 默认块布局由 4MB 独立块改为 <b>256KB linked blocks</b>，在 Zen 4 六线程 <code>silesia.tar</code> 测试中，<code>-1</code> 首字节输出 <b>21.0ms → 4.1ms</b>、管道内存 <b>62MB → 9MB</b>；基础 x86-64 构建保护 XXH32 免受 SSE2 自动向量化影响后，校验提速 <b>2～6 倍</b>、默认压解压最高 <b>+133%</b>；慢输入下渐进式解码将首块延迟 <b>40ms → 3ms</b>。<code>liblz4</code> 懒分配使 <code>LZ4F_dctx_size()</code> 从 <b>8.13MB 降至 360 字节</b>，新建上下文最高快 <b>12 倍</b>。维护者同时强烈建议升级，针对 ≤1.11.1 的安全公告即将发布。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>LZ4 是内核、zram、文件系统与各类数据管道的基础依赖，本次默认布局与 liblz4 内存占用的改动会直接传导到大量下游；而「AI 贡献潮带来短期高产出、却压垮维护带宽」的公开表态，也是当前开源治理最具代表性的样本。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-x86-mm" target="_blank">Linux 7.5 删掉 67 行代码，让 AMD Zen 1～4 在 SafeRET 缓解下更快</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / x86 内存管理</span>
+      </div>
+      <div class="news-body">"Linux 7.5 的 x86/mm 分支中，Meta 工程师 <b>Kiryl Shutsemau</b> 移除了 zapped-entry 检查（<code>arch_check_zapped_pte/pmd/pud()</code> 及其调用点、无其他用户的 <code>pud_shstk()</code>），<b>净删 67 行代码</b>。<br>原因在于：这些检查在无 <code>CONFIG_DEBUG_VM</code> 时实际为空函数，但调用仍在；而在默认启用 <b>SRSO（Inception）软件缓解 SafeRET</b> 的 AMD Zen 1～Zen 4 上，每次调用返回都会分支预测失败。x86 辅助函数本已将 shadow stack 组合（Write=0、Dirty=1）挡在其他 VMA 之外，因此检查冗余。补丁说明给出实测：KVM 客户机中 zapping 4K 页每页少一次 branch miss，<b>1GiB 匿名内存 MADV_DONTNEED 快 6%、shmem 快 8%、munmap() 快 5%</b>，THP 不变；未启用 SafeRET 时差异在噪声范围内。该 PR 已进入 Linux 7.5 Git，并同时新增 Rik van Riel 为 x86/mm 审阅者。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是「删代码即性能优化」的典型案例：安全缓解引入的微小热路径开销往往长期被忽略，而随 Zen 5/6 硬件级缓解普及、SafeRET 逐步退场，此类清理对老平台仍有现实价值，也提醒团队评估安全缓解对内存密集负载的隐性成本。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMD-HIPIFY-Upstream-LLVM-RFC" target="_blank">AMD 发起 RFC，探索将 HIPIFY（CUDA → HIP 自动翻译）上游合入 LLVM</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / HIP 与 LLVM</span>
+      </div>
+      <div class="news-body">过去十余年一直存放在 ROCm 下游 LLVM 代码库中的 <b>HIPIFY</b>，如今由 AMD 工程师在 LLVM Discourse 发布 <b>RFC</b>，探讨把这套「NVIDIA CUDA C++ → 可移植 AMD HIP C++」自动翻译工具正式贡献给上游 LLVM 项目。<br>HIPIFY 本身基于 LLVM/Clang 组件构建，上游化可免去与 Clang 演进脱节的下游维护负担，并持续复用 LLVM 的新能力。AMD 列举 <b>PyTorch、TensorFlow、ONNX Runtime、LAMMPS、GROMACS</b> 等实际用户作为理由，并承诺若获接纳，将提供 CI/buildbot 覆盖及一名长期具名维护工程师。目前上游 LLVM 开发者尚未就该提案表态。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>CUDA 代码迁移成本一直是 AMD GPU 生态扩张的关键瓶颈；把 HIPIFY 放进 LLVM 主线，意味着翻译工具能随 Clang 同步演进、获得跨厂商社区维护，对 AI 框架与 HPC 应用的异构移植有长期影响。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Mediated-vGPU-Driver-No" target="_blank">NVIDIA GSP 显卡的内核态 mediated vGPU 驱动遭坚决否决：内核不应模拟专有固件 ABI</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">GPU / 虚拟化</span>
+      </div>
+      <div class="news-body">本周 dri-devel 收到一份 RFC，提议为所有带 <b>GSP（GPU System Processor）</b>的 NVIDIA 图灵及以后显卡引入 <b>VGSP</b> —— 一种基于 VFIO mediated device 的内核态 vGPU 宿主驱动，让多个 Linux/Windows KVM 客户机在<b>不修改客户机驱动</b>的前提下共享单张 GeForce 等专业/消费卡（作者 Arthur Rasmusson，亦参与 Open-IOV）。<br>该方案很快被 NVIDIA 工程师 <b>Alexandre Courbot</b> 明确否决（「firm and final NACK」）：内核不应为持续增长的专有客户机驱动去模拟未文档化的固件 ABI；此类 GSP 仿真应放在<b>用户态</b>。讨论中已有基于 <code>vfio-user-rs</code> 的 Rust 用户态原型（Caraxes），可同时兼容 NVIDIA-Open 内核驱动、Nouveau 与 Windows 客户机。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>vGPU 是数据中心与云桌面 GPU 复用的核心能力，而主线内核对「模拟专有固件」划出了清晰红线；这与 Nova 走 SR-IOV 开源路径、Open-IOV 走用户态模拟形成对照，直接决定了未来 Linux 上消费级 NVIDIA 卡虚拟化的可行架构。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/KDE-Tokamak-Design-Style" target="_blank">KDE Plasma 全新视觉风格「Tokamak」亮相：四种材质 + Union/CSS 驱动，含可试玩 ISO</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 桌面视觉设计</span>
+      </div>
+      <div class="news-body">KDE 开发者与视觉设计师 <b>Niccolò Vé</b> 公布了一套面向 Plasma 及 KDE 应用的完整视觉风格提案 —— <b>Tokamak</b>，并附带测试 ISO、47 个应用窗口与 29 个 Plasma 界面的亮/暗色样机。<br>设计以四种「材质」组织界面：<b>Pastel</b>（不透明持久表面，配凹陷 wells）、<b>Frost</b>（强模糊 + 提饱和/对比用于弹窗与面板，对应 CSS <code>backdrop-filter</code>）、<b>Glaze</b>（随指针位置点亮的可交互控件，<code>radial-gradient at pointer</code>）、<b>Veil</b>（模糊并降饱和背景以突出活动窗口的 <code>focusveil</code> 效果）。实现层面扩展了 <b>Union</b>（CSS 多阴影/渐变/<code>transition</code>）、<b>KWin</b> 的 <code>org_kde_plasma_surface_effects_v1</code> 逐窗模糊与平滑圆角，并修补 Qt Wayland 菜单窗口及 Dolphin/Konsole/Kate 的样式钩子。<br>目前除动效外均已在作者个人分支可用，<b>尚未提交上游 KDE</b>，是否于 2027 年被接纳仍取决于社区反馈。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Plasma 的视觉体系长期围绕 Breeze 演进，而 Tokamak 把 Web CSS 能力（渐变、backdrop-filter、transition）直接引入 Qt Widgets/Quick 与合成器，是 Wayland 时代桌面材质与动效架构的一次完整探索，对显示栈与桌面主题开发者很有参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">6</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Mold-3.1-Linker" target="_blank">Mold 3.1 高速链接器扩展至 macOS 与 Windows：链接 Chromium 快 1.7～5 倍</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 构建工具链</span>
+      </div>
+      <div class="news-body">由 Rui Ueyama 用 Rust 重写的 <b>Mold 3</b> 发布 <b>3.1</b>，在原有 Linux/ELF 支持之外新增 <b>Apple macOS 与 Microsoft Windows 的 Beta 链接支持</b>，已能实际链接 Chromium 与 Clang。<br>官方给出的对比数据：macOS 上链接 Chromium 比 Apple <code>ld</code> <b>快 1.7 倍</b>；Windows 上链接 Chromium 比 LLVM <code>lld-link</code> <b>快 4～5 倍</b>，链接 Godot 比 Microsoft <code>link.exe</code> <b>快 4.5 倍</b>。此外新增 <code>--compact-debug</code>、ARM64 控制流保护支持、Clang fat LTO 对象兼容，并以 zlib-rs 替代原生 zlib。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>链接时间是大型 C++/Rust 项目（Chromium、LLVM、游戏引擎）迭代效率的关键瓶颈；Mold 从 ELF 跨到 Mach-O/PE 并保持数倍优势，加上此前与内核协作的「程序加载提速 2.7～11 倍」研究，正在重塑从构建到启动的整条工具链。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-25.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-24.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-25</p>
+    <p>覆盖范围：2026-12-24（美东 EST）· LZ4 1.12（AI 贡献潮下 6 周 300+ 提交，默认块布局与 liblz4 大幅提速，维护者称不可持续）· Linux 7.5 删除 67 行 x86/mm 代码提速 AMD Zen 1～4（SafeRET）· AMD 提议将 HIPIFY 上游合入 LLVM · NVIDIA GSP 内核态 mediated vGPU（VGSP）遭坚决否决 · KDE Plasma 新视觉风格 Tokamak（四种材质 + Union/KWin 实现）· Mold 3.1 支持 macOS/Windows（Chromium 链接快 1.7～5 倍）</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
