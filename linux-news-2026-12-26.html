@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-26</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 26 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-26.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-25.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Mesa-27.0-Drops-GFXSTREAM" target="_blank">Mesa 27.0 圣诞日移除 Google GFXSTREAM：一次删掉 12.3 万行代码，收敛至 Venus</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / Mesa 与虚拟化</span>
+      </div>
+      <div class="news-body">圣诞节当天合入 <b>Mesa 27.0</b> 的 <a href="https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47591" target="_blank">MR !47591</a> 正式删除了 <b>GFXSTREAM</b>，一次精简 <b>123,495 行代码</b>。GFXSTREAM 是 Google 两年前上游到 Mesa 的开源 Vulkan 虚拟化驱动，把客户机的图形 API 调用序列化并转发给宿主，基于 VirtIO-GPU 传输、也支持网络套接字，最初面向 Android Emulator、Windows/macOS 与 Fuchsia 等场景。<br>发起移除的 <b>Mel Henning</b> 表示：「gfxstream 与 Mesa 格格不入……同时维护两个功能高度重叠的驱动从未真正合理，两者融合的承诺也没有兑现。」Mesa 中的 <b>Venus / virglrenderer</b> 配合 <b>DRM Native Context</b> 在 Linux 发行版上体验更顺畅、更受开发者青睐。同周合入的 <a href="https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47691" target="_blank">MR !47691</a> 已正式标记 GFXSTREAM 弃用并回移至稳定系列，以在升级至 Mesa 27.0 前提醒用户；部分 Android Emulator 可能受影响，GFXSTREAM 大概率转入下游分支继续维护。Mesa 27.0 稳定版预计 2027 年 Q1 中旬发布。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>虚拟机 3D 加速是云端图形、Android 模拟与 Wayland 远程桌面的底座。Mesa 从「双栈并存」收敛到 Venus 单一主线，既减少十余万行维护负担，也意味着围绕 DRM Native Context 的优化与 virtio-gpu 特性将更集中，值得虚拟化与 GPU 驱动团队关注迁移风险。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMD-Guest-ESMTP-Linux-7.5" target="_blank">AMD 增强型 SMT 保护（ESMTP）客户机支持合入 Linux 7.5，硬件级阻断跨 VM 侧信道</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / AMD EPYC 与安全虚拟化</span>
+      </div>
+      <div class="news-body">经过数月开发，<b>AMD Enhanced SMT Protection（ESMTP）</b> 的 SEV-SNP 客户机侧支持已随 <b>x86/sev pull</b> 正式合入 <b>Linux 7.5</b>。<br>启用 ESMTP 后，SEV-SNP 虚拟机可要求：当某个 vCPU 处于客户机模式时，其 <b>SMT 兄弟线程</b>必须处于宿主空闲态，或运行该客户机自身声明为「合法兄弟」的 vCPU —— 从而确保物理核的两个超线程不会被分配给互不信任的虚拟机，从硅片层面抵御跨线程侧信道攻击。该特性由 <b>第六代 AMD EPYC（EPYC 9006，Venice）</b> 提供硬件支持。<br>ESMTP <b>默认不启用</b>：在兄弟线程切到可信 vCPU 或宿主空闲前会触发 <b>VMRUN 停顿</b>，存在性能代价。多数云厂商本就把整颗物理核分配给同一 VM，但对于多租户、高隔离要求的特殊部署，这一硬件强制机制补上了软件调度无法保证的一环。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>机密计算（Confidential Computing）与超线程共享一直是云安全的经典矛盾；ESMTP 把「不信任的 VM 不共享 SMT 兄弟线程」变成可由客户机自己声明的硬件约束，对 EPYC 9006 平台上的多租户 HPC/AI 实例隔离与合规部署有直接意义。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/SVT-AV2-0.1" target="_blank">SVT-AV2 v0.1 正式发布：AOMedia 首个面向生产的 AV2 CPU 编码器</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 视频编码与媒体</span>
+      </div>
+      <div class="news-body">在开源代码公开后不久，<b>SVT-AV2 v0.1</b> 于平安夜打标签，成为这一备受期待的 AV2 编码器的<b>首个正式版本</b>。项目由 <b>Intel 联合 AOMedia 其他成员</b>开发，定位是高性能、面向 CPU 的 AV2 视频与图像编码器，x86_64 与 ARM64 均可运行。<br>官方说明指出：「SVT-AV2 面向视频与图像编码的生产使用：点播（VOD）、实时通信（RTC）、直播与静态图像；它以产品化为目标，降低 AV2 的采用门槛，让所有人都能轻松使用。」发行包含编码器库与命令行工具 <code>svtav2</code>，当前基础功能已就绪，新特性仍在持续合入。Phoronix 表示将参照多年 SVT-AV1 基准测试的方式，很快展开 SVT-AV2 的 CPU 性能实测。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>继 12-21 期报道 SVT-AV2 开源后，v0.1 标志着 AV2 从「代码可见」迈入「可正式试用」；CPU 软件编码器是直播转码、点播与现代 GPU 硬编缺失场景的关键兜底，其性能与码率表现将直接影响 AV2 相较 AV1（约 +30% 效率）的实际落地节奏。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Intel-TDX" target="_blank">Intel TDX 模块膨胀突破原 ABI 上限，Linux 7.5 适配新 ABI 并新增 earlyprintk=tdx</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / Intel TDX 机密计算</span>
+      </div>
+      <div class="news-body">运行在 SEAM（Secure Arbitration Mode）中的 <b>Intel TDX 软件模块</b>随新功能不断增大，已超出最初 P-SEAMLDR ABI 的限制：原规范规定模块二进制<b>最多 496 页</b>、签名结构 <b>最多 1 页（4KB）</b>；新特性与<b>后量子签名算法</b>双双突破上限，导致现有内核拒绝加载。据称所有即将发布的 <b>Xeon Diamond Rapids</b> TDX 模块都已越界。<br>Intel 更新了 P-SEAMLDR 规范，<b>Linux 7.5</b> 的 x86/tdx pull 已适配这套新 ABI。Dave Hansen 在 PR 中说明，新 ABI 与旧版完全兼容，直到触及尚未有公开模块达到的「32MB 上限」。同批还新增 <code>earlyprintk=tdx</code>：此前 TDX 客户机中一次 <code>INB/OUTB</code> 需经 TDX 模块解码、注入 #VE、重入客户机再向上 hypercall，调试链路极其复杂；新模式直接发起 hypercall，大幅简化早期调试。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>机密计算模块为支持后量子密码与更多特性而变大，暴露了早期 ABI 设计余量不足的现实问题；Linux 7.5 的适配直接决定 Diamond Rapids 一代 TDX 能否顺利启用，而 earlyprintk=tdx 则为 TDX 内核开发补上了关键的底层调试手段。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-RISC-V" target="_blank">Linux 7.5 让 RISC-V RVA23 支持一眼可查：/proc/cpuinfo 新增 isa bases 字段</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / RISC-V  ISA</span>
+      </div>
+      <div class="news-body"><b>RVA23</b> 是 Ubuntu 等发行版及众多软件厂商选定的现代 RISC-V 基线配置文件，但此前要确认 CPU 是否合规，必须对照 RVA23 规范逐项通过 <code>hwprobe</code> 或 <code>prctl</code> 查询所有强制扩展，缺乏便捷判断方式。<br>本周合入 <b>Linux 7.5</b> 的 RISC-V pull 终于带来直接报告：在 <code>/proc/cpuinfo</code> 中新增 <b><code>isa bases</code></b> 与 <b><code>hart isa bases</code></b> 两行，分别给出所有 hart 共同遵循的基线，以及单个核心的能力（适配异构 RISC-V 设计）。在 RVA23 系统上将显示诸如 <code>rva23u64</code>，直接 <code>grep rva23 /proc/cpuinfo</code> 即可确认；同样信息也通过 <code>hwprobe</code> 暴露。同批 pull 还包含可预取 PCIe BAR 的 write-combining <code>mmap()</code> 支持与若干修复，稳定版 Linux 7.5 预计 2027 年 2 月下旬发布。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>RVA23 是 RISC-V 从「扩展拼盘」走向可统一分发二进制的分水岭；把配置文件合规性做成 /proc/cpuinfo 一行可读的基线字符串，将显著降低发行版、CI 与容器镜像的硬件兼容判定成本，对异构多核平台尤其重要。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-26.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-25.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-26</p>
+    <p>覆盖范围：2026-12-25（美东 EST）· Mesa 27.0 移除 Google GFXSTREAM（删 12.3 万行代码，收敛至 Venus）· AMD 增强型 SMT 保护（ESMTP）客户机支持合入 Linux 7.5 · SVT-AV2 v0.1 首个正式版发布 · Linux 7.5 适配 Intel TDX 大模块新 ABI 并新增 earlyprintk=tdx · Linux 7.5 在 /proc/cpuinfo 直接报告 RISC-V RVA23 基线</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
