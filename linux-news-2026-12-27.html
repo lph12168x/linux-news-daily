@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-27</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 27 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-27.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-26.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/ACO-AMD-GFX13-Enablement" target="_blank">Mesa ACO 着色器编译器启动 AMD GFX13 / RDNA5 初始使能</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / Mesa 与 AMD RDNA5</span>
+      </div>
+      <div class="news-body">继 GFX13 先后现身 <b>LLVM AMDGPU 后端</b>、<b>AMDGPU 内核驱动补丁</b>（连同 DCN6 等新 IP 块）以及 <b>Mesa RADV / RadeonSI</b> 之后，默认用于 RADV 与 RadeonSI 的高性能着色器编译器 <b>ACO</b> 也开始了面向下一代 <b>RDNA5</b> 的初始使能。<br>AMD 工程师 <b>Mengyang Liu</b> 提交了 <a href="https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47496" target="_blank">MR !47496</a> 提供 ACO 的 GFX13 基础支持，后续补丁正在跟进。该部分工作将随 2027 年 Q1 的 <b>Mesa 27.0</b> 发布，不过 Phoronix 预计要到 <b>Mesa 27.1 / 27.2</b> 才会把 RDNA5 / GFX13 的支持打磨与优化到位。<br>AMD RDNA5 显卡预计 2027 年晚些时候才上市，开源栈仍留有充足的成熟窗口，目标是在发布时提供「开箱可用」的 Linux 体验。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>ACO 是 AMD Linux 游戏与图形性能的关键编译器，其 GFX13 使能补齐了 LLVM 后端、内核驱动、RADV/RadeonSI 与编译器四层中的最后一环；对追踪 RDNA5 开源驱动成熟节奏、评估 2027 年新卡 Linux 可用性有直接指示意义。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Shotcut-27.1-Alpha" target="_blank">Shotcut 27.1 Alpha 引入实验性 Vulkan GPU 管线，可选 AI 助手能力</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 视频与 Vulkan 管线</span>
+      </div>
+      <div class="news-body">紧随 OpenShot 4.3 全量 Vulkan 视频管线之后，开源视频编辑器 <b>Shotcut 27.1 Alpha</b> 也推出全新的实验性 <b>Vulkan GPU 处理管线</b>：基于 <b>libplacebo</b> 构建，横跨 Windows、Linux 与 macOS 三平台。<br>新管线提供<b>硬件视频解码、16 位浮点线性 GPU 滤镜、视频预览与硬件编码</b>，并支持 GPU 代理文件生成、HDR 色调映射与 SDR→HDR 转换等能力。原有的 <b>OpenGL / Movit 模式现已被标记为弃用</b>，预计 2027 年某个时间点移除。<br>同版还加入名为 <b>Coproducer</b> 的助手能力，包含 AI 与非 AI 工具，其中 AI 功能全部可选：支持通过 OpenAI 兼容 API 进行 AI 对话，以及经 <b>Model Context Protocol（MCP）</b> 接入外部 API。稳定版 Shotcut 27.1 预计 1 月底前发布。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>开源视频编辑器集体从 OpenGL/Movit 迁往 Vulkan + libplacebo，意味着 Linux 上的 HDR、10/16-bit 线性处理与硬编解码正统一到现代 GPU 栈；GPU 计算与显示链路开发者可借此观察 libplacebo 在跨厂商 Vulkan 驱动上的实际表现，MCP 接入也值得关注。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Workqueue" target="_blank">微软优化 Linux 7.5 workqueue 多核启动：640 vCPU 虚拟机 smp_init() 少花 175ms</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 内核启动与调度</span>
+      </div>
+      <div class="news-body">随 <b>Linux 7.5 workqueue pull</b> 合入的微软工程师 <b>Saurabh Sengar</b> 补丁，修掉了多核系统启动时的一个二次复杂度热点。<br>原先 <code>workqueue_online_cpu()</code> 在每次 CPU 上线时都要遍历<b>所有 worker pool</b>，并争抢 <code>wq_pool_attach_mutex</code>，即使这些 pool 绑定在其他 CPU 上；CPU 数一多便呈平方级放大。新实现只遍历<b>即将上线 CPU 自身的 worker pool</b> 与 unbound pool 哈希表。<br>在 <b>640 vCPU 的 Hyper-V 客户机</b>上，单次上线耗时 <b>277μs → 7.5μs</b>；639 次上线的 pool 遍历 <b>177.1ms → 4.8ms</b>，<code>smp_init()</code> 总耗时 <b>1005ms → 830ms（省 175ms）</b>，核数越多收益越大。同批还合入 Google 的 <b>Samuel Wu</b> 补丁，在挂起/恢复流程中跳过不可冻结的 workqueue，Pixel 9 挂起延迟改善 <b>4~5%</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>随着服务器与虚拟机 vCPU 密度持续攀升，启动阶段的平方级开销会成为真实运维成本；这条改动以极小代码量换来可量化收益，并附带移动端挂起延迟改善，是典型的高性价比内核微优化，对高密度计算集群与云主机选型有参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Crypto" target="_blank">Linux 7.5 加密子系统与 libcrypto 更新：AES-GCM、SHA-512、ChaCha 全面吃满 AVX2 / AVX-512</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 加密与 CPU ISA</span>
+      </div>
+      <div class="news-body">本周合入 <b>Linux 7.5</b> 的加密子系统与 <b>libcrypto</b> 更新，为现代 Intel / AMD CPU 带来一批 SIMD 性能改进与旧代码清理。<br>加密子系统侧：移除旧 RNG API、退役未使用的 <code>crypto_simd</code> 模块；Intel <b>QAT Gen5</b> 驱动从最多配置 2 项服务放开到 <b>3 项并发服务</b>（Gen6 已支持）；sun8i-ce 为全志 H616 增加 AES-XTS，高通 <b>QCE</b> 驱动不再被标记为「broken」，StarFive 驱动新增 JHB100 支持。<br>libcrypto 侧亮点集中在 x86 向量化：<b>AES-GCM</b> 借 AES-NI / AVX2 / AVX-512 提速并把实现从 crypto 迁入 libcrypto；新增 <b>AVX2 版 SHA-512</b>；<b>ChaCha</b> 针对 AVX-512 优化；SM3、NH、BLAKE2s 的 x86 汇编亦有小幅打磨，同时退役仅面向 Sandy Bridge / Ivy Bridge 的旧 SHA-256 / SHA-512 优化。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>AES-GCM、SHA-512 与 ChaCha 是存储加密、TLS、磁盘与网络吞吐的热路径，直接决定 CPU 在安全敏感计算中的有效带宽；代码向 libcrypto 收拢也让内核与非内核消费者共享同一份优化，对评测 x86 AVX-512 平台与加密加速卸载方案很有参考意义。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/omarchy-snapdragon-x2" target="_blank">Omarchy 4.6.3 让 Snapdragon X2 免保留 Windows 分区装 Linux，开箱即得 Wi-Fi / 图形 / 声音</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / ARM64 桌面与固件</span>
+      </div>
+      <div class="news-body">在多数高通 Snapdragon X 笔记本上安装 Ubuntu 等发行版时，往往必须保留 <b>Windows 11 ARM 分区</b>，再运行 <code>qcom-firmware-extract</code> 才能提取 Wi-Fi、图形与音频所需固件——原因是少数厂商把机型专用固件上游到 <code>linux-firmware.git</code>。<br><b>Omarchy Linux</b> 换了条路：自动从厂商官网下载 Windows 驱动包并解出固件。PR <a href="https://github.com/omacom/omarchy-pkgs/pull/1874" target="_blank">omarchy-pkgs#1874</a> 新增的 <code>asus-zenbook-a16-firmware</code> 包会从 ASUS.com 拉取驱动、用 7-Zip 解包提取文件。<br>Phoronix 在搭载 <b>Snapdragon X2 Elite Extreme</b> 的 <b>ASUS Zenbook A16</b> 上用 Omarchy 4.6.3 完成全盘干净安装，Wi-Fi、图形、声音均开箱可用，无需 Windows 分区。基准测试中其性能与搭配 Linux 7.3 的 Ubuntu 26.10 <b>基本持平</b>，部分项目还接近或优于实验性 Linux-Next 构建；主要风险在于依赖 ASUS 下载链接稳定性。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>固件获取是 ARM64 Linux 桌面普及的最大摩擦点之一；Omarchy 用「自动从厂商驱动包提取」绕开保留 Windows 分区的硬性要求，若被更多滚动发行版采纳，将显著改善 Snapdragon X2 等新平台的图形与显示栈可用性。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-27.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-26.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-27</p>
+    <p>覆盖范围：2026-12-26（美东 EST）· Mesa ACO 着色器编译器启动 AMD GFX13 / RDNA5 初始使能 · Shotcut 27.1 Alpha 引入实验性 Vulkan GPU 管线与可选 AI 助手 · 微软优化 Linux 7.5 workqueue 多核启动（640 vCPU 省 175ms）· Linux 7.5 加密子系统与 libcrypto 全面优化 AES-GCM / SHA-512 / ChaCha · Omarchy 4.6.3 让 Snapdragon X2 免保留 Windows 分区装 Linux</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
