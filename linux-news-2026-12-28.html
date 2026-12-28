@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-28</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 28 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-28.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-27.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/intel-jay-linux" target="_blank">Intel Jay 着色器编译器实测：Mesa 26.3 默认启用，游戏、光追与 Vulkan AI 全面提速</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / Intel GPU 与 Mesa</span>
+      </div>
+      <div class="news-body">今年 Intel 在 Mesa 中逐步用全新的 <b>Jay 着色器编译器</b>替换老旧的 BRW 代码，随着 <b>Mesa 26.3</b> 发布，Xe2 及更新显卡已默认启用 Jay，覆盖 <b>Iris Gallium3D</b> 与 <b>ANV Vulkan</b> 两个驱动；设置 <code>anv_disable_jay=true</code> 可回退 BRW 对照。<br>Phoronix 分别以 <b>Arc Pro B70 Battlemage</b>（CachyOS + Mesa 26.3）和搭载 <b>Core Ultra X9 388H / Arc B390 Xe3</b> 的 Framework Laptop 13 Pro 做了 A/B 实测：Linux 原生 3DMark Wild Life Extreme（Vulkan）、<b>GPUScore: Breaking Limit</b> 的 Vulkan 光追路径、<b>GravityMark</b> 光追，以及 Steam Play 下的《赛博朋克 2077》《DiRT Rally 2.0》《HITMAN》均有可观提升，且光追增益并未伴随 GPU 功耗上升（GravityMark RT 仅微增）。关闭光追的Breaking Limit 则基本持平。<br>计算侧同样受益：经 <b>Lemonade 本地 AI 服务器</b>运行的 <b>Vulkan 加速 Llama.cpp</b> 在吞吐与延迟上都有明显改善。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Jay 是 Intel Linux 图形栈近年在编译器层面的最大换代，实测跨 Vulkan 光追、Steam Play 游戏与本地大模型推理三条关键路径均拿到正向收益且不增功耗，对评估 Battlemage / Panther Lake 的 Linux 图形与 AI 能力以及 Mesa 26.3 的部署价值有直接参考意义。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Early-Benchmarks" target="_blank">Linux 7.5 早期基准：AMD Strix Halo 上轻度游戏、网络与内核微基准多项领先</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">计算 / 内核性能与调度</span>
+      </div>
+      <div class="news-body">尽管 <b>Linux 7.5</b> 合并窗口才走完一半，Phoronix 已用 <b>HP ZBook Ultra G1a</b>（AMD Ryzen AI Max+ PRO 395「Strix Halo」）做了第一轮 <b>7.5 Git（12 月 24 日）vs 7.4 stable</b> 对照。<br>结果显示，<b>Xonotic</b>（2880×1800 Ultimate）与 <b>Unvanquished</b>（2880×1800 Medium）等轻量级游戏帧率小幅改善；而更吃重的图形测试则基本持平，作者据此推测增益主要来自<b>内核调度器改进</b>，而非 AMDGPU 驱动。<br>网络与内核微基准收益更明显：<b>fireperf</b>（客户端 TX / 服务端 RX）、<b>sockperf</b> 吞吐、<b>BYTE Unix Benchmark</b> 管道，以及 <b>Stress-NG</b> 的 Crypto、System V 消息传递、信号量、MMAP、Pipe、Matrix 3D Math、Mixed Scheduler 多项测试均由 Linux 7.5 Git 拿下最快成绩，且暂未观察到回归。Linux 7.5 稳定版预计 2 月底发布。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 Linux 7.5 合并窗口期的首份实机量化预览，明确指出性能来源偏向调度器与网络侧而非 GPU 驱动，对判断 7.5 在 Zen 5 / Strix Halo 工作站上的升级收益与图形负载预期很有帮助。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/dav1d-1.6-Released" target="_blank">Dav1d 1.6 发布：调度器近乎无锁，64 线程 AV1 软解提速约 40%</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 视频解码与多路并行</span>
+      </div>
+      <div class="news-body">VideoLAN 首席开发者 <b>Jean-Baptiste Kempf</b> 发布了 CPU 版 AV1 视频解码器 <b>Dav1d 1.6</b>，重点面向当下高核心数处理器大幅提升多线程扩展性。<br>新版本的调度器已<b>基本做到无锁</b>，在 <b>64 线程下上下文切换次数减少 20 倍</b>；实测 <b>32 线程 AV1 解码约快 12%、64 线程约快 40%</b>。此外内存占用比前版更低，新增 <b>AVX2 汇编</b>代码，ARM64 侧也有优化。<br>对使用 EPYC / Threadripper 等工作站 CPU、且未走 GPU 硬件 AV1 解码的场景收益最直接。Kempf 表示后续主要开发重心已转向面向 AV2 的 <b>Dav2d</b> 解码器。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>AV1 软解在多核 CPU 上的并行效率直接决定高码率视频播放、转码与云串流的吞吐上限；近无锁调度器带来的 64 线程 +40% 是可扩展性的实质性突破，对图形/显示管线及高密度视频服务均有价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Asahi-Linux-EOY2026" target="_blank">Asahi Linux 2026 年终进展：M3 上 KVM 硬件加速虚拟化、触摸板与 Taptic Engine 改进</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / Apple Silicon 与驱动上游</span>
+      </div>
+      <div class="news-body">Asahi Linux 发布了 2026 年终进度报告。<b>Apple M5</b> 已合入初始设备树，目前「刚够启动到 framebuffer 显示企鹅」，距离可用的笔记本/桌面体验仍有距离；<b>AVD 视频加速、MacAudio、M3 USB</b> 等驱动仍在持续上游。<br>交互与显示侧：一位社区开发者进一步逆向了 MacBook 触摸板，向 <b>libinput</b> 上报掌接触事件、过滤非刻意点击状态的噪声，并加入了 <b>Taptic Engine 的 HID 驱动</b>；<b>Apple M3 系列</b>则获得 KVM 虚拟化 workaround，使所有 M3 设备可用硬件加速虚拟机。<br>项目总结的 2026 年成果还包括：M3 系列支持、硬件加速视频解码、实验性 DisplayPort 与 Thunderbolt、MacBook Pro <b>120Hz 刷新率</b>、光线传感器、扬声器/麦克风改善、<b>VRR 与 HDR 实验</b>，以及视频播放与游戏的<b>直接 scan-out</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Asahi 的进展集中在显示链路（120Hz、VRR/HDR、DP/Thunderbolt、直接 scan-out、AVD 硬解）与输入/虚拟化体验，是观察 Apple Silicon 开源图形栈成熟度与上游节奏的核心窗口；M5 初始设备树与 M3 KVM 也值得跟踪。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Perf-Tools" target="_blank">Linux 7.5 perf 工具更新：加入 AMD Zen 6 指标，就绪 Diamond Rapids 与 Nova Lake</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 性能分析与 CPU 事件</span>
+      </div>
+      <div class="news-body">本周合入 <b>Linux 7.5</b> 的 perf-tools 更新覆盖新一代 CPU 的事件与指标支持。<br>Intel 侧带入 <b>Xeon Diamond Rapids v1.0 规范</b>中的全部事件，并更新现有 <b>Lunar Lake</b> 指标、为即将到来的 <b>Nova Lake</b> 做好准备；AMD 侧新增 <b>Zen 6 Data Fabric 事件与指标</b>，移除 Zen 6 内存控制器指标中的 PerPkg 数据并伴随其他修正。<br>此外还修复了 <b>NVIDIA Tegra410</b>、<b>Ampere AmpereOneX</b> 的事件，新增 RISC-V <b>C-SKY C930</b> 的 JSON 事件。工具本身也降低了 <b>每符号约 1~2% 的内存开销</b>，配合 <code>--lazy-load-symbols</code> 可进一步减少内存占用并提升运行速度。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>perf 的 CPU 事件与指标定义是硬件性能计数器能被正确解读的前提；提前覆盖 Zen 6、Diamond Rapids、Nova Lake 意味着新平台上市时即可获得可靠的分析工具链，对计算/内核性能调优与选型评测十分关键。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">6</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/APITrace-15.0-Released" target="_blank">APITrace 15.0 发布：新增 Direct3D 12 追踪与回放，改进多线程与 EGLImage</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / 驱动调试与 API 追踪</span>
+      </div>
+      <div class="news-body">开源 API 追踪工具 <b>APITrace 15.0</b> 发布，长期服务于 Mesa 图形驱动开发者、游戏引擎问题排查与 3D 驱动 Bug 定位。<br>本次最大增强是加入 <b>Direct3D 12 的追踪与回放支持</b>；Windows 侧还新增更多 API 调用追踪方式、支持在 D3D12 之上<b>回放 Direct3D 9 与 11</b>，并改进了崩溃报告。<br>通用改进包括：<b>减少多线程应用的回放失败</b>、新增 <b>EGLImage 回放支持</b>，以及依赖库更新带来的安全性提升。项目同时引入了 <a href="https://github.com/apitrace/apitrace/blob/main/AGENTS.md" target="_blank">AGENTS.md</a>，开始借助 Claude Code 等 AI 工具参与开发。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>APITrace 是复现与定位 OpenGL / D3D 驱动兼容性问题的基础工具，D3D12 追踪与 D3D9/11-on-D3D12 回放补齐了 Wine / Proton 与 Windows 侧调试的关键拼图，多线程回放稳定性和 EGLImage 支持也直接惠及 Mesa 开发者。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-28.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-27.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-28</p>
+    <p>覆盖范围：2026-12-27（美东 EST）· Intel Jay 着色器编译器 Mesa 26.3 默认启用实测（游戏 / 光追 / Vulkan AI 全面提速）· Linux 7.5 早期基准在 AMD Strix Halo 上多项领先 · Dav1d 1.6 近无锁调度器令 64 线程 AV1 软解提速约 40% · Asahi Linux 2026 年终进展（M3 KVM 虚拟化与触摸板改进）· Linux 7.5 perf 工具加入 Zen 6 / Diamond Rapids / Nova Lake 支持 · APITrace 15.0 新增 D3D12 追踪与回放</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
