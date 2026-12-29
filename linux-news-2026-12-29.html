@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-29</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 29 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-29.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-28.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-DRM-Graphics" target="_blank">Linux 7.5 DRM 图形驱动大合集：AMD RDNA5 初始使能、Intel Crescent Island 与 Nova Lake P 转正</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / DRM 内核驱动与 AI 加速器</span>
+      </div>
+      <div class="news-body">上周合入的 <b>Linux 7.5 DRM</b> 更新覆盖了内核图形驱动与 AI/NPU 硬件，规模可观。<br><b>AMD 侧</b>：AMDGPU 开始为预期 2027 年晚些时候发布的 <b>RDNA5 / GFX13</b> 铺路，同步加入 GMC 13、SoC v2、SDMA v8 等配套 IP；另引入用户队列 <b>UserQ</b> 的查询状态 UAPI、UALink 处理更新、<b>Display Core Next 6（DCN6）</b>持续打磨与 Apple 6K 显示修复。<br><b>Intel 侧</b>：面向 AI 推理加速器的 <b>Crescent Island（GPU D 系列）</b>与 <b>Nova Lake P（Xe3P）</b>均从 <code>force_probe</code> 中转正为稳定支持；新增 joiner 模式下的 <b>Panel Replay / PSR2</b>、<b>HWMON 风扇控制</b>与 Xe PCIe FLR 功能级复位。<br>此外，<b>NVIDIA Nova</b> Rust 驱动继续补齐特性并简化与 Nouveau 的切换；本轮新增 <b>Glanda GPU</b> 驱动；<b>AMDXDNA</b> 完成 <b>AIE4</b> 硬件支持，指向下一代 Zen 6 客户端平台的 Ryzen AI NPU。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 Linux 7.5 图形与 AI 加速栈的总览式节点：GFX13/RDNA5、Crescent Island、Nova Lake P 与 AIE4 四条主线同时进入可用或稳定状态，直接决定 2027 年新硬件在 Linux 上的驱动就绪度，也是评估 AMDGPU / Intel Xe / Nova 路线图的关键依据。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/apple-m6-macos-linux" target="_blank">Apple M6 上 Linux 性能比肩 macOS 27.3：Aurora Silicon Beta 首轮 8 页实测</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / Apple Silicon 与跨平台对比</span>
+      </div>
+      <div class="news-body">在 <b>Aurora Silicon Beta</b>（覆盖 Apple M1～M6）发布后，Phoronix 以 <b>12 核 M6 Mac Mini</b>（16GB LPDDR5 / 256GB SSD）做了 <b>macOS 27.3.1</b> 与 <b>Aurora Silicon Fedora 45 Remix</b>（Linux 7.3、GCC 16.2.1、Btrfs、KDE Plasma 6.8.4 Wayland、Mesa 27.0 Git + 下游 Apple 驱动）的 8 页对照。<br>图形侧，原生 ARM64 的 <b>SuperTuxKart</b> 在 Linux 上加速工作正常，性能与 macOS Golden Gate 竞争；唯一明显问题是 KDE KWin 部分窗口特效显得迟缓，而 3D 游戏负载表现良好。<br>单/多线程系统性能整体处于同一水平线，<b>QuantLib</b> 等单项 macOS 领先（部分归因于 Xcode LLVM/Clang 与 GCC 16 工具链差异）。本地 AI 方面，<b>Lemonade + Llama.cpp</b> 在 macOS Metal 与 Linux Vulkan 之间吞吐相当，部分模型 Metal 的<b>首 token 延迟（TTFT）</b>更优。<br>M6 的 CPU 电源管理亦正常工作：单/多线程基准整机峰值约 <b>54W</b>，空闲可低至 <b>6W</b>。作者强调这仅是 Beta 阶段的首份成绩。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Asahi 停在 M3、Gravity Linux 刚到 M4 之际，Aurora Silicon 让 M6 首次在 Linux 上跑通并达到与 macOS 相近的图形与 Vulkan AI 吞吐，是观察开源 Apple Silicon 图形栈（AI 驱动开发模式）成熟度与能耗表现的重要基准。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AV2-Vulkan" target="_blank">AV2-Vulkan：用 Rust 与 Vulkan 计算着色器实现 AV2 解码，自报快过 Dav2d 1.5～2.1 倍</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 视频解码与 Vulkan 计算</span>
+      </div>
+      <div class="news-body"><b>AV2 v1.0 规范</b>今年早些时候才定稿，原生 AV2 GPU 硬解尚需时日，但开源社区已启动新项目 <b>AV2-Vulkan</b>：以 <b>Rust</b> 编写，通过 <b>Vulkan 计算着色器（compute shaders）</b>完成 AV2 视频解码，代码采用 <b>BSD 2-Clause</b> 许可，托管于 GitHub（fer-marino/av2-vulkan）。<br>现阶段项目仍在早期：关键帧与帧间解码可在 CPU 上运行，也可把全部采样工作交给 GPU，但大量处理目前仍留在 CPU，后续目标是逐步卸载到更多 Vulkan 计算着色器。<b>自报基准</b>显示其速度为 VideoLAN 仍在开发的纯 CPU 解码器 <b>Dav2d</b> 的 <b>1.5～2.1 倍</b>。<br>这一思路与 FFmpeg 生态中借助 Vulkan 计算实现 <b>APV 解码</b>、<b>Apple ProRes RAW 加速</b>的工作一脉相承。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>AV2 是下一代视频编码标准，而 Vulkan 计算着色器提供跨厂商的 GPU 解码路径；在专用硬件解码器到来前，Rust + Vulkan 的开放实现为 Linux 显示/播放管线与跨 GPU 兼容提供了可验证的过渡方案，1.5～2.1 倍于 Dav2d 的自报成绩也值得跟踪实测。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-Init-SMP-Half-Microsoft" target="_blank">微软工程师 3 行代码让 Linux SMP 初始化耗时近乎减半：640 vCPU 下 2008ms → 1054ms</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 内核启动与多核扩展</span>
+      </div>
+      <div class="news-body">微软工程师 <b>Saurabh Sengar</b> 提交的一则补丁已合入 <b>Linux 7.4 stable</b>：在 CPU bringup 阶段跳过 workqueue 多余的 <b>unbound 更新</b>，消除了 <code>smp_init()</code> 中大量重复工作。<br>在 <b>640 vCPU 虚拟机</b>上的实测显示，内核启动时的 <code>smp_init()</code> 耗时从 <b>2008ms 降至 1054ms，减少约 47%</b>。补丁总共仅 <b>9 行</b>，其中真正的代码只有 <b>3 行</b>，其余为注释。<br>该性能退化自 <b>Linux 6.6</b> 起悄然存在，补丁现已回移至 6.6 以来所有受支持的稳定内核系列。这与几天前另一项针对 Linux 7.5 workqueue / 多核启动的优化（640 vCPU 下 1005ms → 830ms）是两笔独立的改进。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>多路服务器与云端大 vCPU 虚拟机的启动延迟直接影响弹性伸缩与计算任务冷启动；用 3 行代码拿回 47% 的 SMP 初始化时间并回溯到 6.6，是性价比极高的内核修复，对高密度计算节点运维有立竿见影的价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-USB" target="_blank">Linux 7.5 USB/Thunderbolt 更新：Intel USB4STREAM 新增 coupling，LLM 机器人开始清理 gadget 驱动</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / USB4 与高速互联</span>
+      </div>
+      <div class="news-body"><b>Greg Kroah-Hartman</b> 提交了 Linux 7.5-rc1 的 USB 与 Thunderbolt 驱动更新。<br>其中值得关注的是 Intel 持续推进的 <b>USB4STREAM</b>——面向 PC-to-PC 经 <b>USB4 / Thunderbolt</b> 高速直连传输，本轮新增 <b>USB4STREAM coupling</b> 特性，并伴随大量 DMA tunnel 修复，希望在更广硬件上稳定工作；<b>Type-C</b> 驱动的新增与修复则占了本次改动的最大头。<br>另一个信号是 <b>AI/LLM 机器人已开始深入 USB gadget 驱动栈</b>，批量产出引用计数与移除竞态的「修复」，Greg 评价结果「还算合理」，但其中不少是长期未被真实触发的理论问题，期待后续要么清理干净、要么移除无人再用的老旧驱动（Android 早已转向现代 gadget API）。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>USB4/Thunderbolt 是外接显示器、高速采集与 PC 间直连的关键带宽通道，USB4STREAM coupling 与 DMA tunnel 修复关系到高带宽显示/数据链路的实际稳定性；同时这也是内核子系统维护方式被 LLM 规模化改变的典型案例。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">6</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-LoongArch" target="_blank">LoongArch 补齐 Linux 7.5 BPF JIT 特性：间接跳转、大栈、私有栈与 arena atomics</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 架构与 BPF JIT</span>
+      </div>
+      <div class="news-body">龙芯架构的 Linux 主线支持在 <b>Linux 7.5</b> 继续完善，来自陈华才等开发者的 pull 带来了多项遗留特性。<br><b>BPF JIT</b> 侧新增对<b>指令数组（instructions array）</b>、<b>间接跳转/调用（indirect jumps/calls）</b>、<b>大栈（large stack）</b>、<b>私有栈（private stack）</b>以及 <b>arena atomics</b> 的支持，使内核 BPF 程序在 LoongArch 上获得更完整的编译与执行能力。<br>架构侧还包括允许 <b>memblock 数组动态扩容</b>、检测 <b>WriteCombine（WUC）</b>内存属性、<b>KASAN_VMALLOC</b> 支持及一批缺陷修复。Phoronix 今年已实测过 <b>龙芯 3B6000</b> 平台，作者表示将很快复测其性能变化。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>BPF JIT 的完整度直接决定网络、观测与追踪类 eBPF 程序在 LoongArch 服务器上的可用性与开销；结合 memblock/WUC/KASAN 等底层补齐，可看出国产架构在 Linux 主线计算能力上的持续收敛。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-29.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-28.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-29</p>
+    <p>覆盖范围：2026-12-28（美东 EST）· Linux 7.5 DRM 图形驱动大合集（AMD RDNA5/GFX13 初始使能、Intel Crescent Island 与 Nova Lake P 转正、AMDXDNA AIE4）· Apple M6 上 Aurora Silicon Linux 性能比肩 macOS 27.3 · AV2-Vulkan 用 Rust + Vulkan 计算着色器解码 AV2 · 微软 3 行代码令 640 vCPU 的 smp_init() 耗时降 47% · Linux 7.5 USB4STREAM coupling 与 LLM 清理 gadget 驱动 · LoongArch 补齐 BPF JIT 新特性</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
