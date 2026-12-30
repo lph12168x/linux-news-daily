@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2026-12-30</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2026 年 12 月 30 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-30.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-29.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/linux-graphics-eoy2026" target="_blank">年末 Linux 显卡三方大会战：RTX 50 / RX 9000 / Arc B 系列 11 卡横评</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / GPU 驱动与性能横评</span>
+      </div>
+      <div class="news-body">Phoronix 发布 <b>10 页年末横评</b>，在 <b>CachyOS + Linux 7.3</b> 上以 <b>Mesa 26.3.3</b>（AMD Radeon / Intel Arc 的 OpenGL 与 Vulkan）、<b>ROCm / Intel Compute Runtime</b> 与 <b>NVIDIA 620.85.02</b> 驱动，同台测试 11 款显卡：Intel <b>Arc B570 / B580 / Pro B70</b>、AMD <b>RX 9060 XT / 9070 / 9070 GRE / 9070 XT</b>、NVIDIA <b>RTX 5060 Ti / 5070 / 5080 / 5090</b>，兼顾游戏、GPU 计算、功耗与每瓦性能。<br>在 <b>3DMark Wild Life Extreme（原生 Linux Vulkan）</b>中，Battlemage 相比以往对比明显更有竞争力，得益于 Mesa 26.3 启用的 <b>Jay 着色器编译器</b>；<b>RADV</b> 一年来的光线追踪优化也让 Radeon Vulkan RT 更能与 NVIDIA Blackwell 抗衡，而开源 <b>ANV</b> 的 Vulkan 光追虽因 Jay 有所改善仍是短板。<br>在 <b>Lemonade + Llama.cpp</b> 本地 AI 的 Vulkan 测试中，各卡吞吐竞争激烈，但 Intel Arc 的<b>首 token 延迟（TTFT）显著偏高</b>，成为 Mesa 26.3 ANV 最突出的待改进项。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这是 2026 年末覆盖最新三代架构、统一软件栈的 Linux 图形/AI 全栈横评：Jay 编译器、RADV 光追与 NVIDIA 620.85 的进展都可量化对照，对 Linux 图形工作站选型与驱动短板判断有直接参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-ioremap-vmalloc-vmap" target="_blank">Linux 7.5 加速 ioremap / vmalloc / vmap：连续内存下免页表重走、vmap 首获大映射</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 内核内存映射</span>
+      </div>
+      <div class="news-body">继上周 Core MM pull 引入 <b>MGLRU-FG</b> 之后，<b>Linux 7.5</b> 核心内存管理还合入了一套历经 <b>12 轮评审</b>的补丁系列，专门加速 <code>ioremap</code>、<code>vmalloc</code> 与 <code>vmap</code> 在<b>物理全连续或部分连续内存</b>上的映射速度。<br>补丁通过三条路径削减开销：避免重复的<b>页表重走（page table re-walks）</b>、更广泛地使用<b>批量映射（batched mappings）</b>，以及首次为 <code>vmap</code> 启用<b>大映射（large mappings）</b>——此前 vmap 一直不支持该能力。<br>这组改动随核心 MM 更新进入 Linux 7.5，该版本预计<b>2 月底</b>以稳定版发布；相关补丁在 LKML 上已有基准图展示可观收益。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>ioremap/vmalloc/vmap 是内核驱动映射设备 BAR、显存与大型缓冲的高频路径，减少页表遍历并启用大映射能直接降低内核态映射延迟，对图形驱动、高速互联设备与大规模计算负载都有普适收益。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/MuQSS-Linux-7.4-ck2" target="_blank">Con Kolivas 发布 Linux 7.4-ck2 与 MuQSS v0.33 调度器，修复 schedutil / Intel P-State 负载误读</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 调度器与交互延迟</span>
+      </div>
+      <div class="news-body">今年重返 Linux 内核开发的 <b>Con Kolivas</b> 在年末放出更新版 <b>-ck 补丁集</b>：<b>Linux 7.4-ck2</b> 配套 <b>MuQSS 调度器 v0.33</b>（源自其早期的 BFS 路线）。<br>MuQSS 持续瞄准<b>桌面、游戏与移动设备的交互响应与流畅度</b>，与主线 EEVDF 调度器形成差异化取舍。本轮除 rebase 到最新 Linux 7.4 稳定内核外，重点修复了 <b>schedutil</b> 与 <b>Intel P-State 被动模式（passive mode）</b>下 CPU 负载读数失准的问题。<br>补丁已通过 LKML 邮件列表发布，仍属树外（out-of-tree）维护。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>MuQSS 是低延迟交互调度方向最具代表性的长期替代实现，其回归维护与 P-State 调频协同修复，为观察桌面/游戏实时性与主线调度器差异提供了可对照的实证样本。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Ur-Project-PGO-LTO" target="_blank">The Ur Project 以 -O3 + PGO + LTO 实现最高 54% 提速，并把 PGO 档案做成可复现构建产物</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 编译器优化与发行版构建</span>
+      </div>
+      <div class="news-body">由前 <b>Intel Clear Linux 架构师 Auke Kok</b> 主导的 <b>The Ur Project</b>（及其通用 OS <b>Sandcastle</b>）在圣诞节博客公布了 <b>PGO（Profile Guided Optimization）</b>落地方案与首批实测。<br>为兼顾<b>可复现构建</b>，项目不再把训练生成的 profile 当作构建过程的副产物，而是让独立 runner 先做插桩训练、三方校验后合并成一份<b>固定 profile 源产物</b>，以 sha256 写入 provenance 签名记录，正式构建时直接复用该输入。<br>相对当前 <code>-O2</code> 基线，三个初步案例（作者注明为快速基准、数据尚属初步）：<b>jq</b> 用 <code>-O3 + PGO + LTO</code> 快 <b>28%～54%</b>；<b>lua</b> 用同一组合快 <b>11%～25%</b>；<b>sqlite3</b> 因单文件结构 LTO 无收益，<code>-O3 + PGO</code> 快 <b>5%～11%</b>。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Clear Linux 当年凭 PGO+LTO+-O3 领跑性能榜，如今 Ur Project 把这套编译优化与可复现构建、签名 provenance 工程化结合，54% 级收益说明二进制优化仍是计算性能的重要杠杆。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Zlib-Modernization-LInux-7.5" target="_blank">Linux 7.5 启动内核 Zlib 现代化：Greg KH 从 1.1.3 逐版同步至 1.2.3，7.6 继续追到 1.4</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / 基础压缩库更新</span>
+      </div>
+      <div class="news-body"><b>Greg Kroah-Hartman</b> 自任内核内 <b>Zlib 维护者</b>，本周一合入的 char/misc/IIO pull 开启了久违的 Zlib 代码更新：内核中滞留自 <b>1998 年 7 月的 Zlib 1.1.3</b> 被逐版本推进到 <b>2005 年的 1.2.3</b>。<br>刻意经过中间版本升级而非一步跳到最新，是为了在出现回归时<b>便于 git bisect 定位</b>；下一步预计在 <b>Linux 7.6</b> 追平 <b>2026 年 11 月发布的 Zlib 1.4</b>，并同步更新 DEFLATE 实现。<br>内核 Zlib 服务于 <b>Btrfs / F2FS 透明文件压缩</b>、<b>Crypto API</b>、crash/panic 诊断信息压缩等多个核心路径。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>内核压缩库近 28 年未系统更新，现代化直接关系文件系统压缩、加密与诊断链路的正确性、安全性和性能；逐版本同步的维护策略也是大型基础组件渐进改造的范例。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2026-12-30.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-29.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2026-12-30</p>
+    <p>覆盖范围：2026-12-29（美东 EST）· 年末 Linux 显卡三方大会战（RTX 50 / RX 9000 / Arc B 系列 11 卡横评，Jay 编译器与 RADV 光追进步、Intel Arc AI 首 token 延迟偏高）· Linux 7.5 加速 ioremap / vmalloc / vmap 连续内存映射 · Con Kolivas 发布 Linux 7.4-ck2 与 MuQSS v0.33 · The Ur Project 以 -O3 + PGO + LTO 最高提速 54% 并落地可复现构建 · 内核 Zlib 现代化启动（1.1.3 → 1.2.3，7.6 目标 1.4）</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
