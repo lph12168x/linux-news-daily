@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2027-01-01</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2027 年 1 月 1 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2027-01-01.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-31.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-Older-Laptops-HDR" target="_blank">Linux 7.5 终于为 Icelake 之前的 Intel 老笔记本启用 HDR</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / HDR 与 eDP 面板</span>
+      </div>
+      <div class="news-body">Intel 近几代核显/独显已支持高动态范围（HDR），但一个较少被披露的限制是：<b>Icelake 之前的 Intel 笔记本硬件无法在 Linux 下启用 HDR</b>。独立开发者 <b>Yitian Shao</b> 为 <code>i915</code> DRM 内核驱动补齐了这一能力，相关补丁已随 <b>Linux 7.5-rc1</b> 前的 DRM fixes 合入。<br>差异在于元数据路径：老款 eDP 面板通过 <b>Intel AUX HDR 接口</b>解码 HDR 元数据，而较新的 Intel 硬件使用 gamut metadata DIP。Intel 在 VESA 标准化 eDP 的 HDR 背光控制与元数据信令之前采用了 AUX HDR，i915 此前只处理后者的标准路径，因此带 HDR 屏的老机器一直点不亮 HDR。<br>同批 <b>drm-next fixes</b> 还包含 Xe 的 dma-buf / 预取 / BO 迁移、VM bind/unbind 与 user fence、GuC PC 频率边界、SVM 重试上限及 resume 与 suspend 竞态修复；i915 的 GuC 硬件配置表尺寸校验、HuC/GSC CPD 偏移校验、MTL 异步翻转 32K 表面对齐、PSR/PR 下 VSC DSP 修复；以及 Nouveau 的 Tegra GV11B 设备树最终使能。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这条补丁填补了 i915 长期存在的老硬件 HDR 空白，让 2019 年前一批带 HDR eDP 屏的 Intel 笔记本也能用上 Linux HDR；同时是观察 Linux 7.5-rc1 图形驱动收敛质量（Xe/i915/Nouveau 大量健壮性与竞态修复）的窗口。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/review/intel-arc-battlemage-linux-2026" target="_blank">Intel Arc B580 Linux 性能一年提升 55%，Jay 编译器与 Mesa 26.3 立功</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / Intel Battlemage 开源栈</span>
+      </div>
+      <div class="news-body">受 <b>Intel Jay 着色器编译器</b>在 Mesa 26.3 默认启用后显著增益的推动，Phoronix 用同一套 <b>Core Ultra 7 270K Plus + Arc B580</b> 平台，纵向对比了四档软件栈：<b>Ubuntu 25.10（Linux 6.17 + Mesa 25.2）</b>、<b>Ubuntu 26.04 LTS（7.0 + Mesa 26.2 HWE）</b>、<b>Ubuntu 26.10（7.3 + Mesa 26.2）</b>，以及 <b>Ubuntu 26.10 + Linux 7.5 Git + Mesa 26.3.2</b>（12 月 30 日快照）。<br>5 页基准结论：从 Ubuntu 25.10 到 Linux 7.5 Git + Mesa 26.3，<b>Arc B580 整体性能提升 55%</b>。Vulkan 游戏（如 <i>DDraceNetwork</i>、<i>YQuake2</i>）涨幅尤为可观，OpenGL 工作站可视化软件 <i>ParaView</i> 亦有可测但较小的提升。<br>唯一观察到的回归是 <i>Batman: Arkham Knight</i> 在最新栈上出现着色器错误（旧版本正常），疑似 Jay 编译器遗留问题。作者展望 2027 年 <b>Nova Lake Xe3P</b> 与 <b>Intel GPU D 系列（Crescent Island）</b>的硬件与软件协同。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>55% 是 2026 年 Intel 开源图形栈最直观的年度成绩单，量化说明了 Mesa/Jay 编译器与内核迭代对 Battlemage 的实际收益；同时点出 Jay 的兼容性回归，对评估 Intel 显卡 Linux 升级风险很有参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/NVIDIA-VA-API-Ultra-Direct" target="_blank">NVIDIA VA-API 驱动「Ultra Direct Edition」：零拷贝解码、彻底摆脱 CUDA</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 视频解码与 DMA-BUF</span>
+      </div>
+      <div class="news-body">紧随 NVIDIA 官方开源基于 <b>Vulkan Video</b> 的 VA-API 驱动之后，第三方开源 <b>NVIDIA VA-API Driver</b> 作者 <b>elFarto</b> 发布了重大重构版本 <b>「Ultra Direct Edition」</b>（<code>UD-v0.0.1.alpha</code>）。<br>原实现架在 <b>NVDEC CUDA</b> 接口之上；由于 NVDEC API 与 VA-API 语义差异过大，作者放弃 NVIDIA 的用户态视频库，<b>直接对接 NVIDIA 内核模块</b>重写整套实现，并借助 AI 辅助逆向 VDPAU / NVDEC 库来完成从零实现。<br>新版本带来：<b>基于 DMA-BUF 的零拷贝视频解码</b>（降低拷贝与功耗开销）、<b>Optimus 与多 GPU 支持</b>、<b>Firefox 沙箱兼容</b>，且<b>系统不再需要任何 CUDA 依赖</b>。它与 NVIDIA 自家 vk_video_vapi 形成两条并行的开源 VA-API 路径。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>对 NVIDIA 用户而言，零拷贝 + 无 CUDA 依赖意味着更轻的视频加速栈与更完整的浏览器/沙箱兼容性；两条独立开源路线（直连内核模块 vs Vulkan Video）同时推进，也反映 Linux 视频解码正加速摆脱私有 API。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Top-Phoronix-Articles-2026" target="_blank">2026 年 Phoronix 硬件评测热度榜：Intel 图形、NVIDIA Vera、Ryzen 9 9950X3D2 领衔</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 年度硬件与基准盘点</span>
+      </div>
+      <div class="news-body">2026 年 Phoronix 共发布 <b>229 篇</b>原创硬件评测与多页基准专题，榜单前 20 集中反映了 Linux 用户最关心的计算与图形硬件：<br>• <b>Intel 图形</b>占据最大比重：<b>Arc Pro B70</b>（32GB GDDR6 / 32 Xe 核，LLM/AI、OpenCL、OpenGL、Vulkan 及四卡多 GPU）、<b>Arc B390 / Panther Lake Xe3</b>、Arc Pro B70 对阵 RTX / Radeon AI PRO 工作站卡。<br>• <b>NVIDIA Vera CPU</b> 自研 <b>Olympus 核</b>被评价为「ARM 上从未见过的性能」，直逼 x86 服务器。<br>• <b>AMD Ryzen 9 9950X3D2</b>（16 核 32 线程、双 CCD 均带 3D V-Cache）被视为 Linux 开发者与内容创作者的最佳桌面处理器之一；<b>EPYC 9006 Venice Zen 6</b> 对比 Zen 1，几何平均 <b>12.1 倍</b>、AI 负载最高 <b>133 倍</b>。<br>• 其他高热度还包括 18 年 Intel 笔电 CPU 横评（Penryn → Panther Lake 几何平均 <b>21.5 倍</b>、极端 <b>95 倍</b>）、CachyOS vs Ubuntu 26.04 vs Fedora 44、Loongson 3B6000 及 KDE Plasma 6.6 对 GNOME 50 的游戏性能优势。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这份年度榜单是一份浓缩的 Linux 计算/图形生态风向标：Intel 开源 GPU 栈、ARM 服务器 CPU 与 Zen 6 / 3D V-Cache 成为 2026 三大焦点，适合作为 2027 年硬件选型与性能投入方向的参考基线。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Top-Linux-News-2026" target="_blank">2026 开源新闻热度榜：AI 驱动漏洞、Vibe Coding 与 Arch Linux AUR 投毒</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 生态与安全态势</span>
+      </div>
+      <div class="news-body">全年 <b>3,505 篇</b>原创新闻中，阅读量最高的 20 条被 <b>AI 驱动的安全漏洞</b>、<b>AI / Vibe Coding 争议</b>与 <b>Arch Linux 恶意软件</b>主导。<br>安全侧：针对 JIT 编译器的新 Spectre-V2 攻击 <b>Branch Target Reuse（BTR）</b>；多份 CVSS 最高 <b>9.0</b> 的内核漏洞报告被误发到公开 LKML；<b>Arch AUR</b> 大规模投毒最终波及 <b>1,500+ 软件包</b>，且随后出现更隐蔽的混淆代码第二轮攻击。<br>AI 与内核侧：Linus Torvalds 用 <b>Claude Code</b> 开发内核特性、以 Vibe Coding 做个人项目 <i>AudioNoise</i>，并多次重申 Linux「不反 AI」；AWS 工程师报告 <b>Linux 7.0 令 PostgreSQL 吞吐腰斩</b>且回退困难；Meta <b>OpenZL 0.3</b> 解压速度宣称比 Zstd 快 <b>144%</b>。<br>图形与桌面侧：Valve 的 <b>Timur Kristóf</b> 持续改进 GCN 1.0/1.1 老 AMD 卡、<b>Natalie Vock</b> 推出低显存（8GB vRAM）游戏优化补丁；Steam Linux 份额一度突破 <b>5%</b>，超过 macOS 两倍。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这份榜单勾勒出 2026 年 Linux 生态的现实张力：AI 同时放大了漏洞发现速度与代码质量争议，AUR 投毒暴露供应链脆弱性，而 Valve 对老显卡与低显存设备的打磨则直接改善了图形用户体验。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">6</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/EndeavourOS-Triton" target="_blank">EndeavourOS Triton 发布：KDE Plasma Wayland Live 会话、新增 COSMIC 选项</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / 桌面与 Wayland 发行版</span>
+      </div>
+      <div class="news-body">年末 <b>EndeavourOS「Triton」</b> 发布，基于 Arch Linux 的滚动发行版在桌面与驱动上做了多项取舍。<br>• <b>Live 环境全面切到 KDE Plasma on Wayland</b>，改善虚拟机与 HiDPI 显示体验。<br>• 桌面选项<b>移除 MATE、LXDE、i3</b>，<b>新增 COSMIC</b>；以 <b>Sway</b> 作为 i3 的 Wayland 替代，Budgie 因上游问题临时移除。<br>• 驱动栈升级到 <b>Linux 7.3 + Mesa 26.3</b>，并改进 <b>NVIDIA 驱动处理</b>、提供 <b>NVIDIA Open R620</b> 驱动包，另含多项缺陷修复。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Triton 把「Wayland 优先」落到安装介质与默认桌面选项上，并顺势引入 COSMIC、Sway，是观察 2026 年末主流 Arch 系发行版桌面与 NVIDIA 开源内核模块（Open R620）落地节奏的一个具体样本。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2027-01-01.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2026-12-31.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2027-01-01</p>
+    <p>覆盖范围：2026-12-30 ~ 12-31（美东 EST）· Linux 7.5 为 Icelake 前 Intel 老笔记本启用 HDR（i915 AUX HDR 接口）· Intel Arc B580 Linux 性能一年提升 55%（Linux 7.5 Git + Mesa 26.3 / Jay 编译器）· NVIDIA VA-API 驱动「Ultra Direct Edition」零拷贝解码、去除 CUDA 依赖 · 2026 Phoronix 硬件评测热度榜（Intel 图形 / NVIDIA Vera / Ryzen 9 9950X3D2）· 2026 开源新闻榜（AI 漏洞 / Vibe Coding / Arch AUR 投毒）· EndeavourOS Triton（KDE Plasma Wayland Live + COSMIC）</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
