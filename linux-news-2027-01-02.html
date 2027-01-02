@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linux 每日新闻 - 2027-01-02</title>
+<style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a2e;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #f1f2f6;
+      --shadow: rgba(0,0,0,0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #1a1a2e;
+      --text: #e0e0e0;
+      --card-bg: #16213e;
+      --border: #2c3e6d;
+      --accent: #6c5ce7;
+      --accent-light: #a29bfe;
+      --tag-gpu: #0984e3;
+      --tag-display: #00b894;
+      --tag-compute: #e17055;
+      --tag-npu: #fd79a8;
+      --tag-kernel: #d63031;
+      --hover: #1e2a4a;
+      --shadow: rgba(0,0,0,0.3);
+    }
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .header {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; font-size: 1rem; }
+    .theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      z-index: 100;
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover { background: var(--hover); }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .news-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .news-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+    .news-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .news-num {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .news-title { font-size: 1.3rem; font-weight: 600; flex: 1; }
+    .news-title a { color: var(--text); text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .news-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: white;
+    }
+    .tag-gpu { background: var(--tag-gpu); }
+    .tag-display { background: var(--tag-display); }
+    .tag-compute { background: var(--tag-compute); }
+    .tag-npu { background: var(--tag-npu); }
+    .tag-kernel { background: var(--tag-kernel); }
+    .news-body { color: var(--text); opacity: 0.9; margin-bottom: 0.8rem; }
+    .news-reason {
+      background: var(--hover);
+      border-left: 3px solid var(--accent);
+      padding: 0.8rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+    .news-reason strong { color: var(--accent); }
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text);
+      opacity: 0.6;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .header h1 { font-size: 1.5rem; }
+      .news-header { flex-direction: column; align-items: flex-start; }
+    }
+  /* PAGE-NAV-CSS-START */
+    .page-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--card-bg, var(--card, rgba(255,255,255,0.06)));
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      border-radius: 12px;
+    }
+    .page-nav.bottom {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      box-sizing: border-box;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 20px;
+      border: 1px solid var(--border, rgba(255,255,255,0.12));
+      background: var(--bg, #0a0e14);
+      color: var(--text, #cdd6e0);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: var(--hover, var(--surface, rgba(255,255,255,0.08)));
+      border-color: var(--accent, #6c5ce7);
+      color: var(--accent, #6c5ce7);
+    }
+    .nav-btn.disabled { opacity: 0.4; pointer-events: none; cursor: default; }
+    .nav-btn.current { background: var(--accent, #6c5ce7); color: #fff; border-color: var(--accent, #6c5ce7); }
+  /* PAGE-NAV-CSS-END */
+  </style>
+</head>
+<body data-theme="dark">
+  <button class="theme-toggle" onclick="toggleTheme()">☀️/🌙 切换主题</button>
+  <div class="header">
+    <h1>🐧 Linux 每日新闻</h1>
+    <p>2027 年 1 月 2 日 · 图形 · 显示 · 计算</p>
+  </div>
+  <div class="container">
+
+<!--PAGE-NAV-TOP-START-->
+  <nav class="page-nav" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2027-01-02.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2027-01-01.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-TOP-END-->
+
+
+<div class="news-item">
+      <div class="news-header">
+        <div class="news-num">1</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/AMDGPU-HDR-Better-2027" target="_blank">Igalia 持续修复 AMDGPU HDR 色彩异常：闪烁、光标变黑与笔记本发灰</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-display">显示 / HDR 与色彩管理</span>
+      </div>
+      <div class="news-body">Igalia 工程师 <b>Melissa Wen</b> 在 2026 年除夕博客中，联合 <b>Valve 与 AMD</b> 系统梳理并修复了 AMD Linux 桌面开启 HDR / Night Light 后的多类「诡异颜色」问题。她首先澄清一个常见误解：<b>KDE Plasma 与 GNOME 的 HDR 并不依赖新的 KMS color pipeline API</b>，而是沿用自 2018 年就存在的 CRTC <code>DEGAMMA_LUT</code> / <code>CTM</code> / <code>GAMMA_LUT</code> 与 connector 的 <code>HDR_OUTPUT_METADATA</code>、<code>Colorspace</code> 属性；新 API 的价值在于把 per-plane 颜色变换卸载到显示硬件。<br>• <b>亮度 / Night Light / HDR 闪烁</b>：KWin 会发送大量 test-only atomic commit「询问」配置可行性，但 AMD 驱动错误地把测试色值写入共享状态，违反 DRM atomic dry-run 契约，导致随后一两帧颜色值错乱。修复补丁 <code>drm/amd/display: don't overwrite regamma LUT with empty data</code> 让 test commit 只使用临时副本，已回移 stable（KWin 曾在 Plasma 6.4 加过临时 workaround）。<br>• <b>RX 9000 / DCN 4.0.1 硬件光标过暗、HDR 下近乎全黑</b>：跨 OS 共享的 Display Core 默认对硬件光标应用 degamma；撤销该默认行为，并进一步在 DCN 4.0.1 上停止暴露 <code>CRTC degamma LUT</code>，使 KWin 改用真正的 post-blend <code>CRTC gamma LUT</code>，让桌面与光标获得一致的 HDR 转换。<br>• <b>AMD 笔记本启用 HDR 后画面发灰洗白</b>（如 Framework Laptop 13 Pro / Ryzen AI 9 HX 370 / DCN 3.5.1）：Linux DM 未给 FreeSync infopacket 设置 PQ EOTF bit，面板把 PQ 编码的 HDR 像素按 SDR 解释。补上 DP/eDP 的 PQ 标记后修复，已回移 stable。<br>仍有<b>旧版 FreeSync infopacket 面板</b>（要求 GPU 做 tone mapping 后输出 Gamma 2.2）尚未完整上游化，作者已有 patch 在研究合入路径。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>这四类问题覆盖了 AMD 桌面 HDR 落地中最影响观感的痛点，且全部定位在内核 drm/amd/display 的 Linux DM 层并已回移 stable；对显示/图形工程师而言，也是理解 DRM atomic dry-run 契约与 CRTC 色彩属性分工的绝佳案例。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">2</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Felix86-83p-Native-Performance" target="_blank">Felix86 27.01：RISC-V 上模拟 x86_64 最高达原生 83%，一年内性能翻倍</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / RISC-V 与二进制翻译</span>
+      </div>
+      <div class="news-body">开源用户态 x86/x86_64 模拟器 <b>Felix86 27.01</b> 发布，采用 JIT 将 x86 指令翻译为 RISC-V，在基准测试中<b>最高达到原生性能的 83%</b>（7-Zip 解压 83.1%），<b>几何平均约 65.7%~66%</b>（Phoronix 报道作 65%），相比一年前的 <b>Felix86 26.01 性能约翻倍</b>（官方 10 项基准几何平均 <b>+102.4%</b>，从 32.1% → 65.7%）。<br>本期新特性包括<b>实验性共享代码缓存</b>（减少游戏卡顿与内存占用）、重链接改进、补齐 OpenGL 签名使 <b>Steam Big Picture 模式</b>在启用 thunks 后可用，以及修复 Ubisoft Connect 通过 <code>NtWriteVirtualMemory</code> 打补丁触发的自修改代码页保护问题。目前已有 <b>200 款确认可运行游戏</b>，含《刺客信条：起源》《荒野大镖客》《战争雷霆》。<br>2026 全年性能翻倍来自指令处理器优化、return stack buffer、指令融合、peephole、superblocks、零扩展追踪，以及此前落地的 <b>x86-64-v3 / AVX2 到 RISC-V Vector</b>、精确 80 位浮点、Wine WoW64、ptrace 与 seccomp 等能力。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>83% 原生性能与一年翻倍，标志着 RISC-V 通用计算平台运行 x86_64 桌面/游戏生态已从「能跑」进入「可用」阶段；共享代码缓存与 AVX2→RVV 映射对异构指令集翻译与 JIT 设计也有直接参考价值。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">3</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Microsoft-More-Hyper-V-Linux" target="_blank">微软将 Hyper-V / Azure Linux 维护团队扩编近三倍，Linux 7.5 加入 Arm CCA Realm</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-compute">计算 / 虚拟化与云内核</span>
+      </div>
+      <div class="news-body">在刚合入 <b>Linux 7.5</b> 的 Hyper-V 内核变更中，微软把原有 <b>3 名</b>Hyper-V / Azure 核心代码及驱动维护者扩充至 <b>9 名</b>（新增 6 名正式维护者，名单包括 Allen Pais、Dexuan Cui、Haiyang Zhang、Hamza Mahfooz、Naman Jain、Saurabh Sengar、Wei Li 等）。补丁未说明具体动机，但 Azure 中 Linux 客户占主导，且 <b>WSL 的 Virtual Machine Platform</b> 同样依赖 Hyper-V 子集。<br>技术侧，Linux 7.5 的 Hyper-V pull request 带来：<b>Hyper-V 客户机 Arm CCA Realm 支持</b>、<b>新 MSHV ioctl</b>、<b>per-CPU VTL 转换统计</b>及一批缺陷修复。<br>Phoronix 点评指出，这一维护规模已远超不少 Intel Linux 驱动（通常仅 1~2 名维护者，近年裁员还造成部分驱动成为孤儿），凸显微软对 Linux 内核投入的持续加码。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>维护团队近三倍扩容是微软 Linux 云与 WSL 战略的硬指标，而 Arm CCA Realm 与 VTL 统计则指向机密计算与虚拟化隔离的实质进展，值得云计算/虚拟化方向持续跟踪。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">4</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Steam-Survey-December-2026" target="_blank">2026 年 12 月 Steam 调查：Linux 份额升至 4.4%，SteamOS 与 CachyOS 领跑</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-gpu">图形 / Linux 游戏生态</span>
+      </div>
+      <div class="news-body">Valve 公布 <b>2026 年 12 月 Steam 硬件与软件调查</b>：Linux 份额从 11 月的 <b>4.18%</b> 上升 0.22 个百分点至 <b>4.4%</b>，高于 2025 年 12 月的 <b>3.58%</b> 与 2024 年 12 月的 <b>2.29%</b>，但仍低于 2026 年 3 月的 <b>5.3%</b> 高点；同期 Windows 为 <b>93.2%</b>、macOS 为 <b>2.4%</b>。<br>发行版中 <b>SteamOS 以 22.38% 居首</b>，<b>CachyOS 16.5% 紧随其后</b>。<br>CPU 侧 Linux 玩家中 <b>AMD 占 65.8%</b>、<b>Intel 占 32%</b>，其余约 2.2% 预计来自 ARM（如骁龙平台的 Steam Frame 及其他 ARM64 模拟环境）。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>Steam 调查是 Linux 桌面图形栈最直接的生态温度计：4.4% 的年末回升、SteamOS/CachyOS 双核格局与 AMD 65.8% 的 CPU 占比，解释了为何 Valve 与社区持续加码 AMDGPU、Proton 与低显存优化。</div>
+    </div>
+    <div class="news-item">
+      <div class="news-header">
+        <div class="news-num">5</div>
+        <div class="news-title"><a href="https://www.phoronix.com/news/Linux-7.5-More-Networking" target="_blank">Linux 7.5 第二轮网络更新：继续加固内核以抵御恶意 WiFi AP</a></div>
+      </div>
+      <div class="news-meta">
+        <span class="tag tag-kernel">内核 / 网络与无线安全</span>
+      </div>
+      <div class="news-body">继上周 Linux 7.5 首轮网络 pull 带来<b>内核态 QUIC</b> 与更多 <b>WiFi 8</b> 使能后，第二轮更新于周四合入，以假期期间积累的缺陷修复为主。<br>重点仍是<b>针对恶意接入点（malicious AP）的 WiFi 驱动与网络栈加固</b>：近几个月在 AI/LLM 辅助下，内核网络子系统与多个 WiFi 驱动持续修补由异常 AP 帧触发的问题，本轮继续散落式推进，没有单一大改。<br>此外还修复了<b>双栈路径与路由中 IPv4 / IPv6 的 socket family 类型混淆</b>问题。Phoronix 指出，AI/LLM 的参与使网络子系统改动维持在高活跃度。</div>
+      <div class="news-reason">
+        <strong>关注理由：</strong>无线固件与驱动解析不可信 AP 数据是 Linux 客户端安全的长期面，结合内核态 QUIC 与 WiFi 8 的推进，这轮加固反映了 7.5 周期「新特性 + AI 辅助清理」的双轨节奏。</div>
+    </div>
+
+  </div>
+<!--PAGE-NAV-BOTTOM-START-->
+  <nav class="page-nav bottom" aria-label="日报导航">
+      <a class="nav-btn" href="index.html">🏠 主页</a>
+      <a class="nav-btn current" href="linux-news-2027-01-02.html">📰 最新</a>
+      <a class="nav-btn" href="linux-news-2027-01-01.html">← 上一个</a>
+      <span class="nav-btn disabled">下一个 →</span>
+  </nav>
+  <!--PAGE-NAV-BOTTOM-END-->
+<div class="footer">
+    <p>数据来源：Phoronix | 生成时间：2027-01-02</p>
+    <p>覆盖范围：2027-01-01（美东 EST）· Igalia 持续修复 AMDGPU HDR 色彩异常（闪烁 / RX 9000 硬件光标 / 笔记本发灰）· Felix86 27.01 在 RISC-V 上模拟 x86_64 最高达原生 83% · 微软 Hyper-V / Azure Linux 维护团队扩编近三倍、7.5 加入 Arm CCA Realm · 2026 年 12 月 Steam Linux 份额升至 4.4% · Linux 7.5 第二轮网络更新加固抵御恶意 WiFi AP</p>
+    <p>关注领域：Linux 图形 · 显示 · 计算</p>
+  </div>
+<script>
+    function toggleTheme() {
+      const body = document.body;
+      const current = body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      body.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+    (function() {
+      const saved = localStorage.getItem('theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.body.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+    })();
+</script>
+</body>
+</html>
